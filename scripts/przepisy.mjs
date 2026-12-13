@@ -13,6 +13,7 @@ const ACTS = {
   spb: { base: '2013/628',  fallback: '2026/244',  name: 'Ustawa o środkach przymusu bezpośredniego i broni palnej', unit: 'art' },
   sg:  { base: '1990/462',  fallback: '2026/367',  name: 'Ustawa o Straży Granicznej', unit: 'art', match: /Straży Granicznej/i },
   psp: { base: '1991/400',  fallback: '2026/1473', name: 'Ustawa o Państwowej Straży Pożarnej', unit: 'art', match: /Państwowej Straży Pożarnej/i },
+  ppd: { base: '2005/1493', fallback: '2024/1673', name: 'Ustawa o przeciwdziałaniu przemocy domowej', unit: 'art', match: /przemocy/i },
   ppoz:{ base: '1991/351',  fallback: '2025/188',  name: 'Ustawa o ochronie przeciwpożarowej', unit: 'art', match: /ochronie przeciwpożarowej/i },
 };
 const need = JSON.parse(readFileSync('scripts/przepisy-lista.json', 'utf8'));
@@ -113,6 +114,7 @@ const DOCS = [
   { id: 'kk', base: '1997/553', tj: true, fallback: '2026/1342', match: /Kodeks karny/i },
   { id: 'rzs', base: '2002/1393', tj: true, fallback: '2019/2310', match: /znaków i sygnałów/i },
   { id: 'krd', base: '2019/2141' },
+  { id: 'ppd', base: '2005/1493', tj: true, fallback: '2024/1673', match: /przemocy/i },
   { id: 'zkgp30', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2017/64/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2017 poz. 64' },
   { id: 'zkgp30a', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2019/95/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2019 poz. 95' },
   { id: 'zkgp30b', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2026/67/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2026 poz. 67' },

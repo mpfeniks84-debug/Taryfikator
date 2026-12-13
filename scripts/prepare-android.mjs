@@ -2,6 +2,8 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 
 const run = c => execSync(c, { stdio: 'inherit' });
+try { run('node scripts/przepisy.mjs'); } catch (e) { console.log('Nie udało się pobrać przepisów – aplikacja pokaże linki.'); }
+try { run('node scripts/formularze.mjs'); } catch (e) { console.log('Nie udało się przygotować druków.'); }
 if (!existsSync('android')) run('npx cap add android');
 run('npx cap sync android');
 cpSync('native/android-res', 'android/app/src/main/res', { recursive: true });
