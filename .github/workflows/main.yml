@@ -1,6 +1,9 @@
 name: Zbuduj aplikację
 on:
   push:
+  # co poniedziałek ok. 4:17 czasu polskiego – sprawdzenie nowych tekstów jednolitych
+  schedule:
+    - cron: '17 3 * * 1'
   workflow_dispatch:
     inputs:
       co:
