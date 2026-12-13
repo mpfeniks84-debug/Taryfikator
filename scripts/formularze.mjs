@@ -54,17 +54,18 @@ async function pageTexts(buf) {
 function annexStarts(texts) {
   const st = {};
   texts.forEach((t, i) => {
-    const head = t.slice(0, 600);
-    let m = head.match(/Załącznik(?:i)?\s+nr\s+(\d+)\s+do\s+rozporządzenia/);
-    if (m && st[m[1]] === undefined) st[m[1]] = i;
-    else if (!m && /Załącznik\s+do\s+rozporządzenia/.test(head) && st['0'] === undefined) st['0'] = i;
-    // „Załączniki do rozporządzenia … Załącznik nr 1” – wspólny nagłówek
-    m = head.match(/Załączniki\s+do\s+rozporządzenia.{0,200}?Załącznik\s+nr\s+(\d+)/);
-    if (m && st[m[1]] === undefined) st[m[1]] = i;
-    if (st['1'] === undefined) { const k = t.match(/^.{0,300}Załącznik\s+nr\s+1\b(?!\s+do\s+(?:ustawy|obwieszczenia))/); if (k && /WZÓR|Wzór|wzór/.test(t.slice(0, 900))) st['1'] = i; }
+    // nagłówek strony: „Dziennik Ustaw – N – Poz. X” + początek treści
+    const head = t.replace(/^\W*Dziennik Ustaw\s*–\s*\d+\s*–\s*/, '').slice(0, 260);
+    let n = null;
+    const m = head.match(/Załącznik\s+nr\s+(\d+)\b(?!\s+do\s+(?:ustawy|obwieszczenia))/);
+    if (m) n = m[1];
+    else if (/Załączniki\s+do\s+rozporządzenia/.test(head)) n = '1';
+    else if (/Załącznik\s+do\s+rozporządzenia/.test(head)) n = '0';
+    if (n !== null && st[n] === undefined) st[n] = i;
   });
   return st;
 }
+export { annexStarts };
 
 mkdirSync('www/druki', { recursive: true });
 const result = { pobrano: new Date().toISOString().slice(0, 10), druki: {} };
@@ -76,7 +77,11 @@ for (const f of FORMS) {
       const [y, pos] = f.act.split('/');
       let meta = {};
       try { meta = await (await fetch(API + f.act)).json(); } catch (e) {}
-      const buf = await fetchBuf(`${API}${y}/${pos}/text.pdf`);
+      let buf = null, err = '';
+      for (const u of [`${API}${y}/${pos}/text.pdf`, `${API}${y}/${pos}/text/O/D${y}${pos.padStart(4, '0')}.pdf`, `https://eli.gov.pl/eli/DU/${y}/${pos}/ogl/pol/pdf`]) {
+        try { buf = await fetchBuf(u); break; } catch (e) { err += ' ' + u + ': ' + e.message; }
+      }
+      if (!buf) throw new Error('nie pobrano PDF –' + err);
       cache[f.act] = { buf, texts: await pageTexts(buf), meta };
       cache[f.act].starts = annexStarts(cache[f.act].texts);
       console.log(`  ${f.act}: ${cache[f.act].texts.length} str., załączniki od stron:`, JSON.stringify(cache[f.act].starts));

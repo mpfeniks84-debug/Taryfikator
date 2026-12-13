@@ -1829,10 +1829,12 @@ const PRO_ID='pro_sluzby';
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
+// TEST: true = Służby odblokowane dla wszystkich (przed publikacją w Sklepie Play zmienić na false)
+const TEST_OPEN=true;
 let pro=false;try{pro=localStorage.getItem('tf-pro')==='1'}catch(e){}
 const msg=t=>{$('slMsg').textContent=t};
 function setPro(v){pro=v;try{localStorage.setItem('tf-pro',v?'1':'0')}catch(e){}render()}
-function render(){const open=pro||PREVIEW;$('slLock').hidden=open;$('slBody').hidden=!open;$('slPrev').hidden=!(PREVIEW&&!pro)}
+function render(){const open=pro||PREVIEW||TEST_OPEN;$('slLock').hidden=open;$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro);if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – Służby PRO są tymczasowo odblokowane.'}
 const owned=list=>(list||[]).some(p=>p.productIdentifier===PRO_ID&&(p.purchaseState==null||String(p.purchaseState)==='1'));
 async function check(){if(!NATIVE)return;try{const r=await nat('NativePurchases','getPurchases',{productType:'inapp'});setPro(owned(r.purchases))}catch(e){}}
 if(NATIVE){

@@ -2,6 +2,7 @@
 // treść potrzebnych artykułów do www/przepisy.json (aplikacja działa wtedy offline).
 // Błędy nie przerywają budowania – brakujące artykuły aplikacja pokaże jako link.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { pdfLines } from './lawpdf.mjs';
 
 const API = 'https://api.sejm.gov.pl/eli/acts/DU/';
 const ACTS = {
@@ -75,6 +76,17 @@ function parse(lines, unit) {
   return res;
 }
 
+// tekst aktu: najpierw HTML, a gdy brakuje jednostek – PDF tekstu jednolitego
+async function getPdf(tj) {
+  const [y, pos] = tj.split('/');
+  for (const u of [`${API}${y}/${pos}/text/U/D${y}${pos.padStart(4, '0')}Lj.pdf`, `${API}${y}/${pos}/text.pdf`]) {
+    try { const r = await fetch(u, { headers: { 'User-Agent': 'taryfikator-build' } }); if (!r.ok) continue;
+      const b = Buffer.from(await r.arrayBuffer()); if (b.subarray(0, 4).toString() === '%PDF') return b; } catch (e) {}
+  }
+  throw new Error('brak PDF');
+}
+export { parse };
+
 const result = { pobrano: new Date().toISOString().slice(0, 10), akty: {} };
 let ok = 0, all = 0;
 for (const [key, a] of Object.entries(ACTS)) {
@@ -83,7 +95,13 @@ for (const [key, a] of Object.entries(ACTS)) {
   try {
     const tj = await latestTJ(a.base, a.fallback, a.match);
     console.log(`${a.name}: tekst jednolity Dz.U. ${tj.replace('/', ' poz. ')}`);
-    const units = parse(toLines(await get(`${API}${tj}/text.html`)), a.unit);
+    // najpierw PDF tekstu jednolitego (czytelny układ), brakujące jednostki z wersji HTML
+    let units = {};
+    try { units = parse(await pdfLines(await getPdf(tj)), a.unit); } catch (e) { console.log('  (PDF niedostępny: ' + e.message + ')'); }
+    if (list.some(n => !units[n])) {
+      try { const hu = parse(toLines(await get(`${API}${tj}/text.html`)), a.unit); for (const n of list) if (!units[n] && hu[n]) units[n] = hu[n]; }
+      catch (e) { console.log('  (HTML niedostępny: ' + e.message + ')'); }
+    }
     const arts = {};
     for (const n of list) if (units[n]) { arts[n] = units[n]; ok++; } else console.log(`  brak: ${a.unit === 'par' ? '§' : 'art.'} ${n}`);
     console.log(`  znaleziono ${Object.keys(arts).length}/${list.length} (w akcie jednostek: ${Object.keys(units).length})`);
