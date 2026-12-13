@@ -1,1 +1,17 @@
-{"name":"taryfikator-mandatow","version":"1.0.0","private":true,"scripts":{"sync":"cap sync"},"dependencies":{"@capacitor/android":"^9.2.0","@capacitor/cli":"^9.2.0","@capacitor/core":"^9.2.0","@capacitor/ios":"^9.2.0"}}
+{
+  "name": "taryfikator-mandatow",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capgo/native-purchases": "^9.0.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  }
+}
