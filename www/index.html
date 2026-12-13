@@ -1737,8 +1737,21 @@ function lawRefs(t){const out=[];const re=/art\.\s*(\d+[a-z]*)|§\s*(\d+[a-z]*)|
  while((m=re.exec(t))){if(m[1])pend.push(['art',m[1]]);else if(m[2])pend.push(['par',m[2]]);else if(m[3]){const a=map[m[3]];pend.forEach(([k,n])=>{if((a==='rzs')===(k==='par'))out.push([a,n])});pend=[]}else pend=[]}
  return out}
 const GH='https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/';
-window.ghJson=async n=>{for(const b of ['',GH]){try{const r=await fetch(b+n,{cache:'no-cache'});if(r.ok)return{j:await r.json(),b}}catch(e){}}return null};
-let LAW;const lawIn=()=>{const e=document.getElementById('lawData');try{return e&&e.textContent.trim()?JSON.parse(e.textContent):null}catch(x){return null}};const lawP=ghJson('przepisy.json').then(x=>LAW=(x&&x.j)||lawIn());
+/* Dane (przepisy, PDF-y, druki): najpierw wersja wbudowana w aplikację, potem – przy internecie –
+   sprawdzenie na GitHubie, czy nie ma nowszych tekstów jednolitych. Nowsze zastępują stare (po polu „zrodlo”). */
+window.tfData=(n,coll,cb)=>{
+ const get=async(b,ms)=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);const r=await fetch(b+n,{cache:'no-cache',signal:c.signal});clearTimeout(t);
+   if(r.ok){const j=await r.json();if(b&&j[coll])Object.values(j[coll]).forEach(p=>{if(p&&p.plik)p.plik=b+p.plik});return j}}catch(e){}return null};
+ const loc=get('',8000);
+ const first=loc.then(async l=>{if(l){cb(l);return l}const g=await get(GH,15000);if(g)cb(g);return g});
+ loc.then(async l=>{if(!l||!l[coll])return;const g=await get(GH,15000);if(!g||!g[coll])return;let ch=0;
+  for(const[k,v]of Object.entries(g[coll])){const o=l[coll][k];
+   if(!o||o.zrodlo!==v.zrodlo){if(o&&o.jednostki&&v.jednostki)v.jednostki=Object.assign({},o.jednostki,v.jednostki);l[coll][k]=v;ch++}
+   else if(o.jednostki&&v.jednostki){for(const[u,t]of Object.entries(v.jednostki))if(!o.jednostki[u]){o.jednostki[u]=t;ch++}}}
+  if(ch){l.pobrano=g.pobrano;cb(l);try{console.log('[taryfikator] zaktualizowano '+n+': '+ch)}catch(e){}}});
+ return first};
+let LAW;const lawIn=()=>{const e=document.getElementById('lawData');try{return e&&e.textContent.trim()?JSON.parse(e.textContent):null}catch(x){return null}};
+window.tfLaw=()=>LAW;const lawP=tfData('przepisy.json','akty',j=>{LAW=j;dispatchEvent(new Event('tf-law'))}).then(j=>{if(!j)LAW=lawIn();return LAW});
 async function fillLaw(d){const box=$('lawFull');if(!box)return;await lawP;if(!$('lawFull'))return;
  const seen=new Set(),list=[...lawRefs(d.q),...lawRefs(d.x)].filter(([a,n])=>!seen.has(a+n)&&seen.add(a+n));
  if(!list.length){box.innerHTML='<p class="abbr">Ten zakaz wynika z innej ustawy – patrz kwalifikacja powyżej.</p>';return}
@@ -1887,7 +1900,7 @@ function fillSl(){
  $('slPSPlaw1').innerHTML=[['25','Art. 25'],['22','Art. 22'],['24','Art. 24'],['9','Art. 9']].map(([n,l])=>lawArt('ppoz',n,l+' ustawy o ochronie przeciwpożarowej')).join('');
  $('slPSPlaw2').innerHTML=lawArt('psp','23','Art. 23 ustawy o PSP')+lawArt('ppoz','4','Art. 4 ustawy o ochronie przeciwpożarowej');
 }
-fillSl();lawP.then(fillSl);
+fillSl();lawP.then(fillSl);addEventListener('tf-law',fillSl);
 const NAV=[['sl-sgz','Zadania'],['sl-sgu','Zatrzymanie'],['sl-kdr','Działania ratownicze'],['sl-kr','Kontrole'],['sl-wl','Obowiązki właściciela'],['sl-z','Zasady ŚPB'],['sl-11','Art. 11'],['sl-s','Środki'],['sl-b','Broń palna'],['sl-d','Dokumentowanie'],['sl-t','Trzeźwość'],['sl-p','Zatrzymanie']];
 const IC={
  pol:'<svg class="ic" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#1b3a6b"/><path d="M38 16 55 22v14c0 11-7 19-17 23-10-4-17-12-17-23V22z" fill="#fff"/><path d="M38 24l2.6 6.4 6.9.4-5.3 4.4 1.7 6.7L38 38.2l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.4z" fill="#1b3a6b"/><rect x="31" y="9" width="14" height="5" rx="2.5" fill="#4ea3ff"/></svg>',
@@ -1951,7 +1964,7 @@ const DOCS=[
  ['ksrg','psp','Organizacja KSRG','Rozporządzenie MSWiA w sprawie szczegółowej organizacji krajowego systemu ratowniczo-gaśniczego','truck',[['ksrg','Dz.U. 2026 poz. 872']],E('2026/872')],
  ['kr','psp','Czynności kontrolno-rozpoznawcze','Rozporządzenie MSWiA w sprawie czynności kontrolno-rozpoznawczych przeprowadzanych przez PSP','check',[['kr','Dz.U. 2005 Nr 225 poz. 1934, ze zm.']],E('2005/1934')]
 ];
-let DJ=null;const djP=ghJson('dokumenty.json').then(x=>{if(x&&x.j&&x.j.pliki){Object.values(x.j.pliki).forEach(p=>{if(p.plik)p.plik=x.b+p.plik});DJ=x.j}});
+let DJ=null;const djP=tfData('dokumenty.json','pliki',j=>{DJ=j;if(typeof docs==='function')docs()});
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 function docs(){if(!SVC)return;const q=norm($('slQ').value.trim());
  const list=DOCS.filter(d=>d[1].split(' ').includes(SVC)&&(!q||norm(d[2]+' '+d[3]).includes(q)));
@@ -2251,7 +2264,7 @@ const DR=[
   ['pd-kwestionariusz-ryzyka','pol','Kwestionariusz szacowania ryzyka','zał. 2','2023/1613']]]
 ];
 const ALL={};DR.forEach(g=>g[1].forEach(d=>ALL[d[0]]=d));
-let DRJ=null;const drP=ghJson('druki.json').then(x=>{if(x&&x.j&&x.j.druki){Object.values(x.j.druki).forEach(p=>{if(p.plik)p.plik=x.b+p.plik});DRJ=x.j}});
+let DRJ=null;const drP=tfData('druki.json','druki',j=>{DRJ=j;if(typeof drR==='function')drR()});
 const fileOf=d=>{const j=DRJ&&DRJ.druki&&DRJ.druki[d[0]];if(j&&j.plik)return j.plik;if(d[5])return 'druki/'+d[0]+'.pdf';return null};
 const rowH=d=>{const f=fileOf(d),j=DRJ&&DRJ.druki&&DRJ.druki[d[0]];
  return`<div class="drr"><b>${esc(d[2])}</b><span>${esc(d[3])}${j&&j.strony?' · '+j.strony+' str.':''}</span><div class="acts">${f?`<button data-a="v" data-id="${d[0]}">Pokaż</button><button data-a="p" data-id="${d[0]}">Drukuj</button><button data-a="s" data-id="${d[0]}" class="g">Pobierz</button>`:`<a href="https://eli.gov.pl/eli/DU/${d[4]}/ogl" target="_blank" rel="noopener" class="g">Otwórz w Dzienniku Ustaw</a>`}</div></div>`};
