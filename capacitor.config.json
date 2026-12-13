@@ -1,0 +1,7 @@
+{
+  "appId": "pl.taryfikator.mandaty",
+  "appName": "Taryfikator",
+  "webDir": "www",
+  "ios": {"contentInset": "never", "backgroundColor": "#c8102e"},
+  "android": {"backgroundColor": "#c8102e"}
+}

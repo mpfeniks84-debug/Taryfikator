@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Taryfikator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Taryfikator mandatów</title>
+<meta name="claude:search" content="Mobilna aplikacja z polskim taryfikatorem mandatów drogowych i prewencyjnych (piesi, rowerzyści, hulajnogi, porządek publiczny) oraz punktami karnymi na 2026 rok. Wyszukiwarka, rysunki znaków drogowych, katalog wszystkich grup znaków drogowych (A, B, C, D, E, F, G, P, T, S, W, R, AT/BT) z nazwami i rysunkami, sekcja o czasie pracy kierowców zawodowych (czas jazdy, przerwy, odpoczynki, kary ITD), ekran szczegółów z kwalifikacją prawną (artykuły k.w. i p.r.d.) i treścią przepisu, filtry kategorii, licznik punktów i kwot oraz opis aktualnych przepisów: limity punktów, kasowanie, kurs, okres próbny, zatrzymanie prawa jazdy. Czerwono-biały wygląd znaku drogowego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121314);--card:light-dark(#fff,#1d1f21);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#5d6066,#a3a7ad);--line:light-dark(#e2e2de,#2e3134);--red:#c8102e;--redt:light-dark(#c8102e,#ff5a6e);--yel:#ffcd00;--soft:light-dark(#fde8ea,#3a1a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px}
+.top{display:flex;align-items:center;gap:14px}
+.sign{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:7px solid #fff;box-shadow:inset 0 0 0 6px var(--red);display:grid;place-items:center;font:700 19px "Barlow Condensed";color:#141414}
+header h1{font-size:34px}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:42px;padding:0 16px;border-radius:21px;border:2px solid #fff6;background:none;color:#fff;font-weight:600;font-size:15px}
+.tabs button[aria-current=page]{background:#fff;color:#c8102e;border-color:#fff}
+</style>
+<header>
+ <div class="wrap top">
+  <div class="sign" aria-hidden="true">PL</div>
+  <div><h1>Taryfikator mandatów</h1><p>Mandaty, punkty karne, znaki i czas pracy kierowców · stan na grudzień 2026</p></div>
+ </div>
+ <div class="wrap"><div class="tabs" id="tabs" role="tablist" aria-label="Sekcje">
+  <button data-v="tar">Mandaty</button><button data-v="zn">Znaki drogowe</button><button data-v="cp">Czas pracy kierowców</button><button data-v="pkt">Punkty karne</button><button data-v="new">Zmiany 2026</button><button data-v="moj">Licznik</button><button data-v="inst">Instaluj</button><button data-v="info">O aplikacji</button>
+ </div></div>
+</header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 48px 0 46px;font-size:17px}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{border-color:var(--red);outline:none}
+.search svg{position:absolute;left:14px;top:15px;width:22px;height:22px;stroke:var(--mut)}
+#clr{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut);display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut);padding-top:6px}
+.meta select{height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 8px;font-size:14px}
+#list{display:grid;gap:10px;padding:14px 0 20px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.it .cat{font-size:12px;color:var(--mut);font-weight:600}
+.it h3{font:600 17px/1.3 Barlow,sans-serif;margin-top:2px}
+.pts{grid-row:span 2;align-self:start;width:58px;height:58px;border-radius:50%;border:5px solid var(--red);background:#fff;color:#141414;display:grid;place-items:center;text-align:center;line-height:1;font:700 22px "Barlow Condensed"}
+.pts small{display:block;font:600 10px Barlow}
+.pts.z{border-color:var(--line);color:#8a8d92}
+.fine{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.fine b{font:700 26px "Barlow Condensed";color:var(--redt)}
+.fine span{font-size:13px;color:var(--mut)}
+.it{cursor:pointer}.it:hover{border-color:var(--redt)}
+.row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.more{font-size:14px;font-weight:600;color:var(--redt)}
+.add{justify-self:start;margin-top:4px;height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:none;font-size:14px;font-weight:600}
+.add.in{background:var(--soft);border-color:var(--redt);color:var(--redt)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);border-radius:12px;padding:4px;margin-top:10px}
+.seg button{height:40px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--redt);box-shadow:0 1px 3px #0002}
+.it figure{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:13px;color:var(--mut)}
+.it figure svg{flex:none;width:52px;height:52px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:0}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+mark{background:var(--yel);color:#141414;border-radius:3px;padding:0 1px}
+.note{font-size:13px;color:var(--mut);padding-bottom:24px}
+</style>
+<main id="v-tar" class="view on">
+ <div class="bar"><div class="wrap">
+  <div class="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+   <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Szukaj: telefon, rower, alkohol, B-35…" aria-label="Szukaj wykroczenia">
+   <button id="clr" aria-label="Wyczyść">×</button>
+  </div>
+  <div class="seg" id="seg" role="group" aria-label="Rodzaj wykroczeń"><button data-g="all" aria-pressed="true">Wszystkie</button><button data-g="d">Drogowe</button><button data-g="p">Prewencyjne</button></div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Kategorie"></div>
+  <div class="meta"><span id="cnt"></span>
+   <label>Sortuj <select id="sort"><option value="d">wg kategorii</option><option value="p">najwięcej punktów</option><option value="f">najwyższa kwota</option><option value="a">alfabetycznie</option></select></label>
+  </div>
+ </div></div>
+ <div class="wrap"><div id="hint"></div><div id="list"></div>
+ <p class="note">Kwoty wg rozporządzenia z 2022 r. (w 2026 r. bez zmian). „Recydywa” – ponowne takie samo wykroczenie w ciągu 2 lat. Aplikacja ma charakter informacyjny i nie jest aplikacją rządową; wiążące są przepisy i decyzja funkcjonariusza. Źródła: zakładka „O aplikacji”.</p></div>
+</main>
+
+<style>
+.sec{padding:20px 0 8px}
+.sec h2{font-size:30px;margin-bottom:12px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:16px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.big b{display:block;font:700 44px/1 "Barlow Condensed";color:var(--redt)}
+.big span{font-size:14px;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+.box h3{font-size:22px;margin:14px 0 6px}
+.box ul{margin:0 0 14px;padding-left:20px}.box li{margin:6px 0}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl time{font:700 18px/1.1 "Barlow Condensed";color:var(--redt)}
+.warn{background:var(--yel);color:#141414;border-radius:16px;padding:14px 16px;margin-bottom:14px;font-weight:500}
+.spd{display:grid;gap:6px;margin:8px 0 16px}
+.spd div{display:grid;grid-template-columns:78px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px}
+.spd i{display:block;height:22px;border-radius:5px;background:var(--red)}
+.spd b{text-align:end;font-family:"Barlow Condensed";font-size:18px}
+</style>
+<section id="v-pkt" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>Punkty karne – zasady</h2>
+  <div class="big">
+   <div><b>24</b><span>limit punktów dla kierowcy</span></div>
+   <div><b>20</b><span>limit w pierwszym roku od zdobycia prawa jazdy</span></div>
+   <div><b>12 mies.</b><span>po tylu punkty znikają, liczone od opłacenia mandatu</span></div>
+   <div><b>−6</b><span>tyle odejmuje kurs reedukacyjny (raz na 6 miesięcy)</span></div>
+  </div>
+  <div class="warn">Od 3 czerwca 2026 r. kurs nie usuwa punktów za najcięższe wykroczenia – m.in. alkohol i narkotyki, spowodowanie wypadku, rażące przekroczenie prędkości, niebezpieczne wyprzedzanie, nieustąpienie pierwszeństwa pieszemu (ok. 60 pozycji).</div>
+  <div class="box">
+   <h3>Po przekroczeniu limitu</h3>
+   <ul>
+    <li>Ponad 24 pkt – skierowanie na egzamin sprawdzający; wynik negatywny oznacza cofnięcie uprawnień.</li>
+    <li>Ponad 20 pkt w pierwszym roku – cofnięcie prawa jazdy i ponowny kurs.</li>
+    <li>Decyduje stan konta punktowego z dnia popełnienia wykroczenia.</li>
+    <li>Kursu nie mogą odbyć kierowcy w pierwszym roku posiadania uprawnień.</li>
+    <li>Za jedno wykroczenie można dostać maksymalnie 15 pkt.</li>
+   </ul>
+  </div>
+  <h2 style="margin-top:24px">Prędkość – ile punktów</h2>
+  <div class="spd" id="spd"></div>
+  <div class="box">
+   <h3>Zatrzymanie prawa jazdy na 3 miesiące</h3>
+   <ul>
+    <li>Przekroczenie prędkości o ponad 50 km/h w terenie zabudowanym, a od 3 marca 2026 r. także poza nim na drogach jednojezdniowych dwukierunkowych.</li>
+    <li>Celowy drift lub jazda „na jednym kole” (od 30 marca 2026 r.).</li>
+    <li>Przewożenie większej liczby osób niż dopuszczalna (gdy nadmiar to ponad 3 osoby).</li>
+    <li>Jazda mimo zatrzymania prawa jazdy – od 3 września 2026 r. cofnięcie uprawnień na 5 lat.</li>
+   </ul>
+   <h3>Alkohol</h3>
+   <ul>
+    <li><b>0,2–0,5‰</b> (stan po użyciu) – wykroczenie: grzywna od 2500 zł (recydywa od 5000 zł), 15 pkt, możliwy zakaz prowadzenia.</li>
+    <li><b>Powyżej 0,5‰</b> (nietrzeźwość) – przestępstwo: obowiązkowy zakaz prowadzenia, do 3 lat więzienia, wpis do KRK.</li>
+    <li><b>Od 1,5‰</b> – obowiązkowy przepadek pojazdu (lub nawiązka min. 5000 zł, gdy auto nie jest wyłącznie sprawcy).</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section id="v-new" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>Zmiany w przepisach 2026</h2>
+  <div class="box"><ol class="tl">
+   <li><time>styczeń</time><div>Zaostrzenie najcięższych sankcji: przepadek pojazdu od 1,5‰, dożywotni zakaz za złamanie sądowego zakazu, kary za nielegalne wyścigi i drift.</div></li>
+   <li><time>3 marca</time><div>Zatrzymanie prawa jazdy na 3 miesiące za ponad 50 km/h także poza terenem zabudowanym. Hulajnoga elektryczna i UTO – minimalny wiek z 10 do 13 lat.</div></li>
+   <li><time>30 marca</time><div>Zatrzymanie prawa jazdy na 3 miesiące za celowy drift i jazdę „na jednym kole”.</div></li>
+   <li><time>3 czerwca</time><div>Kurs reedukacyjny nie usuwa punktów za najcięższe wykroczenia. Kask obowiązkowy dla dzieci do 16 lat na rowerze, hulajnodze i UTO.</div></li>
+   <li><time>3 września</time><div>Okres próbny dla nowych kierowców kat. B: 2 lata (3 lata przy prawie jazdy w wieku 17 lat, najdłużej do 20. roku życia), zasada 0,0‰. Ponad 12 pkt w okresie próbnym – płatne szkolenie w ośrodku doskonalenia techniki jazdy; dwa poważne wykroczenia wydłużają okres o 2 lata. Jazda mimo zatrzymania prawa jazdy – cofnięcie uprawnień na 5 lat.</div></li>
+  </ol></div>
+  <p class="note">Kwoty mandatów nie zmieniły się od 17 września 2022 r. Przed ważną decyzją sprawdź aktualny tekst przepisów na isap.sejm.gov.pl lub gov.pl.</p>
+ </div>
+</div></section>
+
+<section id="v-moj" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>Mój licznik</h2>
+  <p style="margin-top:0;color:var(--mut)">Dodaj wykroczenia przyciskiem „+ Do licznika” w taryfikatorze, aby policzyć łączne punkty i kwotę.</p>
+  <div class="big"><div><b id="sP">0</b><span>punktów karnych</span></div><div><b id="sF">0 zł</b><span>łącznie mandaty (górna stawka, bez recydywy)</span></div></div>
+  <div class="box" style="padding:14px 16px">
+   <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="nov" style="width:22px;height:22px"> Mam prawo jazdy krócej niż rok (limit 20)</label>
+   <div style="height:14px;border-radius:7px;background:var(--line);margin-top:14px;overflow:hidden"><div id="gauge" style="height:100%;width:0;background:var(--red)"></div></div>
+   <p id="gTxt" style="margin:8px 0 0;font-size:14px;color:var(--mut)"></p>
+  </div>
+  <div id="mine"></div>
+  <button class="add" id="reset" style="margin:6px 0 20px">Wyczyść licznik</button>
+ </div>
+</div></section>
+
+<style>
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 0 24px}
+.zc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;justify-items:center;text-align:center;gap:6px;cursor:pointer;font:inherit;color:inherit}
+.zc:hover{border-color:var(--redt)}
+.zc svg{width:84px;height:84px}
+.zc b{font:700 18px "Barlow Condensed",sans-serif}
+.zc span{font-size:14px;line-height:1.3}
+.zbig{display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:14px 0}
+.zbig svg{width:min(60vw,240px);height:min(60vw,240px)}
+</style>
+<section id="v-zn" class="view">
+ <div class="bar"><div class="wrap">
+  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+   <input id="zq" type="search" autocomplete="off" placeholder="Szukaj znaku: B-20, rondo, parking…" aria-label="Szukaj znaku"></div>
+  <div class="chips" id="zchips" role="toolbar" aria-label="Grupy znaków"></div>
+  <div class="meta"><span id="zcnt"></span></div>
+ </div></div>
+ <div class="wrap"><div class="zgrid" id="zgrid"></div>
+ <p class="note">Rysunki znaków są uproszczone – kształt, kolory i symbol odpowiadają oryginałom, ale nie są wzorami urzędowymi. Na drogowskazach i tabliczkach nazwy miejscowości i liczby są przykładowe. Wzory znajdziesz w rozporządzeniu w sprawie znaków i sygnałów drogowych.</p></div>
+</section>
+
+<style>
+.day{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:8px 0 6px;font-size:13px;font-weight:600;color:#fff}
+.day div{display:grid;place-items:center;text-align:center;line-height:1.1;padding:0 2px}
+.dl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-bottom:16px}
+.dl i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.ktab{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px}
+.ktab th,.ktab td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.ktab th{font-size:13px;color:var(--mut);font-weight:600}
+.ktab td:first-child{font-weight:600}
+.ktab tr:last-child td{border-bottom:0}
+@media(max-width:600px){.ktab,.ktab tbody,.ktab tr,.ktab td{display:block;width:100%}.ktab thead{display:none}.ktab tr{padding:10px 14px;border-bottom:1px solid var(--line)}.ktab tr:last-child{border-bottom:0}.ktab td{border:0;padding:3px 0}.ktab td:first-child{font-size:16px;margin-bottom:2px}.ktab td:nth-child(2)::before{content:"Kierowca: ";color:var(--mut);font-weight:600}.ktab td:nth-child(3)::before{content:"Przewoźnik: ";color:var(--mut);font-weight:600}}
+</style>
+<section id="v-cp" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>Czas pracy kierowców</h2>
+  <p style="margin-top:0;color:var(--mut)">Normy z rozporządzenia (WE) nr 561/2006 i ustawy o czasie pracy kierowców (tekst jedn. Dz.U. 2026 poz. 477). Dotyczą kierowców ciężarówek powyżej 3,5 t i autobusów, a od 1 lipca 2026 r. także busów 2,5–3,5 t w zarobkowym transporcie międzynarodowym i kabotażu.</p>
+  <div class="big">
+   <div><b>9 h</b><span>dzienny czas jazdy; 10 h najwyżej 2 razy w tygodniu</span></div>
+   <div><b>56 h</b><span>maksymalnie jazdy w tygodniu (pon. 0:00 – niedz. 24:00)</span></div>
+   <div><b>90 h</b><span>maksymalnie jazdy w dwóch kolejnych tygodniach</span></div>
+   <div><b>45 min</b><span>przerwy po 4,5 h jazdy (lub 15 + 30 min)</span></div>
+   <div><b>11 h</b><span>odpoczynek dzienny; 9 h skrócony, najwyżej 3 razy między tygodniowymi</span></div>
+   <div><b>45 h</b><span>regularny odpoczynek tygodniowy; skrócony min. 24 h</span></div>
+  </div>
+  <h3 style="font-size:24px;margin:8px 0 4px">Przykładowa doba kierowcy</h3>
+  <div class="day" role="img" aria-label="4,5 h jazdy, 45 min przerwy, 4,5 h jazdy, 11 h odpoczynku, reszta inna praca">
+   <div style="flex:4.5;background:#c8102e">jazda 4,5 h</div><div style="flex:.75;background:#e8a400">45'</div><div style="flex:4.5;background:#c8102e">jazda 4,5 h</div><div style="flex:3.25;background:#6b6f76">inna praca</div><div style="flex:11;background:#0057a8">odpoczynek 11 h</div>
+  </div>
+  <div class="dl"><span><i style="background:#c8102e"></i>jazda</span><span><i style="background:#e8a400"></i>przerwa</span><span><i style="background:#6b6f76"></i>załadunek, oczekiwanie</span><span><i style="background:#0057a8"></i>odpoczynek dzienny</span></div>
+
+  <div class="box"><h3>Czas prowadzenia</h3><ul>
+   <li>Dzienny: 9 h, dwa razy w tygodniu można wydłużyć do 10 h.</li>
+   <li>Tygodniowy: najwyżej 56 h; w dwóch kolejnych tygodniach łącznie najwyżej 90 h.</li>
+   <li>Okazjonalny przewóz osób, jeden kierowca, 22:00–6:00: najwyżej 3 h jazdy bez przerwy.</li></ul></div>
+  <div class="box"><h3>Przerwy</h3><ul>
+   <li>Po 4,5 h jazdy – co najmniej 45 min przerwy. Można ją podzielić: najpierw min. 15 min, potem min. 30 min.</li>
+   <li>Kierowcy w załodze (dwóch w pojeździe) nie muszą robić przerw 45 min.</li>
+   <li>Czas pracy (ustawa krajowa): po 6 h pracy – min. 30 min przerwy, po ponad 9 h – min. 45 min.</li></ul></div>
+  <div class="box"><h3>Odpoczynek dzienny</h3><ul>
+   <li>Regularny: 11 h nieprzerwanie w każdym 24-godzinnym okresie.</li>
+   <li>Skrócony: 9–11 h, najwyżej 3 razy między dwoma odpoczynkami tygodniowymi, bez rekompensaty.</li>
+   <li>Podzielony: łącznie min. 12 h – najpierw min. 3 h, potem min. 9 h.</li>
+   <li>Załoga: min. 9 h odpoczynku w każdym okresie 30 h.</li></ul></div>
+  <div class="box"><h3>Odpoczynek tygodniowy</h3><ul>
+   <li>Regularny: 45 h, skrócony: min. 24 h. W dwóch kolejnych tygodniach: dwa regularne albo regularny i skrócony.</li>
+   <li>Trzeba go rozpocząć najpóźniej po 6 dobach (144 h) od końca poprzedniego.</li>
+   <li>Skrócenie trzeba odrobić w całości przed końcem trzeciego tygodnia po danym tygodniu.</li>
+   <li>Regularnego odpoczynku tygodniowego (i ponad 45 h) nie wolno spędzać w kabinie pojazdu.</li>
+   <li>Transport międzynarodowy: dwa skrócone odpoczynki z rzędu poza krajem siedziby, jeśli w 4 tygodniach są min. 4 odpoczynki, w tym 2 regularne.</li></ul></div>
+  <div class="box"><h3>Wyjątki (art. 12 rozporządzenia 561/2006)</h3><ul>
+   <li>W wyjątkowych sytuacjach można przekroczyć czas jazdy o 1 h, by dojechać do bazy lub domu na odpoczynek tygodniowy.</li>
+   <li>Po 30 min przerwy – o 2 h, jeśli dojazd kończy się regularnym odpoczynkiem tygodniowym.</li>
+   <li>Powód trzeba wpisać ręcznie na wykresówce lub wydruku najpóźniej po dojechaniu. Limit 90 h w dwóch tygodniach obowiązuje dalej.</li></ul></div>
+  <div class="box"><h3>Czas pracy (ustawa o czasie pracy kierowców)</h3><ul>
+   <li>Norma: 8 h na dobę i średnio 40 h w pięciodniowym tygodniu pracy.</li>
+   <li>Tygodniowy czas pracy z nadgodzinami: najwyżej 60 h, średnio najwyżej 48 h w okresie rozliczeniowym.</li>
+   <li>Praca w porze nocnej: najwyżej 10 h w dobie.</li></ul></div>
+
+  <h2 style="margin-top:26px">Kary za naruszenia</h2>
+  <p style="margin-top:0;color:var(--mut)">Wymierza głównie Inspekcja Transportu Drogowego (także Policja). Kierowca dostaje grzywnę (mandat) do 2000 zł za naruszenie – art. 92 ust. 1 ustawy o transporcie drogowym, zał. nr 1. Przewoźnik płaci karę administracyjną od 50 do 12 000 zł – art. 92a, zał. nr 3. Punkty karne za te naruszenia się nie należą.</p>
+  <div><table class="ktab">
+   <thead><tr><th>Naruszenie</th><th>Kierowca</th><th>Przewoźnik</th></tr></thead>
+   <tbody>
+   <tr><td>Przekroczenie dziennego czasu jazdy</td><td>do 1 h: 50 zł; każda następna rozpoczęta godzina: 100 zł</td><td>do 1 h: 100 zł; 1–2 h: 200 zł; od 2 h: 250 zł za każdą rozpoczętą godzinę</td></tr>
+   <tr><td>Jazda bez wymaganej przerwy</td><td>15–30 min: 50 zł; każde następne rozpoczęte 30 min: 100 zł</td><td>do 30 min: 100 zł; do 1,5 h: 250 zł; dalej 350 zł za każde 30 min</td></tr>
+   <tr><td>Skrócenie odpoczynku dziennego</td><td>do 1 h: 50 zł; każda następna rozpoczęta godzina: 100 zł</td><td>do 1 h: 100 zł; do 2,5 h: 200 zł; dalej 350 zł za każdą godzinę</td></tr>
+   <tr><td>Skrócenie odpoczynku tygodniowego</td><td>do 1 h: 50 zł; każda następna rozpoczęta godzina: 100 zł</td><td>do 3 h: 150 zł; 3–9 h: 300 zł; ponad 9 h: 400 zł za każdą godzinę</td></tr>
+   <tr><td>Przekroczenie tygodniowego czasu jazdy (56 h)</td><td>od 50 zł (ponad 30 min)</td><td>do 4 h: 150 zł; 4–9 h: 250 zł; 9–14 h: 350 zł; od 14 h: 550 zł za każdą godzinę</td></tr>
+   <tr><td>Używanie cudzej karty kierowcy</td><td>2000 zł</td><td>3000 zł</td></tr>
+   <tr><td>Więcej niż jedna własna karta kierowcy</td><td>2000 zł</td><td>3000 zł</td></tr>
+   <tr><td>Jazda z odłączonym tachografem</td><td>2000 zł</td><td>5000 zł</td></tr>
+   <tr><td>Niedziałający tachograf po terminie na naprawę</td><td>1000 zł</td><td>2000 zł</td></tr>
+   <tr><td>Brak wpisów ręcznych na wykresówce lub wydruku</td><td>50 zł za każdy brak, maks. 200 zł</td><td>50 zł za każdy brak, maks. 500 zł</td></tr>
+   <tr><td>Nieokazanie wykresówek za kontrolowane dni</td><td>500 zł (1), 1000 zł (2–15), 1500 zł (ponad 15)</td><td>500 zł za każdy dzień i kierowcę (nieprzechowywanie danych)</td></tr>
+   <tr><td>Jazda bez wymaganego tachografu</td><td>–</td><td>10 000 zł</td></tr>
+   <tr><td>Fałszowanie lub niszczenie danych z tachografu</td><td>–</td><td>10 000 zł</td></tr>
+   <tr><td>Brak ewidencji czasu pracy</td><td>–</td><td>1000 zł za każdego kierowcę</td></tr>
+   <tr><td>Wynagrodzenie zależne od kilometrów lub ilości ładunku</td><td>–</td><td>8000 zł za każdego kierowcę</td></tr>
+   </tbody></table></div>
+  <div class="box"><h3>Ważne zasady</h3><ul>
+   <li>Kary dla kierowcy za kilka naruszeń w jednej kontroli się sumują.</li>
+   <li>Suma kar dla przewoźnika z jednej kontroli drogowej: najwyżej 12 000 zł. W kontroli w firmie limit zależy od liczby kierowców: od 15 000 zł (do 10 kierowców) do 30 000 zł (ponad 250).</li>
+   <li>Zarządzający transportem może dostać od 50 do 2000 zł za naruszenie (maks. 3000 zł z jednej kontroli).</li>
+   <li>Manipulacja tachografem: dodatkowo zatrzymanie prawa jazdy (24 h polskiego, 72 h zagranicznego); ingerencja w drogomierz to przestępstwo (art. 306a k.k.).</li>
+   <li>Firma uniknie kary, jeśli wykaże, że dobrze zorganizowała pracę i nie zachęcała do łamania przepisów (art. 92b).</li></ul></div>
+  <p class="note">Kwoty wg załączników do ustawy o transporcie drogowym (tekst jedn. Dz.U. 2025 poz. 1490). Tabela pokazuje najczęstsze naruszenia, nie wszystkie pozycje załączników.</p>
+ </div>
+</div></section>
+
+<section id="v-info" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>O aplikacji</h2>
+  <div class="warn">Aplikacja nie jest aplikacją rządową. Nie jest powiązana z Policją, Inspekcją Transportu Drogowego, ministerstwami ani żadnym innym organem państwowym. Ma charakter wyłącznie informacyjny – wiążące są przepisy opublikowane w Dzienniku Ustaw.</div>
+  <div class="box"><h3>Źródła informacji</h3><ul>
+   <li><a href="https://eli.gov.pl/eli/DU/2021/2484/ogl" target="_blank" rel="noopener">Rozporządzenie Prezesa Rady Ministrów w sprawie wysokości grzywien nakładanych w drodze mandatu karnego</a> (taryfikator)</li>
+   <li><a href="https://eli.gov.pl/eli/DU/2026/724/ogl" target="_blank" rel="noopener">Rozporządzenie MSWiA z 29 maja 2026 r. w sprawie ewidencji kierujących pojazdami naruszających przepisy ruchu drogowego</a> (punkty karne)</li>
+   <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19710120114" target="_blank" rel="noopener">Kodeks wykroczeń</a> i <a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970980602" target="_blank" rel="noopener">Prawo o ruchu drogowym</a></li>
+   <li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20021701393" target="_blank" rel="noopener">Rozporządzenie w sprawie znaków i sygnałów drogowych</a></li>
+   <li><a href="https://eli.gov.pl/eli/DU/2026/477/ogl" target="_blank" rel="noopener">Ustawa o czasie pracy kierowców</a>, <a href="https://eli.gov.pl/eli/DU/2025/1490/ogl" target="_blank" rel="noopener">ustawa o transporcie drogowym</a> i <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32006R0561" target="_blank" rel="noopener">rozporządzenie (WE) nr 561/2006</a></li>
+   <li>Informacje urzędowe: <a href="https://www.gov.pl/web/infrastruktura" target="_blank" rel="noopener">gov.pl – Ministerstwo Infrastruktury</a>, <a href="https://www.policja.pl" target="_blank" rel="noopener">policja.pl</a>, <a href="https://www.gitd.gov.pl" target="_blank" rel="noopener">gitd.gov.pl</a></li>
+  </ul></div>
+  <div class="box"><h3>Prywatność</h3><ul>
+   <li>Aplikacja nie zbiera, nie wysyła i nie udostępnia żadnych danych osobowych.</li>
+   <li>Nie ma reklam, kont użytkowników ani analityki.</li>
+   <li>Licznik punktów i ustawienia zapisują się tylko w pamięci Twojego telefonu.</li>
+  </ul></div>
+  <p class="note">Stan prawny: grudzień 2026. Wersja 1.0.</p>
+ </div>
+</div></section>
+
+<section id="v-inst" class="view"><div class="wrap">
+ <div class="sec">
+  <h2>Zainstaluj na telefonie</h2>
+  <div class="box"><h3>iPhone (Safari)</h3><ul><li>Otwórz tę stronę w Safari.</li><li>Stuknij przycisk Udostępnij (kwadrat ze strzałką).</li><li>Wybierz „Do ekranu początkowego” i potwierdź „Dodaj”.</li></ul></div>
+  <div class="box"><h3>Android (Chrome)</h3><ul><li>Otwórz tę stronę w Chrome.</li><li>Stuknij menu ⋮ w prawym górnym rogu.</li><li>Wybierz „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”.</li></ul></div>
+  <p class="note">Ikona pojawi się obok innych aplikacji. Licznik zapisuje się w pamięci przeglądarki na tym telefonie.</p>
+ </div>
+</div></section>
+
+<style>
+#det{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#det.on{display:block}
+.dtop{position:sticky;top:0;z-index:2;background:var(--red);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.dtop button{height:44px;border:0;background:none;color:#fff;font-weight:600;font-size:16px;padding:0 6px}
+.dh{padding:18px 0 6px}
+.dh .cat{font-size:13px;color:var(--mut);font-weight:600}
+.dh h2{font-size:30px;margin-top:4px}
+.dsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.dsum b{display:block;font:700 40px/1 "Barlow Condensed";color:var(--redt)}
+.dsum span{font-size:14px;color:var(--mut)}
+.dsum .pts{width:76px;height:76px;font-size:30px;grid-row:auto}
+.dsign{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.dsign svg{flex:none;width:96px;height:96px}
+.kv{display:grid;gap:12px;margin:0 0 14px}
+.kv dt{font-size:13px;font-weight:600;color:var(--mut)}
+.kv dd{margin:2px 0 0;font:600 17px/1.35 Barlow,sans-serif}
+.law{border-left:4px solid var(--red);padding:2px 0 2px 14px;margin:0 0 14px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.btns button,.btns a{height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.btns .pri{background:var(--red);border-color:var(--red);color:#fff}
+.links a{display:block;padding:10px 0;color:var(--redt);font-weight:600;border-bottom:1px solid var(--line)}
+.abbr{font-size:13px;color:var(--mut)}
+</style>
+<div id="det" role="dialog" aria-modal="true" aria-labelledby="dT">
+ <div class="dtop"><div class="wrap"><button id="dBack">‹ Wróć do listy</button></div></div>
+ <div class="wrap" id="dBody"></div>
+</div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
+nav button{height:62px;border:0;background:none;display:grid;place-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);padding:0}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--redt)}
+nav em{font-style:normal;background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:2px}
+</style>
+<nav aria-label="Nawigacja"><div class="wrap">
+ <button data-v="tar" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Taryfikator</button>
+ <button data-v="pkt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Punkty</button>
+ <button data-v="zn"><svg viewBox="0 0 24 24"><path d="M12 2 22 20H2Z"/><path d="M12 20v2"/></svg>Znaki</button>
+ <button data-v="new"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v.5"/></svg>Zmiany</button>
+ <button data-v="moj"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Licznik<em id="badge" hidden></em></span></button>
+ <button data-v="cp"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>Czas pracy</button>
+</div></nav>
+
+<script>
+{
+const C={v:'Prędkość',p:'Pierwszeństwo pieszych',w:'Wyprzedzanie',s:'Skrzyżowania i przejazdy',b:'Bezpieczeństwo',a:'Alkohol, uprawnienia, dokumenty',l:'Światła i sygnały',k:'Postój i parkowanie',e:'Autostrady i ekspresówki',z:'Znaki',m:'Manewry',u:'Pojazd i jego użycie',h:'Holowanie',o:'Przewóz osób',pi:'Piesi',ro:'Rowerzyści',hu:'Hulajnogi i UTO',pp:'Porządek publiczny'};
+const PREV=['pi','ro','hu','pp'];
+// [kategoria, wykroczenie, mandat, recydywa, punkty, słowa kluczowe, kwalifikacja k.w. / inna ustawa, naruszony przepis, treść przepisu w skrócie]
+const D=[
+['v','Przekroczenie prędkości do 10 km/h','50','',1,'szybkość radar fotoradar','art. 92a § 1 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s. (znak B-33)','Kierujący musi jechać z prędkością nie większą niż dopuszczalna na danej drodze – ustawowa lub wskazana znakiem.'],
+['v','Przekroczenie prędkości o 11–15 km/h','100','',2,'szybkość radar fotoradar','art. 92a § 1 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna na danej drodze – ustawowa lub wskazana znakiem.'],
+['v','Przekroczenie prędkości o 16–20 km/h','200','',3,'szybkość radar fotoradar','art. 92a § 1 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna na danej drodze – ustawowa lub wskazana znakiem.'],
+['v','Przekroczenie prędkości o 21–25 km/h','300','',5,'szybkość radar fotoradar','art. 92a § 1 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna na danej drodze – ustawowa lub wskazana znakiem.'],
+['v','Przekroczenie prędkości o 26–30 km/h','400','',7,'szybkość radar fotoradar','art. 92a § 1 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna na danej drodze – ustawowa lub wskazana znakiem.'],
+['v','Przekroczenie prędkości o 31–40 km/h','800','1600',9,'szybkość radar fotoradar','art. 92a § 2 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna. Od 31 km/h obowiązuje podwójna stawka w recydywie (ponowne wykroczenie w ciągu 2 lat).'],
+['v','Przekroczenie prędkości o 41–50 km/h','1000','2000',11,'szybkość radar fotoradar','art. 92a § 2 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.','Kierujący musi jechać z prędkością nie większą niż dopuszczalna. W recydywie grzywna jest podwójna.'],
+['v','Przekroczenie prędkości o 51–60 km/h (zatrzymanie prawa jazdy na 3 mies.)','1500','3000',13,'szybkość radar fotoradar zatrzymanie prawka','art. 92a § 2 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.; zatrzymanie: art. 135 p.r.d. i art. 102 ust. 1 pkt 4 ustawy o kierujących pojazdami','Przekroczenie o ponad 50 km/h w terenie zabudowanym – a od 3.03.2026 także na drogach jednojezdniowych dwukierunkowych poza nim – oznacza zatrzymanie prawa jazdy na 3 miesiące.'],
+['v','Przekroczenie prędkości o 61–70 km/h (zatrzymanie prawa jazdy na 3 mies.)','2000','4000',14,'szybkość radar fotoradar zatrzymanie prawka','art. 92a § 2 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.; zatrzymanie: art. 135 p.r.d.','Przekroczenie o ponad 50 km/h oznacza też zatrzymanie prawa jazdy na 3 miesiące (zasady jak wyżej).'],
+['v','Przekroczenie prędkości o ponad 70 km/h (zatrzymanie prawa jazdy na 3 mies.)','2500','5000',15,'szybkość radar fotoradar zatrzymanie prawka','art. 92a § 2 k.w.','art. 20 lub art. 31 ust. 1 pkt 1 p.r.d.; § 27 r.z.s.; zatrzymanie: art. 135 p.r.d.','Najwyższa stawka taryfikatora za prędkość. Do tego zatrzymanie prawa jazdy na 3 miesiące.'],
+['p','Nieustąpienie pierwszeństwa pieszemu na przejściu lub wchodzącemu na nie','1500','3000',15,'przejście zebra pieszy wymuszenie','art. 86b § 1 pkt 1 k.w.','art. 26 ust. 1 albo ust. 1a p.r.d.','Kierujący zbliżający się do przejścia musi zachować szczególną ostrożność i ustąpić pierwszeństwa pieszemu, który jest na przejściu albo na nie wchodzi.'],
+['p','Wyprzedzanie na przejściu dla pieszych lub tuż przed nim','1500','3000',15,'przejście zebra pieszy','art. 86b § 1 pkt 3 k.w.','art. 26 ust. 3 pkt 1 p.r.d.','Zakazane jest wyprzedzanie pojazdu na przejściu dla pieszych i bezpośrednio przed nim (poza przejściem z sygnalizacją).'],
+['p','Omijanie pojazdu, który zatrzymał się, by przepuścić pieszego','1500','3000',15,'przejście zebra pieszy','art. 86b § 1 pkt 4 k.w.','art. 26 ust. 3 pkt 2 p.r.d.','Nie wolno omijać pojazdu jadącego w tym samym kierunku, który zatrzymał się, by ustąpić pierwszeństwa pieszemu.'],
+['p','Nieustąpienie pierwszeństwa pieszemu przy cofaniu','1500','3000',10,'pieszy wsteczny','art. 86b § 1 pkt 1 k.w.','art. 23 ust. 1 pkt 3 p.r.d.','Kierujący cofający musi ustąpić pierwszeństwa innemu pojazdowi lub uczestnikowi ruchu, w tym pieszemu.'],
+['p','Nieustąpienie pierwszeństwa pieszemu przy włączaniu się do ruchu','1500','3000',8,'pieszy','art. 86b § 1 pkt 1 k.w.','art. 17 ust. 2 p.r.d.','Włączający się do ruchu musi ustąpić pierwszeństwa pieszym i pojazdom poruszającym się po drodze.'],
+['p','Nieustąpienie pierwszeństwa pieszemu w strefie zamieszkania','1500','3000',8,'pieszy osiedle','art. 86b § 1 pkt 1 k.w.','art. 11 ust. 5 p.r.d.','W strefie zamieszkania pieszy może iść całą szerokością drogi i ma pierwszeństwo przed pojazdami.'],
+['p','Jazda wzdłuż chodnika lub przejścia dla pieszych','1500','3000',8,'pieszy chodnik','art. 86b § 1 pkt 5 k.w.','art. 26 ust. 3 pkt 3 p.r.d.','Zakazana jest jazda wzdłuż po chodniku lub przejściu dla pieszych.'],
+['w','Wyprzedzanie wbrew znakowi zakazu wyprzedzania','1000','2000',15,'znak zakaz','art. 92b k.w.','§ 23 ust. 1–3 r.z.s. (znak B-25)','Znak B-25 zakazuje wyprzedzania pojazdów silnikowych wielośladowych, z wyjątkiem motocykla jednośladowego.'],
+['w','Wyprzedzanie przy wjeżdżaniu na wierzchołek wzniesienia','1000','2000',10,'górka niebezpieczne','art. 92b k.w.','art. 24 ust. 7 pkt 1 p.r.d.','Zakazane jest wyprzedzanie pojazdu silnikowego przy dojeżdżaniu do wierzchołka wzniesienia.'],
+['w','Wyprzedzanie na zakręcie oznaczonym znakami ostrzegawczymi','1000','2000',10,'łuk niebezpieczne','art. 92b k.w.','art. 24 ust. 7 pkt 2 p.r.d.','Zakazane jest wyprzedzanie pojazdu silnikowego na zakręcie oznaczonym znakami ostrzegawczymi.'],
+['w','Wyprzedzanie pojazdu uprzywilejowanego w terenie zabudowanym','1000','2000',10,'karetka policja straż sygnały','art. 92b k.w.','art. 24 ust. 11 p.r.d.','W terenie zabudowanym nie wolno wyprzedzać pojazdu uprzywilejowanego jadącego z sygnałami.'],
+['w','Wyprzedzanie na przejeździe kolejowym lub tuż przed nim','1000','2000',10,'tory pociąg','art. 92b k.w.','art. 28 ust. 3 pkt 3 p.r.d.','Zakazane jest wyprzedzanie na przejeździe kolejowym i bezpośrednio przed nim.'],
+['w','Wyprzedzanie z niewłaściwej strony','1000','2000',8,'prawą stroną','art. 92b k.w.','art. 24 ust. 3–5 p.r.d.','Wyprzedza się z lewej strony; z prawej tylko w wyjątkach (np. pojazd skręcający w lewo, jezdnia jednokierunkowa z pasami).'],
+['w','Ciężarówka powyżej 3,5 t wyprzedza na autostradzie/ekspresówce z dwoma pasami','1000','2000',8,'tir N2 N3 wyścig słoni','art. 92b k.w.','art. 24 p.r.d.','Ciężarówkom powyżej 3,5 t zakazano wyprzedzania na autostradach i drogach ekspresowych z dwoma pasami w jednym kierunku.'],
+['w','Wyprzedzanie bez zachowania bezpiecznego odstępu','300','',6,'rowerzysta odstęp','art. 97 k.w.','art. 24 ust. 2 p.r.d.','Wyprzedzając, trzeba zachować bezpieczny odstęp; przy rowerzyście lub hulajnodze – co najmniej 1 m.'],
+['w','Zwiększanie prędkości przez kierowcę wyprzedzanego','350','',6,'przyspieszanie','art. 97 k.w.','art. 24 ust. 6 p.r.d.','Kierujący wyprzedzanym pojazdem nie może zwiększać prędkości i musi zjechać jak najbardziej na prawo.'],
+['w','Pojazd wolnobieżny lub ciągnik nie zjeżdża w prawo, by ułatwić wyprzedzanie','100','',0,'traktor','art. 97 k.w.','art. 24 p.r.d.','Kierujący wolnym pojazdem ma ułatwić wyprzedzanie, zjeżdżając na pobocze, jeśli to możliwe.'],
+['s','Wjazd za sygnalizator przy czerwonym świetle','500','',15,'czerwone światło sygnalizacja','art. 92 § 1 k.w.','§ 95–98 r.z.s. (sygnały świetlne)','Sygnał czerwony zabrania wjazdu za sygnalizator.'],
+['s','Wjazd na przejazd kolejowy przy czerwonym sygnale','2000','4000',15,'tory pociąg czerwone','art. 97a k.w.','§ 98 ust. 5 r.z.s.','Czerwony sygnał (także migający) na przejeździe kolejowym zabrania wjazdu.'],
+['s','Objeżdżanie opuszczonych zapór lub wjazd, gdy zapory się ruszają','2000','4000',15,'rogatki szlaban tory pociąg','art. 97a pkt 1 k.w.','art. 28 ust. 3 pkt 1 p.r.d.','Zakazane jest objeżdżanie opuszczonych zapór i wjeżdżanie na przejazd, gdy opuszczanie zapór się rozpoczęło lub podnoszenie się nie zakończyło.'],
+['s','Wjazd na skrzyżowanie bez miejsca do kontynuowania jazdy','300','',4,'blokowanie korek','art. 97 k.w.','art. 25 ust. 4 pkt 1 p.r.d.','Nie wolno wjeżdżać na skrzyżowanie, jeśli za nim nie ma miejsca, by jechać dalej.'],
+['s','Wjazd na przejazd tramwajowy bez miejsca za nim','500','',5,'tramwaj tory','art. 97 k.w.','art. 28 ust. 6 w zw. z ust. 3 pkt 2 p.r.d.','Nie wolno wjeżdżać na przejazd tramwajowy, jeśli po drugiej stronie nie ma miejsca do kontynuowania jazdy.'],
+['s','Omijanie pojazdu czekającego przed przejazdem przez pas przeciwny','250','',5,'tory','art. 97 k.w.','art. 28 ust. 3 pkt 4 p.r.d.','Zakazane jest omijanie pojazdów oczekujących przed przejazdem, jeśli wymaga to wjechania na pas przeciwny.'],
+['s','Nieusunięcie unieruchomionego pojazdu z przejazdu','300','',0,'tory awaria','art. 97 k.w.','art. 28 ust. 4 p.r.d.','Kierujący unieruchomionym na przejeździe pojazdem musi go niezwłocznie usunąć, a jeśli to niemożliwe – ostrzec maszynistę.'],
+['b','Korzystanie z telefonu trzymanego w ręku podczas jazdy','500','',12,'komórka smartfon rozmowa sms','art. 97 k.w.','art. 45 ust. 2 pkt 1 p.r.d.','Kierującemu nie wolno korzystać podczas jazdy z telefonu, który wymaga trzymania słuchawki lub mikrofonu w ręku.'],
+['b','Jazda bez zapiętych pasów bezpieczeństwa','100','',5,'pasy','art. 97 k.w.','art. 39 ust. 1 p.r.d.','Kierujący i pasażerowie pojazdu wyposażonego w pasy muszą korzystać z nich podczas jazdy.'],
+['b','Przewożenie pasażera bez zapiętych pasów','100','',5,'pasy','art. 97 k.w.','art. 45 ust. 2 pkt 3 w zw. z art. 39 ust. 1 p.r.d.','Kierujący nie może przewozić pasażerów, którzy nie korzystają z pasów bezpieczeństwa.'],
+['b','Przewożenie dziecka bez fotelika','300','',5,'fotelik dziecko','art. 97 k.w.','art. 45 ust. 2 pkt 3 w zw. z art. 39 ust. 3 p.r.d.','Dziecko poniżej 150 cm wzrostu przewozi się w foteliku dostosowanym do jego wagi i wzrostu.'],
+['b','Dziecko poniżej 150 cm na przednim siedzeniu bez fotelika','300','',5,'fotelik dziecko','art. 97 k.w.','art. 45 ust. 2 pkt 6 p.r.d.','Na przednim siedzeniu dziecko poniżej 150 cm może jechać tylko w foteliku.'],
+['b','Fotelik tyłem do kierunku jazdy przy aktywnej poduszce powietrznej','300','',5,'fotelik dziecko airbag','art. 97 k.w.','art. 45 ust. 2 pkt 4 p.r.d.','Nie wolno przewozić dziecka tyłem do kierunku jazdy na siedzeniu z aktywną czołową poduszką powietrzną.'],
+['b','Jazda bez kasku motocyklem, motorowerem lub czterokołowcem','100','',5,'kask motor skuter','art. 97 k.w.','art. 40 ust. 1 p.r.d.','Kierujący i pasażer motocykla, motoroweru i czterokołowca muszą jechać w kasku ochronnym.'],
+['b','Przewożenie pasażera bez kasku na jednośladzie','100','',5,'kask motor skuter','art. 97 k.w.','art. 45 ust. 2 pkt 3 w zw. z art. 40 ust. 1 p.r.d.','Kierujący nie może przewozić pasażera bez kasku.'],
+['b','Nieustąpienie drogi pojazdowi uprzywilejowanemu, blokowanie korytarza życia','500–2500','',8,'karetka korytarz życia policja','art. 97 k.w.','art. 9 ust. 3 p.r.d.','W korku na drodze z co najmniej dwoma pasami trzeba utworzyć korytarz życia i nie wolno z niego korzystać.'],
+['b','Zajmowanie więcej niż jednego pasa ruchu','150','',6,'pasy ruchu','art. 97 k.w.','art. 16 ust. 4 p.r.d.','Kierujący jedzie jednym pasem ruchu i nie zajmuje więcej niż jednego wyznaczonego pasa.'],
+['b','Wjazd na pas dzielący jezdnie','100','',5,'pas zieleni','art. 97 k.w.','art. 45 ust. 1 pkt 5 p.r.d.','Zakazane jest wjeżdżanie na pas dzielący jezdnie.'],
+['b','Nieusunięcie pojazdu z miejsca kolizji bez rannych','150','',0,'stłuczka wypadek','art. 97 k.w.','art. 44 ust. 1 pkt 3 p.r.d.','Po kolizji bez ofiar trzeba niezwłocznie usunąć pojazdy z miejsca zdarzenia, by nie tamowały ruchu.'],
+['a','Jazda w stanie po użyciu alkoholu (0,2–0,5‰) – sprawa w sądzie','od 2500','od 5000',15,'alkohol promile pijany','art. 87 § 1 k.w.','art. 45 ust. 1 pkt 1 p.r.d.','Zakazane jest kierowanie pojazdem w stanie po użyciu alkoholu (0,2–0,5‰ we krwi lub 0,1–0,25 mg/dm³ w wydychanym powietrzu). Sąd orzeka grzywnę i może orzec zakaz prowadzenia.'],
+['a','Jazda w stanie nietrzeźwości (powyżej 0,5‰) – przestępstwo','sąd','',0,'alkohol promile pijany więzienie zakaz','art. 178a § 1 k.k.','art. 45 ust. 1 pkt 1 p.r.d.','Przestępstwo: grzywna, ograniczenie wolności lub do 3 lat więzienia, obowiązkowy zakaz prowadzenia pojazdów, świadczenie pieniężne, a od 1,5‰ przepadek pojazdu.'],
+['a','Kierowanie pojazdem bez wymaganych uprawnień','od 1500','od 3000',0,'bez prawa jazdy prawko','art. 94 § 1 k.w.','art. 3 w zw. z art. 7 ustawy o kierujących pojazdami','Pojazdem silnikowym może kierować tylko osoba z odpowiednim prawem jazdy.'],
+['a','Kierowanie bez wymaganych dokumentów przy sobie','50 za dokument','',0,'prawo jazdy dowód rejestracyjny dokumenty','art. 95 k.w.','art. 38 lub art. 71 ust. 5a p.r.d.','Kierujący musi mieć przy sobie wymagane dokumenty (prawo jazdy i dowód rejestracyjny można zastąpić aplikacją mObywatel). Maks. 250 zł.'],
+['a','Niewskazanie, kto kierował pojazdem (np. po zdjęciu z fotoradaru)','od 500','',0,'fotoradar właściciel wskazanie','art. 96 § 3 k.w.','art. 78 ust. 4 albo ust. 5 p.r.d.','Właściciel pojazdu musi na żądanie wskazać, komu powierzył pojazd. Za prędkość grzywna to co najmniej 2× stawka za wykroczenie (min. 800 zł).'],
+['a','Przewożenie nietrzeźwej osoby na rowerze, motorowerze lub motocyklu','500','',10,'alkohol pasażer','art. 97 k.w.','art. 45 ust. 2 pkt 2 p.r.d.','Na rowerze, motorowerze i motocyklu nie wolno przewozić osoby w stanie nietrzeźwości lub po użyciu alkoholu.'],
+['l','Jazda bez świateł od zmierzchu do świtu','300','',6,'światła mijania noc','art. 88 k.w.','art. 51 ust. 1 p.r.d.','Podczas jazdy trzeba mieć włączone światła mijania lub drogowe (w dzień – także dzienne).'],
+['l','Jazda bez świateł w dzień','100','',2,'światła mijania dzienne','art. 88 k.w.','art. 51 ust. 1 lub 2 p.r.d.','Przez całą dobę trzeba jechać na światłach mijania lub – w dzień przy dobrej widoczności – na światłach do jazdy dziennej.'],
+['l','Brak świateł przy ograniczonej przejrzystości powietrza','200','',2,'mgła deszcz','art. 88 k.w.','art. 30 ust. 1 pkt 1 lit. a p.r.d.','W mgle, deszczu lub śnieżycy trzeba włączyć światła mijania lub przeciwmgłowe.'],
+['l','Tylne światła przeciwmgłowe przy normalnej widoczności','100','',2,'przeciwmgielne','art. 97 k.w.','art. 30 ust. 3 p.r.d.','Tylne światła przeciwmgłowe wolno włączyć tylko, gdy widoczność jest mniejsza niż 50 m.'],
+['l','Niewłaściwe używanie przednich świateł przeciwmgłowych','100','',2,'przeciwmgielne','art. 97 k.w.','art. 51 ust. 5 p.r.d.','Przednie przeciwmgłowe można używać w mgle lub opadach, a poza tym tylko na krętej drodze oznaczonej znakami.'],
+['l','Brak oświetlenia pojazdu na postoju w słabej widoczności','150–300','',0,'postój','art. 97 k.w.','art. 52 ust. 1 lub 2 p.r.d.','Pojazd stojący na jezdni w warunkach niedostatecznej widoczności musi mieć włączone światła pozycyjne lub postojowe.'],
+['l','Nadużywanie sygnałów dźwiękowych lub świetlnych','100','',0,'klakson trąbienie długie','art. 97 k.w.','art. 29 ust. 2 pkt 1 p.r.d.','Sygnałów dźwiękowych i świetlnych nie wolno nadużywać.'],
+['l','Sygnał dźwiękowy w terenie zabudowanym (poza zagrożeniem)','100','',0,'klakson trąbienie','art. 97 k.w.','art. 29 ust. 2 pkt 2 p.r.d.','W terenie zabudowanym klakson wolno użyć tylko w razie bezpośredniego niebezpieczeństwa.'],
+['l','Tamowanie ruchu przez brak lub błędny kierunkowskaz','200','',4,'migacz kierunkowskaz','art. 97 k.w.','art. 22 ust. 5 p.r.d.','Zamiar zmiany pasa lub kierunku trzeba zasygnalizować wcześniej i wyraźnie, a po manewrze wyłączyć kierunkowskaz.'],
+['k','Parkowanie na miejscu dla osób z niepełnosprawnością („koperta”)','800','',5,'koperta inwalida','art. 92 § 1 k.w.','§ 90 ust. 2 i § 92 r.z.s. (P-18 z P-24, D-18a z T-29)','Miejsce oznaczone symbolem osoby z niepełnosprawnością jest tylko dla pojazdu z kartą parkingową. Postój z cudzą kartą: 1200 zł (art. 96b k.w.).'],
+['k','Zatrzymanie na przejeździe, skrzyżowaniu lub bliżej niż 10 m od nich','300','',5,'parkowanie','art. 97 k.w.','art. 49 ust. 1 pkt 1 p.r.d.','Zabronione jest zatrzymanie na przejeździe kolejowym, tramwajowym, skrzyżowaniu i w odległości mniejszej niż 10 m od nich.'],
+['k','Zatrzymanie w tunelu, na moście lub wiadukcie','200','',5,'parkowanie','art. 97 k.w.','art. 49 ust. 1 pkt 3 p.r.d.','Zabronione jest zatrzymanie w tunelu, na moście i wiadukcie.'],
+['k','Postój w miejscu objętym zakazem (znak B-35)','100','',1,'zakaz postoju parkowanie','art. 92 § 1 k.w.','§ 28 ust. 1 r.z.s.','Znak B-35 zakazuje postoju (zatrzymanie do 1 min jest dozwolone) po tej stronie drogi, po której stoi.'],
+['k','Zatrzymanie lub postój na chodniku wbrew przepisom','100','',0,'parkowanie chodnik','art. 97 k.w.','art. 47 p.r.d.','Na chodniku wolno stanąć tylko samochodem do 2,5 t i zostawić pieszym co najmniej 1,5 m szerokości.'],
+['k','Zatrzymanie nie przy krawędzi jezdni lub nierównolegle','100','',0,'parkowanie','art. 97 k.w.','art. 46 ust. 2 p.r.d.','Pojazd zatrzymuje się jak najbliżej prawej krawędzi jezdni i równolegle do niej.'],
+['k','Postój poza jezdnią na drodze poza terenem zabudowanym','150–300','',0,'parkowanie pobocze','art. 97 k.w.','art. 46 ust. 3 p.r.d.','Poza terenem zabudowanym pojazd na postoju ustawia się w miarę możliwości poza jezdnią.'],
+['k','Zatrzymanie na pasie dzielącym jezdnie','100','',0,'parkowanie','art. 97 k.w.','art. 49 ust. 1 pkt 8 p.r.d.','Zabronione jest zatrzymanie na pasie między jezdniami.'],
+['k','Zatrzymanie na drodze lub pasie dla rowerów','100','',0,'parkowanie ścieżka rowerowa','art. 97 k.w.','art. 49 ust. 1 pkt 11 p.r.d.','Zabronione jest zatrzymanie na drodze dla rowerów, pasie ruchu dla rowerów i w śluzie rowerowej.'],
+['k','Postój w strefie zamieszkania poza wyznaczonym miejscem','100','',0,'parkowanie osiedle','art. 97 k.w.','art. 49 ust. 2 pkt 4 p.r.d.','W strefie zamieszkania postój jest dozwolony tylko w miejscach do tego wyznaczonych.'],
+['e','Jazda pod prąd na autostradzie lub drodze ekspresowej','2000','',15,'pod prąd','art. 97 lub art. 92 § 1 k.w.','art. 16 ust. 2, art. 22 ust. 6 pkt 2 lub 3 p.r.d.; § 17 ust. 1 r.z.s.','Na jezdni dwujezdniowej jedzie się wyłącznie jezdnią po prawej stronie; zawracanie na autostradzie i ekspresówce jest zakazane.'],
+['e','Cofanie na autostradzie lub drodze ekspresowej','300','',10,'wsteczny zawracanie','art. 97 k.w.','art. 23 ust. 2 p.r.d.','Na autostradzie i drodze ekspresowej cofanie jest zakazane.'],
+['e','Zbyt mały odstęp od pojazdu z przodu','300–500','',5,'na zderzaku jazda na zderzaku','art. 97 k.w.','art. 19 ust. 3a p.r.d.','Na autostradzie i ekspresówce odstęp w metrach musi wynosić co najmniej połowę prędkości w km/h (np. 60 m przy 120 km/h).'],
+['e','Zatrzymanie lub postój poza wyznaczonym miejscem','300','',0,'pobocze','art. 97 k.w.','art. 49 ust. 3 p.r.d.','Na autostradzie i ekspresówce wolno się zatrzymać tylko w miejscach do tego przeznaczonych.'],
+['e','Nieusunięcie unieruchomionego pojazdu z jezdni','300','',0,'awaria','art. 97 k.w.','art. 49 ust. 3 p.r.d.','Unieruchomiony pojazd trzeba usunąć z jezdni lub ostrzec innych – trójkąt min. 100 m za pojazdem.'],
+['e','Wjazd pojazdem, który nie może tam jeździć','250','',0,'rower ciągnik','art. 97 k.w.','art. 45 ust. 1 pkt 4 p.r.d.','Autostradą i ekspresówką mogą jechać tylko pojazdy samochodowe o prędkości konstrukcyjnej co najmniej 40 km/h.'],
+['z','Niezastosowanie się do znaku „ruch okrężny” (C-12)','250','',5,'rondo','art. 92 § 1 k.w.','§ 36 ust. 1 r.z.s.','Znak C-12 nakazuje jazdę dookoła wyspy lub placu w kierunku wskazanym strzałkami.'],
+['z','Przekroczenie podwójnej linii ciągłej (P-4)','200','',5,'linia ciągła','art. 92 § 1 k.w.','§ 86 ust. 5 r.z.s.','Linii podwójnej ciągłej P-4 nie wolno przekraczać ani po niej jechać.'],
+['z','Niezastosowanie się do zakazu wjazdu ciężarówek (B-5)','500','',0,'tir','art. 92 § 1 k.w.','§ 18 ust. 4 r.z.s.','Znak B-5 zakazuje wjazdu samochodów ciężarowych powyżej 3,5 t (lub masy na tabliczce).'],
+['z','Niezastosowanie się do zakazów wjazdu (B-8 do B-12)','100','',0,'zakaz wjazdu','art. 92 § 1 k.w.','§ 18 ust. 9–13 r.z.s.','Znaki B-8 do B-12 zakazują wjazdu określonym pojazdom (np. rowerom, motorowerom, wozom).'],
+['m','Zawracanie w tunelu, na moście, wiadukcie lub na drodze jednokierunkowej','200','',5,'nawracanie','art. 97 k.w.','art. 22 ust. 6 pkt 1 p.r.d.','Zawracanie jest zakazane w tunelach, na mostach, wiaduktach i na drodze jednokierunkowej.'],
+['m','Cofanie w tunelu, na moście lub wiadukcie','200','',6,'wsteczny','art. 97 k.w.','art. 23 ust. 2 p.r.d.','Cofanie jest zakazane w tunelu, na moście i wiadukcie.'],
+['m','Omijanie z lewej pojazdu sygnalizującego skręt w lewo','100','',6,'skręt','art. 97 k.w.','art. 23 ust. 1 pkt 2 p.r.d.','Pojazdu, który sygnalizuje skręt w lewo, nie wolno omijać z jego lewej strony.'],
+['m','Niewłaściwe ustawienie pojazdu przed skrętem','150','',0,'skręt pas','art. 97 k.w.','art. 22 ust. 2 p.r.d.','Przed skrętem w prawo zajmuje się prawy pas, przed skrętem w lewo – lewy (na jezdni dwukierunkowej oś jezdni).'],
+['u','Używanie pojazdu w sposób zagrażający bezpieczeństwu','200','',15,'stan techniczny niesprawny','art. 97 k.w.','art. 60 ust. 1 pkt 1 p.r.d.','Nie wolno używać pojazdu, który zagraża bezpieczeństwu jadących nim osób lub innych uczestników ruchu.'],
+['u','Zasłanianie tablic rejestracyjnych','500','',8,'numery rejestracja','art. 97 k.w.','art. 60 ust. 1 p.r.d.','Tablice rejestracyjne muszą być czytelne – nie wolno ich zasłaniać ani ozdabiać.'],
+['u','Autobus szkolny bez świateł awaryjnych przy wsiadaniu dzieci','200','',5,'awaryjne dzieci','art. 97 k.w.','art. 57a ust. 1 p.r.d.','Kierowca autobusu szkolnego musi włączyć światła awaryjne, gdy dzieci wsiadają lub wysiadają.'],
+['u','Naruszenie zasad przewozu osób z niepełnosprawnością','200','',5,'','art. 97 k.w.','art. 58 ust. 1 p.r.d.','Przy wsiadaniu i wysiadaniu osób z niepełnosprawnością trzeba włączyć światła awaryjne pojazdu oznaczonego symbolem.'],
+['u','Bezpodstawne używanie sygnałów uprzywilejowania','300','',0,'koguty syrena','art. 97 k.w.','art. 53 ust. 2 p.r.d.','Pojazd uprzywilejowany może korzystać z ułatwień tylko podczas akcji związanej z ratowaniem życia, zdrowia lub mienia.'],
+['u','Brak żółtych świateł błyskowych, gdy są wymagane','200','',0,'kogut','art. 97 k.w.','art. 54 ust. 1 lub 3 p.r.d.','Pojazd wolny lub wykonujący prace na drodze musi używać żółtego sygnału błyskowego.'],
+['u','Brak oznaczenia pojazdu nauki jazdy lub egzaminacyjnego','300','',0,'L elka','art. 97 k.w.','art. 55 ust. 1 p.r.d.','Pojazd do nauki jazdy i egzaminu musi być oznaczony (tablica „L”).'],
+['u','Znak państwa niezgodny z rejestracją pojazdu','100','',0,'naklejka','art. 97 k.w.','art. 60 ust. 1 pkt 4 p.r.d.','Na pojeździe nie wolno umieszczać znaku innego państwa niż to, w którym jest zarejestrowany.'],
+['u','Pozostawienie pojazdu z pracującym silnikiem','50','',0,'silnik włączony','art. 97 k.w.','art. 60 ust. 2 pkt 1 p.r.d.','Kierującemu nie wolno oddalać się od pojazdu, gdy silnik pracuje.'],
+['u','Łańcuchy na oponach na drodze bez śniegu','100','',0,'zima','art. 97 k.w.','art. 60 ust. 3 p.r.d.','Łańcuchy przeciwślizgowe można stosować tylko na drodze pokrytej śniegiem lub lodem.'],
+['u','Palenie tytoniu lub jedzenie w czasie jazdy (np. kierowca autobusu)','50','',0,'papieros','art. 97 k.w.','art. 63 ust. 5 p.r.d.','Kierującemu pojazdem przewożącym osoby nie wolno palić tytoniu ani jeść podczas jazdy.'],
+['h','Holowanie pojazdu, którego kierowca nie ma uprawnień','250','',0,'hol','art. 97 k.w.','art. 31 ust. 1 pkt 3 p.r.d.','Holowanym pojazdem kieruje osoba z uprawnieniami do kierowania takim pojazdem.'],
+['h','Holowanie pojazdu z niesprawną kierownicą lub hamulcami','250','',0,'hol','art. 97 k.w.','art. 31 ust. 2 pkt 1 p.r.d.','Nie wolno holować pojazdu z niesprawnym układem kierowniczym lub hamulcowym (wyjątki dla podnośnika i sztywnego połączenia).'],
+['h','Holowanie więcej niż jednego pojazdu','250','',0,'hol','art. 97 k.w.','art. 31 ust. 2 pkt 3 p.r.d.','Holować można tylko jeden pojazd (z wyjątkiem pojazdu członowego).'],
+['h','Holowanie pojazdem z przyczepą lub naczepą','250','',0,'hol','art. 97 k.w.','art. 31 ust. 2 pkt 4 p.r.d.','Pojazd z przyczepą lub naczepą nie może holować innego pojazdu.'],
+['h','Brak lub złe oznaczenie pojazdu holowanego','150','',0,'trójkąt hol','art. 97 k.w.','art. 31 ust. 1 pkt 5 p.r.d.','Pojazd holowany oznacza się trójkątem ostrzegawczym z tyłu, z lewej strony.'],
+['h','Brak świateł mijania w pojeździe holującym','100','',0,'hol','art. 97 k.w.','art. 31 ust. 1 pkt 2 p.r.d.','Pojazd holujący musi jechać na światłach mijania.'],
+['h','Niewłaściwa odległość między pojazdami przy holowaniu','100','',0,'hol linka','art. 97 k.w.','art. 31 ust. 1 pkt 7 p.r.d.','Przy połączeniu giętkim odległość między pojazdami wynosi 4–6 m, przy sztywnym – do 3 m.'],
+['h','Brak lub złe oznaczenie linki holowniczej','50','',0,'hol','art. 97 k.w.','art. 31 p.r.d.','Połączenie giętkie oznacza się chorągiewkami w biało-czerwone pasy lub w inny widoczny sposób.'],
+['o','Przewóz osób ciężarówką poza kabiną','100','',5,'paka','art. 97 k.w.','art. 63 ust. 2 p.r.d.','Ciężarówką można przewozić osoby poza kabiną tylko w przystosowanej skrzyni i na określonych warunkach.'],
+['o','Przewóz osób w przyczepie','100','',5,'','art. 97 k.w.','art. 63 ust. 3 p.r.d.','Przewóz osób w przyczepach jest dozwolony tylko w wyjątkach określonych w ustawie.'],
+['o','Przewożenie większej liczby osób niż dopuszczalna','300 za osobę','',0,'za dużo osób zatrzymanie prawa jazdy','art. 97 k.w.','art. 63 ust. 1 p.r.d.','Liczba przewożonych osób nie może przekraczać liczby miejsc w dowodzie rejestracyjnym. Mandat maks. 3000 zł; przy nadmiarze powyżej 3 osób – zatrzymanie prawa jazdy na 3 mies.'],
+['pi','Wejście na przejście dla pieszych przy czerwonym świetle','200','',0,'czerwone sygnalizator przejście','art. 92 § 1 k.w.','§ 98 ust. 2 pkt 2 r.z.s.','Sygnał czerwony dla pieszych zabrania wejścia na przejście.'],
+['pi','Wchodzenie na jezdnię bezpośrednio przed jadący pojazd – na przejściu','150','',0,'wtargnięcie przejście','art. 97 k.w.','art. 14 pkt 1 lit. a p.r.d.','Pieszy nie może wchodzić na jezdnię lub przejście bezpośrednio przed jadący pojazd – także na przejściu.'],
+['pi','Wchodzenie na jezdnię bezpośrednio przed jadący pojazd – poza przejściem','200','',0,'wtargnięcie','art. 97 k.w.','art. 14 pkt 1 lit. a p.r.d.','Pieszy nie może wchodzić na jezdnię bezpośrednio przed jadący pojazd.'],
+['pi','Wchodzenie na jezdnię zza pojazdu lub innej przeszkody','200','',0,'zza autobusu','art. 97 k.w.','art. 14 pkt 1 lit. b p.r.d.','Zakazane jest wchodzenie na jezdnię spoza pojazdu lub przeszkody, która ogranicza widoczność.'],
+['pi','Korzystanie z telefonu przy przechodzeniu przez jezdnię, ograniczające obserwację','300','',0,'smartfon komórka','art. 97 k.w.','art. 14 pkt 8 p.r.d.','Pieszy na jezdni, torowisku lub przejściu nie może używać telefonu w sposób, który ogranicza obserwację drogi.'],
+['pi','Przebieganie przez jezdnię','50','',0,'bieganie','art. 97 k.w.','art. 14 pkt 4 p.r.d.','Zakazane jest przebieganie przez jezdnię.'],
+['pi','Nieskorzystanie z przejścia dla pieszych przy przechodzeniu przez jezdnię lub torowisko','50','',0,'przejście poza pasami','art. 97 k.w.','art. 13 ust. 1 p.r.d.','Przez jezdnię przechodzi się po przejściu dla pieszych, jeśli jest w pobliżu.'],
+['pi','Przechodzenie przez jezdnię bliżej niż 100 m od przejścia','50','',0,'przejście poza pasami','art. 97 k.w.','art. 13 ust. 2 p.r.d.','Poza przejściem wolno przejść dopiero, gdy najbliższe przejście jest dalej niż 100 m.'],
+['pi','Przechodzenie nie najkrótszą drogą lub nie prostopadle do jezdni','50','',0,'na skos','art. 97 k.w.','art. 13 ust. 3 p.r.d.','Poza przejściem przechodzi się najkrótszą drogą, prostopadle do osi jezdni, ustępując pierwszeństwa pojazdom.'],
+['pi','Przechodzenie w miejscu o ograniczonej widoczności – teren zabudowany','50','',0,'zakręt','art. 97 k.w.','art. 14 pkt 2 p.r.d.','Zakazane jest przechodzenie przez jezdnię w miejscu o ograniczonej widoczności drogi.'],
+['pi','Przechodzenie w miejscu o ograniczonej widoczności – poza terenem zabudowanym','100','',0,'zakręt','art. 97 k.w.','art. 14 pkt 2 p.r.d.','Zakazane jest przechodzenie przez jezdnię w miejscu o ograniczonej widoczności drogi.'],
+['pi','Przechodzenie przez jezdnię mimo przejścia podziemnego lub kładki obok','50','',0,'tunel kładka','art. 97 k.w.','art. 13 ust. 4 p.r.d.','Jeśli obok jest przejście podziemne lub nadziemne, przechodzenie przez jezdnię jest zabronione.'],
+['pi','Przechodzenie przez torowisko poza wyznaczonym miejscem','50','',0,'tramwaj tory','art. 97 k.w.','art. 13 ust. 6 p.r.d.','Torowisko wydzielone z jezdni przekracza się tylko w miejscu do tego przeznaczonym.'],
+['pi','Wchodzenie na torowisko przy opuszczonych lub opuszczanych zaporach','2000','',0,'szlaban pociąg przejazd kolejowy','art. 97 k.w.','art. 14 pkt 6 p.r.d.','Zakazane jest wchodzenie na torowisko, gdy zapory są opuszczone lub zaczęły się opuszczać.'],
+['pi','Chodzenie po drodze dla rowerów','50','',0,'ścieżka rowerowa','art. 97 k.w.','art. 11 ust. 4 p.r.d.','Pieszy może iść drogą dla rowerów tylko, gdy nie ma chodnika ani pobocza – i musi ustępować rowerom.'],
+['pi','Niechodzenie jeden za drugim po jezdni (poza chodnikiem)','50','',0,'gęsiego pobocze','art. 97 k.w.','art. 11 ust. 3 p.r.d.','Piesi idący jezdnią poruszają się jeden za drugim; obok siebie tylko przy znikomym ruchu.'],
+['pi','Brak odblasku po zmierzchu poza terenem zabudowanym','100','',0,'odblaski kamizelka','art. 97 k.w.','art. 11 ust. 4a p.r.d.','Po zmierzchu poza terenem zabudowanym pieszy na drodze musi mieć widoczny element odblaskowy.'],
+['pi','Niestosowanie się do znaków dotyczących ruchu pieszych','50','',0,'','art. 92 § 1 k.w.','§ 30 lub § 39 w zw. z § 40 r.z.s.','Pieszy stosuje się do znaków zakazu i nakazu, które go dotyczą.'],
+['ro','Jazda rowerem bez karty rowerowej (osoby 10–18 lat)','200','',0,'uprawnienia dziecko','art. 94 k.w.','art. 3 w zw. z art. 7 ust. 1 ustawy o kierujących pojazdami','Rowerem samodzielnie mogą jeździć osoby od 10 lat; do 18 lat potrzebna jest karta rowerowa.'],
+['ro','Przejeżdżanie rowerem po przejściu dla pieszych','50–100','',0,'pasy przejście','art. 86b § 2 k.w.','art. 26 ust. 3 pkt 3 p.r.d.','Rowerzysta przekracza jezdnię przejazdem dla rowerzystów; po przejściu dla pieszych rower się prowadzi.'],
+['ro','Jazda rowerem po chodniku wbrew warunkom','200','',0,'chodnik','art. 97 k.w.','art. 33 ust. 5 p.r.d.','Chodnikiem wolno jechać tylko: z dzieckiem do 10 lat, w złą pogodę lub gdy chodnik ma min. 2 m, a dozwolona prędkość na jezdni przekracza 50 km/h.'],
+['ro','Za szybka jazda rowerem po chodniku lub nieustąpienie pieszemu','300','',0,'chodnik pieszy','art. 86a k.w.','art. 33 ust. 6 p.r.d.','Na chodniku rowerzysta jedzie powoli, zachowuje szczególną ostrożność i ustępuje pieszym.'],
+['ro','Jazda poza drogą dla rowerów, gdy jest wyznaczona','100','',0,'ścieżka rowerowa jezdnia','art. 97 k.w.','art. 33 ust. 1 p.r.d.','Rowerzysta musi korzystać z drogi lub pasa dla rowerów, jeśli są wyznaczone dla kierunku, w którym jedzie.'],
+['ro','Nieustąpienie pierwszeństwa pieszemu na drodze dla pieszych i rowerów','100','',0,'pieszy','art. 90 § 1 k.w.','art. 33 ust. 1 p.r.d.','Na drodze dla pieszych i rowerów rowerzysta ustępuje pierwszeństwa pieszym.'],
+['ro','Jazda obok innego rowerzysty, utrudniająca ruch','200','',0,'parami obok siebie','art. 90 § 1 k.w.','art. 33 ust. 3 pkt 1 w zw. z ust. 3a p.r.d.','Jazda obok innego roweru jest dozwolona tylko, gdy nie utrudnia ruchu innym.'],
+['ro','Jazda rowerem bez wymaganych świateł','100–300','',0,'lampka światła oświetlenie','art. 88 lub 97 k.w.','art. 51 ust. 1 p.r.d.; § 53 rozp. o warunkach technicznych','Po zmroku rower musi mieć z przodu białe lub żółte światło, z tyłu czerwone światło i czerwony odblask.'],
+['ro','Przejazd rowerem na czerwonym świetle','500','',0,'czerwone sygnalizator','art. 92 § 1 k.w.','§ 95–98 r.z.s.','Sygnał czerwony obowiązuje każdego kierującego, także rowerzystę.'],
+['ro','Jazda uczepionym innego pojazdu','100','',0,'hol','art. 97 k.w.','art. 33 ust. 3 pkt 3 p.r.d.','Rowerzyście nie wolno czepiać się innych pojazdów.'],
+['ro','Jazda bez trzymania kierownicy co najmniej jedną ręką','50','',0,'bez trzymanki','art. 97 k.w.','art. 33 ust. 3 pkt 2 p.r.d.','Trzeba trzymać kierownicę co najmniej jedną ręką i mieć nogi na pedałach.'],
+['ro','Jazda rowerem po autostradzie lub drodze ekspresowej','250','',0,'ekspresówka','art. 97 k.w.','art. 45 ust. 1 pkt 4 p.r.d.','Rowerom nie wolno wjeżdżać na autostrady i drogi ekspresowe.'],
+['ro','Przewożenie dziecka do 7 lat bez dodatkowego siodełka','50','',0,'fotelik','art. 97 k.w.','art. 33 ust. 2 p.r.d.','Dziecko do 7 lat przewozi się rowerem tylko na dodatkowym siodełku.'],
+['ro','Jazda rowerem po użyciu alkoholu (0,2–0,5‰)','1000','',0,'alkohol promile pijany','art. 87 k.w.','art. 45 ust. 1 pkt 1 p.r.d.','Zakazane jest kierowanie każdym pojazdem, także rowerem, po użyciu alkoholu.'],
+['ro','Jazda rowerem w stanie nietrzeźwości (powyżej 0,5‰)','2500','',0,'alkohol promile pijany','art. 87 k.w.','art. 45 ust. 1 pkt 1 p.r.d.','Rowerzysta nietrzeźwy popełnia wykroczenie (nie przestępstwo). Sąd może orzec zakaz prowadzenia rowerów.'],
+['hu','Przekroczenie prędkości hulajnogą elektryczną (limit 20 km/h)','50–2500','',0,'szybkość prędkość','art. 92a k.w.','art. 20 p.r.d.','Hulajnoga elektryczna może jechać maksymalnie 20 km/h; stawki jak za prędkość w samochodzie.'],
+['hu','Jazda hulajnogą elektryczną po chodniku wbrew warunkom','200','',0,'chodnik','art. 97 k.w.','art. 33a ust. 2 p.r.d.','Chodnikiem hulajnoga może jechać tylko, gdy nie ma drogi dla rowerów, a na jezdni dozwolona prędkość przekracza 30 km/h.'],
+['hu','Za szybka jazda hulajnogą po chodniku lub nieustąpienie pieszemu','300','',0,'chodnik pieszy','art. 86a k.w.','art. 33c p.r.d.','Na chodniku jedzie się z prędkością pieszego i ustępuje pierwszeństwa pieszym.'],
+['hu','Nieustąpienie pieszemu przy włączaniu się do ruchu','50–200','',0,'pieszy','art. 86b § 2 k.w.','art. 17 ust. 2 p.r.d.','Włączając się do ruchu, trzeba ustąpić pierwszeństwa pieszym.'],
+['hu','Dopuszczenie do jazdy osoby bez uprawnień, np. dziecka poniżej 13 lat (kara dla opiekuna)','300','',0,'rodzic opiekun dziecko wiek','art. 96 § 1 pkt 2 k.w.','art. 3 w zw. z art. 7 ustawy o kierujących pojazdami','Od 3.03.2026 e-hulajnogą może jechać osoba od 13 lat; do 18 lat z kartą rowerową lub prawem jazdy.'],
+['hu','Rolki lub deskorolka: nieustąpienie pieszemu na przejściu','200','',0,'UWR wrotki','art. 90 § 1 k.w.','art. 15a ust. 6 pkt 5 p.r.d.','Osoba na urządzeniu wspomagającym ruch ustępuje pierwszeństwa pieszym na przejściu.'],
+['hu','Rolki lub deskorolka: przekraczanie jezdni poza przejściem lub przejazdem','50','',0,'UWR wrotki','art. 97 k.w.','art. 15a ust. 4 p.r.d.','Jezdnię przekracza się po przejściu dla pieszych lub przejeździe dla rowerzystów.'],
+['pp','Spożywanie alkoholu w miejscu objętym zakazem (ulica, park, plac)','100','',0,'piwo picie','art. 43¹ ust. 1 ustawy o wychowaniu w trzeźwości','art. 14 ust. 2a ustawy o wychowaniu w trzeźwości','Zakazane jest picie alkoholu w miejscach publicznych, poza miejscami do tego przeznaczonymi (np. ogródki).'],
+['pp','Zakłócanie ciszy nocnej lub spokoju krzykiem, hałasem','100–500','',0,'impreza muzyka cisza nocna 22','art. 51 § 1 k.w.','–','Karze podlega, kto krzykiem, hałasem lub innym wybrykiem zakłóca spokój, porządek publiczny lub spoczynek nocny.'],
+['pp','Wywoływanie zgorszenia w miejscu publicznym','do 500','',0,'nieobyczajny wybryk','art. 51 § 1 lub art. 140 k.w.','–','Karze podlega wywołanie zgorszenia lub nieobyczajny wybryk w miejscu publicznym.'],
+['pp','Zaśmiecanie ulicy, placu, trawnika lub zieleńca','od 50','',0,'śmieci','art. 145 k.w.','art. 10 ustawy o utrzymaniu czystości i porządku w gminach','Karze podlega, kto zanieczyszcza lub zaśmieca miejsca dostępne dla publiczności.'],
+['pp','Palenie tytoniu lub e-papierosa w miejscu objętym zakazem','50–100','',0,'papierosy przystanek','art. 13 ust. 1 ustawy o ochronie zdrowia przed następstwami używania tytoniu','art. 5 tej ustawy','Zakaz palenia obejmuje m.in. przystanki, place zabaw, szkoły, szpitale i lokale.'],
+['pp','Nieostrożne trzymanie psa (np. bez smyczy lub kagańca)','do 500','',0,'pies zwierzę','art. 77 k.w.','–','Karze podlega, kto nie zachowuje zwykłych lub nakazanych środków ostrożności przy trzymaniu zwierzęcia.'],
+['pp','Rozpalanie ognia w lesie lub bliżej niż 100 m od lasu','do 500','',0,'ognisko grill','art. 82 k.w.','art. 30 ustawy o lasach','Ogień wolno rozpalać tylko w miejscach do tego wyznaczonych przez właściciela lasu.'],
+['pp','Nieuprzątnięcie śniegu lub lodu z chodnika przy posesji','do 500','',0,'zima właściciel','art. 117 k.w.','art. 5 ust. 1 pkt 4 ustawy o utrzymaniu czystości i porządku w gminach','Właściciel nieruchomości musi uprzątać śnieg i lód z chodnika położonego wzdłuż posesji.']
+].map((r,i)=>({i,c:r[0],n:r[1],f:r[2],r:r[3],p:r[4],k:r[5],q:r[6],x:r[7],t:r[8],fn:parseInt(r[2].replace(/\D+/g,' ').trim().split(' ').pop())||0}));
+
+// Znaki drogowe rysowane w SVG: [wzorzec w nazwie/kategorii, kod znaku, opis]
+const SG=[
+[/Przekroczenie prędkości/,'B-33','ograniczenie prędkości'],
+[/wbrew znakowi zakazu wyprzedzania/,'B-25','zakaz wyprzedzania'],
+[/na zakręcie/,'A-1','niebezpieczny zakręt'],
+[/zapor|przejazd kolejowy|przejeździe kolejowym|z przejazdu/,'A-9','przejazd kolejowy z zaporami'],
+[/czerwonym|czerwone/,'S-1','sygnalizator'],
+[/przejści|pieszemu na przejściu|przepuścić pieszego/,'D-6','przejście dla pieszych'],
+[/strefie zamieszkania/,'D-40','strefa zamieszkania'],
+[/koperta/,'P-24','miejsce dla osoby z niepełnosprawnością'],
+[/B-35/,'B-35','zakaz postoju'],
+[/pod prąd/,'B-2','zakaz wjazdu'],
+[/autostrad|ekspresow/,'D-9','autostrada'],
+[/C-12/,'C-12','ruch okrężny'],
+[/P-4/,'P-4','linia podwójna ciągła'],
+[/B-5/,'B-5','zakaz wjazdu ciężarówek'],
+[/dla rowerów/,'C-13','droga dla rowerów'],
+[/chodnik/,'C-16','droga dla pieszych']];
+const sv=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`,RED='#d1001f',BL='#0057a8';
+const ring=(i,bg='#fff')=>`<circle cx="50" cy="50" r="44" fill="${bg}" stroke="${RED}" stroke-width="10"/>${i}`;
+const blueC=i=>`<circle cx="50" cy="50" r="48" fill="${BL}" stroke="#fff" stroke-width="2"/>${i}`;
+const blueS=i=>`<rect x="3" y="3" width="94" height="94" rx="8" fill="${BL}" stroke="#fff" stroke-width="3"/>${i}`;
+const tri=i=>`<path d="M50 6 96 90H4Z" fill="#ffcd00" stroke="${RED}" stroke-width="8" stroke-linejoin="round"/>${i}`;
+const car=(x,c)=>`<rect x="${x}" y="46" width="24" height="16" rx="3" fill="${c}"/><rect x="${x+4}" y="38" width="16" height="10" rx="3" fill="${c}"/><rect x="${x+2}" y="62" width="6" height="5" fill="${c}"/><rect x="${x+16}" y="62" width="6" height="5" fill="${c}"/>`;
+const man=(x,y,c='#141414')=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/><path d="M${x} ${y+6}v16M${x} ${y+22}l-6 12M${x} ${y+22}l6 12M${x-8} ${y+14}l8-6 8 6" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const bike=c=>`<g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><circle cx="30" cy="60" r="13"/><circle cx="70" cy="60" r="13"/><path d="M30 60 44 38h22L70 60M44 38l8 22 14-22M40 32h10M62 30h8"/></g>`;
+const SVG={
+'B-33':sv(ring('<text x="50" y="64" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="40" fill="#141414">50</text>')),
+'B-25':sv(ring(car(22,RED)+car(54,'#141414'))),
+'B-5':sv(ring('<rect x="22" y="38" width="36" height="22" fill="#141414"/><path d="M58 44h12l8 9v7H58Z" fill="#141414"/><circle cx="32" cy="64" r="5" fill="#141414"/><circle cx="70" cy="64" r="5" fill="#141414"/>')),
+'B-35':sv(ring('<path d="M22 22 78 78" stroke="'+RED+'" stroke-width="9"/>',BL)),
+'B-2':sv(`<circle cx="50" cy="50" r="48" fill="${RED}"/><rect x="18" y="42" width="64" height="16" fill="#fff"/>`),
+'C-12':sv(blueC('<g fill="none" stroke="#fff" stroke-width="7"><path d="M50 22a28 28 0 0 1 24 14M76 58a28 28 0 0 1-22 20M30 72a28 28 0 0 1-6-30"/></g><g fill="#fff"><path d="m80 30-2 14-12-6z"/><path d="m44 84 8-12 6 12z"/><path d="m16 48 10-10 4 12z"/></g>')),
+'C-13':sv(blueC(bike('#fff'))),
+'C-16':sv(blueC(man(50,26,'#fff'))),
+'D-6':sv(blueS('<path d="M50 12 88 84H12Z" fill="#fff"/><g fill="#141414"><rect x="22" y="72" width="10" height="8"/><rect x="38" y="72" width="10" height="8"/><rect x="54" y="72" width="10" height="8"/><rect x="70" y="72" width="8" height="8"/></g>'+man(50,36))),
+'D-9':sv(blueS('<path d="M40 88 46 30h8l6 58Z" fill="#fff"/><path d="M14 34h72v10H14z" fill="#fff"/><path d="M49 52v8M49 68v8" stroke="'+BL+'" stroke-width="3"/>')),
+'D-40':sv(blueS('<path d="M16 50 34 34l18 16v24H16Z" fill="#fff"/>'+man(64,40,'#fff')+man(80,48,'#fff'))),
+'P-24':sv(blueS('<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M42 34v26h20l8 16"/><path d="M42 46h16"/><path d="M34 52a18 18 0 1 0 26 20"/></g><circle cx="42" cy="22" r="6" fill="#fff"/>')),
+'A-1':sv(tri('<path d="M40 76V52q0-12 14-14" fill="none" stroke="#141414" stroke-width="7"/><path d="m52 28 14 10-14 10z" fill="#141414"/>')),
+'A-9':sv(tri('<g fill="#141414"><rect x="26" y="54" width="48" height="8"/><rect x="26" y="68" width="48" height="8"/><rect x="30" y="48" width="6" height="34"/><rect x="47" y="48" width="6" height="34"/><rect x="64" y="48" width="6" height="34"/></g>')),
+'S-1':sv('<rect x="30" y="4" width="40" height="92" rx="10" fill="#222"/><circle cx="50" cy="22" r="11" fill="#ff2d2d"/><circle cx="50" cy="50" r="11" fill="#5a4a10"/><circle cx="50" cy="78" r="11" fill="#124a22"/>'),
+'P-4':sv('<rect x="3" y="3" width="94" height="94" rx="8" fill="#555"/><rect x="38" y="8" width="8" height="84" fill="#fff"/><rect x="54" y="8" width="8" height="84" fill="#fff"/>')};
+const signOf=d=>{const t=d.n+' '+d.k;for(const [re,c,l] of SG)if(re.test(t)&&!(c==='C-16'&&!/^(ro|hu)$/.test(d.c))&&!(c==='D-6'&&/poza przejściem/.test(d.n)))return [c,l];return null};
+// ===== Katalog znaków drogowych (rysunki uproszczone, SVG) =====
+const K='#141414',W='#fff',Y='#ffcd00',G='#8a8d92';
+const tx=(t,s,c,y=58,x=50)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Barlow Condensed,Arial,sans-serif" font-weight="700" font-size="${s}" fill="${c}">${t}</text>`;
+const fit=(i,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${i}</g>`;
+const mir=i=>`<g transform="translate(100 0) scale(-1 1)">${i}</g>`;
+const P={
+ car:c=>`<path d="M6 64V50l10-4 12-16h42l12 16 12 4v14z" fill="${c}"/><circle cx="28" cy="66" r="10" fill="${c}"/><circle cx="72" cy="66" r="10" fill="${c}"/>`,
+ carF:c=>`<path d="M16 70V48l8-20h52l8 20v22z" fill="${c}"/><rect x="18" y="70" width="12" height="10" fill="${c}"/><rect x="70" y="70" width="12" height="10" fill="${c}"/>`,
+ truck:c=>`<rect x="4" y="24" width="58" height="38" fill="${c}"/><path d="M64 34h16l16 16v12H64z" fill="${c}"/><circle cx="22" cy="68" r="9" fill="${c}"/><circle cx="80" cy="68" r="9" fill="${c}"/>`,
+ bus:c=>`<rect x="4" y="26" width="92" height="38" rx="6" fill="${c}"/><circle cx="24" cy="68" r="9" fill="${c}"/><circle cx="76" cy="68" r="9" fill="${c}"/>`,
+ bike:c=>`<g fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"><circle cx="24" cy="64" r="16"/><circle cx="76" cy="64" r="16"/><path d="M24 64 42 36h26L76 64M42 36l10 28 16-28M36 28h12M64 26h10"/></g>`,
+ moto:c=>`<g fill="none" stroke="${c}" stroke-width="6"><circle cx="20" cy="66" r="14"/><circle cx="80" cy="66" r="14"/></g><path d="M20 66 38 44h30l12 22z" fill="${c}"/><path d="M64 44l8-16h10" stroke="${c}" stroke-width="6" fill="none"/>`,
+ tractor:c=>`<circle cx="28" cy="62" r="20" fill="none" stroke="${c}" stroke-width="8"/><circle cx="80" cy="72" r="10" fill="none" stroke="${c}" stroke-width="6"/><path d="M18 38V14h26v24h44v18H48z" fill="${c}"/>`,
+ man:c=>`<circle cx="52" cy="12" r="10" fill="${c}"/><path d="M50 26 44 56l-12 34M44 56l16 12 4 22M48 32 32 48M50 32l20 12" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ kids:c=>fit(P.man(c),2,8,.8)+fit(P.man(c),46,30,.62),
+ cow:c=>`<path d="M10 40h58l14-10 8 10-8 8v16h-8v22h-8V66H32v20h-8V58l-14-6z" fill="${c}"/>`,
+ deer:c=>`<path d="M12 52h46l10-14-8-18h5l7 12 7-12h5l-8 18 6 12-8 6v34h-8V70H30v20h-8V62l-10-4z" fill="${c}"/>`,
+ horse:c=>`<path d="M8 50h50l12-20 10-6 10 10-6 6-8-2-6 14v12h-8v22h-8V70H26v20h-8V60l-10-4z" fill="${c}"/>`,
+ tram:c=>`<rect x="14" y="30" width="72" height="48" rx="8" fill="${c}"/><path d="M50 30V16M34 10h32" stroke="${c}" stroke-width="5"/><rect x="20" y="82" width="60" height="5" fill="${c}"/>`,
+ train:c=>`<path d="M8 70V40h20V26h14v14h20l10-12h16v42z" fill="${c}"/><circle cx="24" cy="76" r="8" fill="${c}"/><circle cx="50" cy="76" r="8" fill="${c}"/><circle cx="76" cy="76" r="8" fill="${c}"/>`,
+ plane:c=>`<path d="M50 4c5 0 7 7 7 14v18l36 20v9L57 54v20l11 9v6l-18-5-18 5v-6l11-9V54L7 65v-9l36-20V18c0-7 2-14 7-14z" fill="${c}"/>`,
+ up:c=>`<path d="M40 96V38H22L50 4l28 34H60v58z" fill="${c}"/>`,
+ turn:c=>`<path d="M30 96V56q0-18 18-18h16V22l28 26-28 26V58H52q-2 0-2 2v36z" fill="${c}"/>`,
+ curve:c=>`<path d="M34 96V60q0-18 14-30l10-8-8-8h30v30l-8-8-10 8q-8 8-8 18v44z" fill="${c}"/>`,
+ dcurve:c=>`<path d="M30 96V74q0-10 16-18t16-18V22h-12L64 2l14 20H66v18q0 14-16 22t-16 16v18z" fill="${c}"/>`,
+ ring:c=>`<g fill="none" stroke="${c}" stroke-width="9"><path d="M50 20a30 30 0 0 1 26 15M78 60a30 30 0 0 1-24 22M28 76a30 30 0 0 1-6-34"/></g><g fill="${c}"><path d="m86 30-4 16-14-8z"/><path d="m42 90 8-14 8 14z"/><path d="m12 50 12-12 4 14z"/></g>`,
+ stairsD:c=>`<path d="M6 30h22v16h22v16h22v16h22v8H66V70H44V54H22V38H6z" fill="${c}"/>`,
+ x:c=>`<path d="M10 10 90 90M90 10 10 90" stroke="${c}" stroke-width="14"/>`,
+ tent:c=>`<path d="M50 14 92 84H8z" fill="${c}"/><path d="M50 40 34 84h32z" fill="#fff"/>`,
+ house:c=>`<path d="M50 10 92 46H80v40H20V46H8z" fill="${c}"/>`,
+ cam:c=>`<rect x="10" y="34" width="62" height="34" rx="4" fill="${c}"/><path d="M72 42l18-10v38l-18-10z" fill="${c}"/><circle cx="34" cy="51" r="10" fill="#fff"/>`
+};
+const RD='#d1001f',BL2='#0057a8';
+// ramki
+const fA=(i,inv)=>sv(`<path d="${inv?'M4 8h92L50 92z':'M50 6 96 90H4Z'}" fill="${Y}" stroke="${RD}" stroke-width="8" stroke-linejoin="round"/>`+(inv?'':fit(i,30,40,.4)));
+const fB=i=>sv(`<circle cx="50" cy="50" r="44" fill="#fff" stroke="${RD}" stroke-width="10"/>`+fit(i,22,22,.56));
+const fBx=i=>sv(`<circle cx="50" cy="50" r="44" fill="#fff" stroke="${RD}" stroke-width="10"/>`+fit(i,22,22,.56)+`<path d="M22 22 78 78" stroke="${RD}" stroke-width="8"/>`);
+const fEnd=i=>sv(`<circle cx="50" cy="50" r="46" fill="#fff" stroke="${G}" stroke-width="2"/>`+(i?`<g opacity=".5">${fit(i,22,22,.56)}</g>`:'')+`<g stroke="${K}" stroke-width="3"><path d="M24 82 82 24M20 74 74 20M30 86 86 30M18 66 66 18"/></g>`);
+const fC=i=>sv(`<circle cx="50" cy="50" r="47" fill="${BL2}" stroke="#fff" stroke-width="2"/>`+fit(i,18,18,.64));
+const fCx=i=>sv(`<circle cx="50" cy="50" r="47" fill="${BL2}" stroke="#fff" stroke-width="2"/>`+fit(i,18,18,.64)+`<path d="M18 82 82 18" stroke="${RD}" stroke-width="8"/>`);
+const fD=(i,x)=>sv(`<rect x="3" y="3" width="94" height="94" rx="8" fill="${BL2}" stroke="#fff" stroke-width="3"/>`+fit(i,16,16,.68)+(x?`<path d="M10 90 90 10" stroke="${RD}" stroke-width="8"/>`:''));
+const fDo=(i,x)=>sv(`<rect x="3" y="3" width="94" height="94" rx="8" fill="${BL2}" stroke="#fff" stroke-width="3"/><rect x="14" y="14" width="72" height="62" rx="4" fill="#fff"/>`+fit(i,24,18,.52)+(x?`<path d="M10 90 90 10" stroke="${RD}" stroke-width="8"/>`:''));
+const fW=(i,x)=>sv(`<rect x="3" y="14" width="94" height="72" rx="6" fill="#fff" stroke="${K}" stroke-width="3"/>`+i+(x?`<path d="M8 82 92 18" stroke="${RD}" stroke-width="7"/>`:''));
+const wTx=(a,b,c=BL2)=>tx(a,26,c,48)+(b?tx(b,15,c,70):'');
+const fZone=(inner,x)=>sv(`<rect x="3" y="8" width="94" height="84" rx="6" fill="#fff" stroke="${K}" stroke-width="3"/>`+inner+tx('STREFA',16,K,86)+(x?`<path d="M8 88 92 12" stroke="${G}" stroke-width="6"/>`:''));
+const mini=(bg,ring,t)=>`<circle cx="50" cy="42" r="28" fill="${bg}" stroke="${ring}" stroke-width="6"/>${t}`;
+
+const ZG={A:'Ostrzegawcze',B:'Zakazu',C:'Nakazu',D:'Informacyjne',G:'Przed przejazdami kolejowymi'};
+const ZN=[
+['A-1','niebezpieczny zakręt w prawo',()=>fA(P.curve(K))],
+['A-2','niebezpieczny zakręt w lewo',()=>fA(mir(P.curve(K)))],
+['A-3','niebezpieczne zakręty – pierwszy w prawo',()=>fA(P.dcurve(K))],
+['A-4','niebezpieczne zakręty – pierwszy w lewo',()=>fA(mir(P.dcurve(K)))],
+['A-5','skrzyżowanie dróg',()=>fA(`<path d="M40 0h20v40h40v20H60v40H40V60H0V40h40z" fill="${K}"/>`)],
+['A-6a','skrzyżowanie z drogą podporządkowaną po obu stronach',()=>fA(`<rect x="38" y="0" width="24" height="100" fill="${K}"/><rect x="0" y="44" width="100" height="12" fill="${K}"/>`)],
+['A-6b','skrzyżowanie z drogą podporządkowaną po prawej stronie',()=>fA(`<rect x="38" y="0" width="24" height="100" fill="${K}"/><rect x="50" y="44" width="50" height="12" fill="${K}"/>`)],
+['A-6c','skrzyżowanie z drogą podporządkowaną po lewej stronie',()=>fA(`<rect x="38" y="0" width="24" height="100" fill="${K}"/><rect x="0" y="44" width="50" height="12" fill="${K}"/>`)],
+['A-6d','wlot drogi jednokierunkowej z prawej strony',()=>fA(`<rect x="38" y="0" width="24" height="100" fill="${K}"/><rect x="62" y="44" width="38" height="12" fill="${K}"/><path d="M62 50l14-12v24z" fill="${K}"/>`)],
+['A-6e','wlot drogi jednokierunkowej z lewej strony',()=>fA(mir(`<rect x="38" y="0" width="24" height="100" fill="${K}"/><rect x="62" y="44" width="38" height="12" fill="${K}"/><path d="M62 50l14-12v24z" fill="${K}"/>`))],
+['A-7','ustąp pierwszeństwa',()=>fA('',1)],
+['A-8','skrzyżowanie o ruchu okrężnym',()=>fA(P.ring(K))],
+['A-9','przejazd kolejowy z zaporami',()=>fA(`<g fill="${K}"><rect x="0" y="30" width="100" height="14"/><rect x="0" y="56" width="100" height="14"/><rect x="8" y="22" width="10" height="60"/><rect x="45" y="22" width="10" height="60"/><rect x="82" y="22" width="10" height="60"/></g>`)],
+['A-10','przejazd kolejowy bez zapór',()=>fA(P.train(K))],
+['A-11','nierówna droga',()=>fA(`<path d="M0 90V70q12-24 25 0t25 0 25 0 25 0v20z" fill="${K}"/>`)],
+['A-11a','próg zwalniający',()=>fA(`<path d="M0 90V78h22q28-40 56 0h22v12z" fill="${K}"/>`)],
+['A-12a','zwężenie jezdni – dwustronne',()=>fA(`<path d="M20 100 32 60V0h-8M80 100 68 60V0h8" stroke="${K}" stroke-width="10" fill="none"/>`)],
+['A-12b','zwężenie jezdni – prawostronne',()=>fA(`<path d="M24 100V0M80 100 62 60V0" stroke="${K}" stroke-width="10" fill="none"/>`)],
+['A-12c','zwężenie jezdni – lewostronne',()=>fA(mir(`<path d="M24 100V0M80 100 62 60V0" stroke="${K}" stroke-width="10" fill="none"/>`))],
+['A-13','ruchomy most',()=>fA(`<path d="M0 80h30l14-46 8 4-12 42h60v10H0z" fill="${K}"/><path d="M0 92q10-6 20 0t20 0 20 0 20 0 20 0" stroke="${K}" stroke-width="4" fill="none"/>`)],
+['A-14','roboty na drodze',()=>fA(fit(P.man(K),0,0,.9)+`<path d="M60 40 86 86" stroke="${K}" stroke-width="6"/><path d="M70 92q14-20 30 0z" fill="${K}"/>`)],
+['A-15','śliska jezdnia',()=>fA(fit(P.carF(K),20,0,.6)+`<path d="M24 92q10-20 0-34M76 92q-10-20 0-34" stroke="${K}" stroke-width="6" fill="none"/>`)],
+['A-16','przejście dla pieszych',()=>fA(fit(P.man(K),10,0,.8)+`<g fill="${K}"><rect x="0" y="88" width="16" height="10"/><rect x="28" y="88" width="16" height="10"/><rect x="56" y="88" width="16" height="10"/><rect x="84" y="88" width="16" height="10"/></g>`)],
+['A-17','dzieci',()=>fA(P.kids(K))],
+['A-18a','zwierzęta gospodarskie',()=>fA(P.cow(K))],
+['A-18b','zwierzęta dzikie',()=>fA(P.deer(K))],
+['A-19','boczny wiatr',()=>fA(`<rect x="10" y="10" width="8" height="86" fill="${K}"/><path d="M18 16h70l-8 14 8 14H18z" fill="${RD}"/><path d="M18 16h24v28H18z" fill="${K}"/>`)],
+['A-20','odcinek jezdni o ruchu dwukierunkowym',()=>fA(fit(P.up(K),8,0,.7)+fit(`<g transform="rotate(180 50 50)">${P.up(K)}</g>`,46,0,.7))],
+['A-21','tramwaj',()=>fA(P.tram(K))],
+['A-22','niebezpieczny zjazd',()=>fA(`<path d="M0 30 100 90H0z" fill="${K}"/>`+tx('10%',30,K,30,70))],
+['A-23','stromy podjazd',()=>fA(mir(`<path d="M0 30 100 90H0z" fill="${K}"/>`)+tx('10%',30,K,30,30))],
+['A-24','rowerzyści',()=>fA(P.bike(K))],
+['A-25','spadające odłamki skalne',()=>fA(`<path d="M0 0h30v100H0z" fill="${K}"/><g fill="${K}"><circle cx="50" cy="30" r="8"/><circle cx="62" cy="56" r="10"/><circle cx="56" cy="86" r="12"/><circle cx="84" cy="84" r="8"/></g>`)],
+['A-26','lotnisko',()=>fA(P.plane(K))],
+['A-27','nabrzeże lub brzeg rzeki',()=>fA(fit(P.car(K),10,0,.7)+`<path d="M0 70h40v8H0z" fill="${K}"/><path d="M40 82q10-6 20 0t20 0 20 0M40 94q10-6 20 0t20 0 20 0" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['A-28','sypki żwir',()=>fA(fit(P.car(K),24,0,.7)+`<g fill="${K}"><circle cx="10" cy="80" r="4"/><circle cx="22" cy="70" r="4"/><circle cx="16" cy="92" r="4"/><circle cx="30" cy="86" r="4"/></g>`)],
+['A-29','sygnały świetlne',()=>fA(`<rect x="32" y="0" width="36" height="100" rx="8" fill="${K}"/><circle cx="50" cy="18" r="11" fill="${RD}"/><circle cx="50" cy="50" r="11" fill="${Y}"/><circle cx="50" cy="82" r="11" fill="#1a9a3a"/>`)],
+['A-30','inne niebezpieczeństwo',()=>fA(`<rect x="40" y="0" width="20" height="66" rx="6" fill="${K}"/><circle cx="50" cy="88" r="11" fill="${K}"/>`)],
+['A-31','niebezpieczne pobocze',()=>fA(`<path d="M0 40h70l30 60H0z" fill="${K}"/>`)],
+['A-32','oszronienie jezdni',()=>fA(`<g stroke="${K}" stroke-width="8" stroke-linecap="round"><path d="M50 4v92M10 27l80 46M10 73l80-46"/></g>`)],
+['A-33','zator drogowy',()=>fA(fit(P.carF(K),24,0,.52)+fit(P.carF(K),2,44,.52)+fit(P.carF(K),46,44,.52))],
+['A-34','wypadek drogowy',()=>fA(fit(P.car(K),0,30,.6)+fit(`<g transform="rotate(30 50 50)">${P.car(K)}</g>`,40,0,.6))],
+['B-1','zakaz ruchu w obu kierunkach',()=>fB('')],
+['B-2','zakaz wjazdu',()=>sv(`<circle cx="50" cy="50" r="48" fill="${RD}"/><rect x="16" y="41" width="68" height="18" fill="#fff"/>`)],
+['B-3','zakaz wjazdu pojazdów silnikowych, z wyjątkiem motocykli jednośladowych',()=>fB(fit(P.moto(K),24,0,.5)+fit(P.car(K),0,46,.7))],
+['B-3a','zakaz wjazdu autobusów',()=>fB(P.bus(K))],
+['B-4','zakaz wjazdu motocykli',()=>fB(P.moto(K))],
+['B-5','zakaz wjazdu samochodów ciężarowych',()=>fB(P.truck(K))],
+['B-6','zakaz wjazdu ciągników rolniczych',()=>fB(P.tractor(K))],
+['B-7','zakaz wjazdu pojazdów silnikowych z przyczepą',()=>fB(fit(P.car(K),0,20,.6)+`<rect x="64" y="34" width="34" height="22" fill="${K}"/><circle cx="80" cy="62" r="6" fill="${K}"/><path d="M58 50h8" stroke="${K}" stroke-width="4"/>`)],
+['B-8','zakaz wjazdu pojazdów zaprzęgowych',()=>fB(fit(P.horse(K),40,10,.6)+`<rect x="4" y="44" width="40" height="18" fill="${K}"/><circle cx="22" cy="70" r="10" fill="none" stroke="${K}" stroke-width="5"/>`)],
+['B-9','zakaz wjazdu rowerów',()=>fB(P.bike(K))],
+['B-10','zakaz wjazdu motorowerów',()=>fB(P.moto(K)+tx('M',22,'#fff',58,52))],
+['B-11','zakaz wjazdu wózków rowerowych',()=>fB(fit(P.bike(K),30,10,.7)+`<rect x="2" y="40" width="32" height="24" fill="${K}"/>`)],
+['B-12','zakaz wjazdu wózków ręcznych',()=>fB(fit(P.man(K),40,0,.9)+`<rect x="2" y="50" width="40" height="22" fill="${K}"/><circle cx="14" cy="80" r="7" fill="${K}"/><circle cx="32" cy="80" r="7" fill="${K}"/>`)],
+['B-13','zakaz wjazdu pojazdów z materiałami wybuchowymi lub łatwo zapalnymi',()=>fB(P.truck(K)+`<rect x="22" y="34" width="24" height="18" fill="#f28c00"/>`)],
+['B-13a','zakaz wjazdu pojazdów z towarami niebezpiecznymi',()=>fB(P.truck(K)+`<rect x="18" y="32" width="32" height="20" fill="#f28c00" stroke="${K}" stroke-width="3"/>`)],
+['B-14','zakaz wjazdu pojazdów z towarami mogącymi skazić wodę',()=>fB(fit(P.truck(K),20,0,.8)+`<path d="M14 30c-8 14-10 20-10 26a10 10 0 0 0 20 0c0-6-2-12-10-26z" fill="${K}"/>`)],
+['B-15','zakaz wjazdu pojazdów o szerokości ponad … m',()=>fB(tx('2,5m',30,K,62)+`<path d="M4 30l12-10v20zM96 30l-12-10v20z" fill="${K}"/>`)],
+['B-16','zakaz wjazdu pojazdów o wysokości ponad … m',()=>fB(tx('3,5m',30,K,62)+`<path d="M50 4l-10 12h20zM50 96l-10-12h20z" fill="${K}"/>`)],
+['B-17','zakaz wjazdu pojazdów o długości ponad … m',()=>fB(fit(P.truck(K),10,0,.8)+`<path d="M4 90h92M4 82v16M96 82v16" stroke="${K}" stroke-width="5"/>`+tx('10m',22,K,80))],
+['B-18','zakaz wjazdu pojazdów o rzeczywistej masie całkowitej ponad … t',()=>fB(tx('8t',46,K,66))],
+['B-19','zakaz wjazdu pojazdów o nacisku osi większym niż … t',()=>fB(tx('8t',40,K,52)+`<path d="M18 74h64" stroke="${K}" stroke-width="6"/><circle cx="18" cy="80" r="9" fill="${K}"/><circle cx="82" cy="80" r="9" fill="${K}"/>`)],
+['B-20','stop',()=>sv(`<path d="M30 3h40l27 27v40L70 97H30L3 70V30z" fill="${RD}" stroke="#fff" stroke-width="4"/>`+tx('STOP',27,'#fff',60))],
+['B-21','zakaz skręcania w lewo',()=>fBx(mir(P.turn(K)))],
+['B-22','zakaz skręcania w prawo',()=>fBx(P.turn(K))],
+['B-23','zakaz zawracania',()=>fBx(`<path d="M70 96V40a20 20 0 0 0-40 0v30H16l22 26 22-26H46V40a4 4 0 0 1 8 0v56z" fill="${K}"/>`)],
+['B-24','koniec zakazu zawracania',()=>fEnd(`<path d="M70 96V40a20 20 0 0 0-40 0v30H16l22 26 22-26H46V40a4 4 0 0 1 8 0v56z" fill="${K}"/>`)],
+['B-25','zakaz wyprzedzania',()=>fB(fit(P.carF(RD),0,10,.5)+fit(P.carF(K),50,10,.5))],
+['B-26','zakaz wyprzedzania przez samochody ciężarowe',()=>fB(fit(P.carF(K),0,10,.5)+`<rect x="50" y="20" width="46" height="46" fill="${RD}"/>`)],
+['B-27','koniec zakazu wyprzedzania',()=>fEnd(fit(P.carF(K),0,10,.5)+fit(P.carF(K),50,10,.5))],
+['B-28','koniec zakazu wyprzedzania przez samochody ciężarowe',()=>fEnd(fit(P.carF(K),0,10,.5)+`<rect x="50" y="20" width="46" height="46" fill="${K}"/>`)],
+['B-29','zakaz używania sygnałów dźwiękowych',()=>fBx(`<path d="M10 40h20l40-24v68L30 60H10z" fill="${K}"/>`)],
+['B-30','koniec zakazu używania sygnałów dźwiękowych',()=>fEnd(`<path d="M10 40h20l40-24v68L30 60H10z" fill="${K}"/>`)],
+['B-31','pierwszeństwo dla nadjeżdżających z przeciwka',()=>fB(fit(P.up(RD),2,4,.9)+fit(`<g transform="rotate(180 50 50)">${P.up(K)}</g>`,44,4,.9))],
+['B-32','stój – kontrola',()=>fB(tx('STÓJ',34,K,62))],
+['B-33','ograniczenie prędkości',()=>fB(tx('50',64,K,72))],
+['B-34','koniec ograniczenia prędkości',()=>fEnd(tx('50',64,K,72))],
+['B-35','zakaz postoju',()=>sv(`<circle cx="50" cy="50" r="44" fill="${BL2}" stroke="${RD}" stroke-width="10"/><path d="M20 20 80 80" stroke="${RD}" stroke-width="9"/>`)],
+['B-36','zakaz zatrzymywania się',()=>sv(`<circle cx="50" cy="50" r="44" fill="${BL2}" stroke="${RD}" stroke-width="10"/><path d="M20 20 80 80M80 20 20 80" stroke="${RD}" stroke-width="9"/>`)],
+['B-37','zakaz postoju w dni nieparzyste',()=>sv(`<circle cx="50" cy="50" r="44" fill="${BL2}" stroke="${RD}" stroke-width="10"/><rect x="45" y="28" width="10" height="44" fill="#fff"/>`)],
+['B-38','zakaz postoju w dni parzyste',()=>sv(`<circle cx="50" cy="50" r="44" fill="${BL2}" stroke="${RD}" stroke-width="10"/><rect x="36" y="28" width="10" height="44" fill="#fff"/><rect x="54" y="28" width="10" height="44" fill="#fff"/>`)],
+['B-39','strefa ograniczonego postoju',()=>fZone(mini(BL2,RD,`<path d="M30 22 70 62" stroke="${RD}" stroke-width="6"/>`))],
+['B-40','koniec strefy ograniczonego postoju',()=>fZone(mini(BL2,RD,`<path d="M30 22 70 62" stroke="${RD}" stroke-width="6"/>`),1)],
+['B-41','zakaz ruchu pieszych',()=>fB(P.man(K))],
+['B-42','koniec zakazów',()=>fEnd('')],
+['B-43','strefa ograniczonej prędkości',()=>fZone(mini('#fff',RD,tx('30',30,K,53)))],
+['B-44','koniec strefy ograniczonej prędkości',()=>fZone(mini('#fff',RD,tx('30',30,K,53)),1)],
+['C-1','nakaz jazdy w prawo przed znakiem',()=>fC(P.turn(W))],
+['C-2','nakaz jazdy w prawo za znakiem',()=>fC(`<g transform="rotate(90 50 50)">${P.up(W)}</g>`)],
+['C-3','nakaz jazdy w lewo przed znakiem',()=>fC(mir(P.turn(W)))],
+['C-4','nakaz jazdy w lewo za znakiem',()=>fC(`<g transform="rotate(-90 50 50)">${P.up(W)}</g>`)],
+['C-5','nakaz jazdy prosto',()=>fC(P.up(W))],
+['C-6','nakaz jazdy prosto lub w prawo',()=>fC(fit(P.up(W),-6,0,1)+fit(P.turn(W),26,20,.8))],
+['C-7','nakaz jazdy prosto lub w lewo',()=>fC(mir(fit(P.up(W),-6,0,1)+fit(P.turn(W),26,20,.8)))],
+['C-8','nakaz jazdy w prawo lub w lewo',()=>fC(`<path d="M40 96V52H24v14L0 44l24-22v14h52V22l24 22-24 22V52H60v44z" fill="#fff"/>`)],
+['C-9','nakaz jazdy z prawej strony znaku',()=>fC(`<g transform="rotate(135 50 50)">${P.up(W)}</g>`)],
+['C-10','nakaz jazdy z lewej strony znaku',()=>fC(`<g transform="rotate(-135 50 50)">${P.up(W)}</g>`)],
+['C-11','nakaz jazdy z prawej lub lewej strony znaku',()=>fC(fit(`<g transform="rotate(135 50 50)">${P.up(W)}</g>`,40,14,.58)+fit(`<g transform="rotate(-135 50 50)">${P.up(W)}</g>`,2,14,.58))],
+['C-12','ruch okrężny',()=>fC(P.ring(W))],
+['C-13','droga dla rowerów',()=>fC(P.bike(W))],
+['C-13a','koniec drogi dla rowerów',()=>fCx(P.bike(W))],
+['C-13/C-16','droga dla pieszych i rowerów',()=>fC(fit(P.man(W),0,0,1)+fit(P.bike(W),46,28,.5))],
+['C-14','prędkość minimalna',()=>fC(tx('30',60,W,70))],
+['C-15','koniec prędkości minimalnej',()=>fCx(tx('30',60,W,70))],
+['C-16','droga dla pieszych',()=>fC(P.man(W))],
+['C-16a','koniec drogi dla pieszych',()=>fCx(P.man(W))],
+['C-17','nakaz jazdy dla pojazdów z towarami niebezpiecznymi',()=>fC(P.truck(W)+`<rect x="18" y="32" width="32" height="20" fill="#f28c00"/>`)],
+['C-18','nakaz używania łańcuchów przeciwpoślizgowych',()=>fC(`<circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="12"/><g stroke="#fff" stroke-width="5"><path d="M50 4v92M4 50h92M18 18l64 64M82 18 18 82"/></g>`)],
+['C-19','koniec nakazu używania łańcuchów przeciwpoślizgowych',()=>fCx(`<circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="12"/><g stroke="#fff" stroke-width="5"><path d="M50 4v92M4 50h92"/></g>`)],
+['D-1','droga z pierwszeństwem',()=>sv(`<path d="M50 4 96 50 50 96 4 50z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M50 20 80 50 50 80 20 50z" fill="${Y}"/>`)],
+['D-2','koniec drogi z pierwszeństwem',()=>sv(`<path d="M50 4 96 50 50 96 4 50z" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M50 20 80 50 50 80 20 50z" fill="${Y}"/><path d="M24 76 76 24" stroke="${K}" stroke-width="8"/>`)],
+['D-3','droga jednokierunkowa',()=>fD(P.up(W))],
+['D-4a','droga bez przejazdu',()=>fD(`<rect x="38" y="30" width="24" height="70" fill="#fff"/><rect x="14" y="12" width="72" height="18" fill="${RD}"/>`)],
+['D-4b','wjazd na drogę bez przejazdu',()=>fD(`<rect x="10" y="60" width="80" height="16" fill="#fff"/><rect x="58" y="14" width="16" height="50" fill="#fff"/><rect x="46" y="4" width="40" height="12" fill="${RD}"/>`)],
+['D-5','pierwszeństwo na zwężonym odcinku jezdni',()=>fD(fit(P.up(W),-4,0,.9)+fit(`<g transform="rotate(180 50 50)">${P.up(RD)}</g>`,46,10,.9))],
+['D-6','przejście dla pieszych',()=>SVG['D-6']],
+['D-6a','przejazd dla rowerzystów',()=>fD(P.bike(W))],
+['D-6b','przejście dla pieszych i przejazd dla rowerzystów',()=>fD(fit(P.man(W),-4,0,.9)+fit(P.bike(W),44,40,.56))],
+['D-7','droga ekspresowa',()=>fD(P.carF(W))],
+['D-8','koniec drogi ekspresowej',()=>fD(P.carF(W),1)],
+['D-9','autostrada',()=>SVG['D-9']],
+['D-10','koniec autostrady',()=>fD(`<path d="M40 100 46 30h8l6 70Z" fill="#fff"/><path d="M4 30h92v14H4z" fill="#fff"/>`,1)],
+['D-11','początek pasa ruchu dla autobusów',()=>fD(tx('BUS',36,W,40)+fit(P.up(W),32,48,.36))],
+['D-12','pas ruchu dla autobusów',()=>fD(tx('BUS',40,W,62))],
+['D-13','początek pasa ruchu powolnego',()=>fD(fit(P.up(W),0,10,.8)+fit(P.truck(W),50,20,.5))],
+['D-14','koniec pasa ruchu',()=>fD(`<path d="M20 100V0M50 100V20M80 100V60L50 20" stroke="#fff" stroke-width="8" fill="none"/>`)],
+['D-15','przystanek autobusowy',()=>fDo(P.bus(K))],
+['D-16','przystanek trolejbusowy',()=>fDo(P.bus(K)+`<path d="M40 26 56 2M54 26 70 2" stroke="${K}" stroke-width="4"/>`)],
+['D-17','przystanek tramwajowy',()=>fDo(P.tram(K))],
+['D-18','parking',()=>fD(tx('P',96,W,86))],
+['D-18a','parking – miejsce zastrzeżone',()=>fD(tx('P',70,W,62)+tx('ZASTRZEŻONE',14,W,94))],
+['D-18b','parking zadaszony',()=>fD(`<path d="M10 30 50 6l40 24" stroke="#fff" stroke-width="8" fill="none"/>`+tx('P',72,W,96))],
+['D-19','postój taksówek',()=>fD(tx('TAXI',40,W,64))],
+['D-20','koniec postoju taksówek',()=>fD(tx('TAXI',40,W,64),1)],
+['D-21','szpital',()=>fD(tx('H',96,W,86))],
+['D-21a','policja',()=>fDo(tx('POLICJA',22,K,60))],
+['D-22','punkt opatrunkowy',()=>fDo(`<path d="M38 10h24v28h28v24H62v28H38V62H10V38h28z" fill="${RD}"/>`)],
+['D-23','stacja paliwowa',()=>fDo(`<rect x="24" y="10" width="40" height="80" rx="4" fill="${K}"/><rect x="32" y="18" width="24" height="20" fill="#fff"/><path d="M64 30h10v44a6 6 0 0 0 12 0V36L76 24" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['D-23a','stacja paliwowa tylko z gazem',()=>fDo(`<rect x="24" y="10" width="40" height="80" rx="4" fill="${K}"/>`+tx('LPG',17,'#fff',60,44))],
+['D-24','telefon',()=>fDo(`<path d="M14 30q36-24 72 0l-6 16-16-4v-8q-14-4-28 0v8l-16 4z" fill="${K}"/><rect x="26" y="52" width="48" height="36" rx="6" fill="${K}"/>`)],
+['D-25','poczta',()=>fDo(`<path d="M10 70q0-36 40-36h30l10-12v52L80 62H54q-10 0-10 10" stroke="${K}" stroke-width="8" fill="none"/>`)],
+['D-26','stacja obsługi technicznej',()=>fDo(`<path d="M20 86 62 44a18 18 0 1 1 10 10L30 96z" fill="${K}"/>`)],
+['D-26a','wulkanizacja',()=>fDo(`<circle cx="50" cy="50" r="38" fill="${K}"/><circle cx="50" cy="50" r="16" fill="#fff"/>`)],
+['D-26b','myjnia',()=>fDo(fit(P.car(K),0,30,1)+`<g fill="${K}"><circle cx="30" cy="20" r="5"/><circle cx="50" cy="14" r="5"/><circle cx="70" cy="20" r="5"/></g>`)],
+['D-26c','toaleta publiczna',()=>fDo(tx('WC',56,K,70))],
+['D-26d','natryski',()=>fDo(`<path d="M30 30h40l10 14H20z" fill="${K}"/><path d="M28 54v30M42 54v36M58 54v36M72 54v30" stroke="${K}" stroke-width="5" stroke-dasharray="6 6"/>`)],
+['D-27','bufet lub kawiarnia',()=>fDo(`<path d="M18 30h52v30a20 20 0 0 1-20 20H38a20 20 0 0 1-20-20z" fill="${K}"/><path d="M70 38h8a10 10 0 0 1 0 20h-8" stroke="${K}" stroke-width="6" fill="none"/><rect x="10" y="86" width="70" height="6" fill="${K}"/>`)],
+['D-28','restauracja',()=>fDo(`<path d="M30 8v84M22 8v24q8 8 16 0V8M66 8q-12 10-12 40h12v44" stroke="${K}" stroke-width="7" fill="none"/>`)],
+['D-29','hotel (motel)',()=>fDo(`<rect x="8" y="50" width="84" height="20" fill="${K}"/><rect x="8" y="30" width="8" height="56" fill="${K}"/><rect x="84" y="56" width="8" height="30" fill="${K}"/><circle cx="30" cy="40" r="9" fill="${K}"/>`)],
+['D-30','obozowisko (kemping)',()=>fDo(P.tent(K))],
+['D-31','kemping z podłączeniem elektrycznym do przyczep',()=>fDo(fit(P.tent(K),0,0,.7)+`<rect x="70" y="50" width="26" height="30" fill="${K}"/><path d="M76 50V40M90 50V40" stroke="${K}" stroke-width="5"/>`)],
+['D-32','pole biwakowe',()=>fDo(fit(P.tent(K),30,20,.7)+`<path d="M20 10 36 50H4z" fill="${K}"/><rect x="17" y="50" width="6" height="40" fill="${K}"/>`)],
+['D-33','schronisko młodzieżowe',()=>fDo(P.house(K))],
+['D-34','punkt informacji turystycznej',()=>fDo(tx('i',96,K,92))],
+['D-34a','informacja radiowa o ruchu drogowym',()=>fDo(tx('RADIO',28,K,58))],
+['D-35','przejście podziemne dla pieszych',()=>fD(fit(P.man(W),50,0,.5)+P.stairsD(W))],
+['D-35a','schody ruchome w dół',()=>fD(P.stairsD(W)+fit(`<g transform="rotate(135 50 50)">${P.up(W)}</g>`,50,0,.45))],
+['D-36','przejście nadziemne dla pieszych',()=>fD(mir(P.stairsD(W))+fit(P.man(W),0,0,.5))],
+['D-36a','schody ruchome w górę',()=>fD(mir(P.stairsD(W))+fit(`<g transform="rotate(45 50 50)">${P.up(W)}</g>`,50,0,.45))],
+['D-37','tunel',()=>fD(`<path d="M6 96V50a44 44 0 0 1 88 0v46H74V54a24 24 0 0 0-48 0v42z" fill="#fff"/>`)],
+['D-38','koniec tunelu',()=>fD(`<path d="M6 96V50a44 44 0 0 1 88 0v46H74V54a24 24 0 0 0-48 0v42z" fill="#fff"/>`,1)],
+['D-39','dopuszczalne prędkości',()=>sv(`<rect x="3" y="3" width="94" height="94" rx="6" fill="${BL2}"/><rect x="8" y="8" width="84" height="84" rx="4" fill="#fff"/>`+tx('50 · 90',18,K,34)+tx('120 · 140',18,K,58)+tx('PL',18,BL2,84))],
+['D-40','strefa zamieszkania',()=>SVG['D-40']],
+['D-41','koniec strefy zamieszkania',()=>sv(SVG['D-40'].replace('</svg>',`<path d="M10 90 90 10" stroke="${RD}" stroke-width="8"/></svg>`).replace(/^<svg[^>]*>/,'').replace('</svg>',''))],
+['D-42','obszar zabudowany',()=>fW(`<path d="M10 76V44h14V30h10v14h12V20l10-10 10 10v24h10V36h14v40z" fill="${K}"/>`)],
+['D-43','koniec obszaru zabudowanego',()=>fW(`<path d="M10 76V44h14V30h10v14h12V20l10-10 10 10v24h10V36h14v40z" fill="${K}"/>`,1)],
+['D-44','strefa parkowania',()=>fW(tx('P',54,BL2,62)+tx('STREFA',16,K,80))],
+['D-45','koniec strefy parkowania',()=>fW(tx('P',54,BL2,62)+tx('STREFA',16,K,80),1)],
+['D-46','droga wewnętrzna',()=>fW(tx('DROGA',20,K,46)+tx('WEWNĘTRZNA',11.5,K,66))],
+['D-47','koniec drogi wewnętrznej',()=>fW(tx('DROGA',20,K,46)+tx('WEWNĘTRZNA',11.5,K,66),1)],
+['D-48','zmiana pierwszeństwa',()=>fW(`<path d="M50 80V24h30" stroke="${K}" stroke-width="10" fill="none"/><path d="M20 52h30" stroke="${K}" stroke-width="5"/>`)],
+['D-49','pobór opłat',()=>fD(`<path d="M10 90V40h80v50" stroke="#fff" stroke-width="8" fill="none"/><rect x="10" y="20" width="80" height="12" fill="#fff"/>`+tx('zł',34,W,80))],
+['D-50','zatoka',()=>fD(`<path d="M30 0v100M70 0v20l20 14v32L70 80v20" stroke="#fff" stroke-width="7" fill="none"/>`)],
+['D-51','automatyczna kontrola prędkości',()=>fD(P.cam(W))],
+['D-51a','automatyczny odcinkowy pomiar prędkości',()=>fD(fit(P.cam(W),0,0,.8)+tx('ODCINEK',16,W,94))],
+['D-51b','koniec odcinkowego pomiaru prędkości',()=>fD(fit(P.cam(W),0,0,.8)+tx('ODCINEK',16,W,94),1)],
+['D-52','strefa ruchu',()=>fW(tx('STREFA',19,K,46)+tx('RUCHU',19,K,70))],
+['D-53','koniec strefy ruchu',()=>fW(tx('STREFA',19,K,46)+tx('RUCHU',19,K,70),1)],
+['D-54','strefa czystego transportu',()=>fW(tx('STREFA',14,'#1a8a3a',38)+tx('CZYSTEGO',14,'#1a8a3a',56)+tx('TRANSPORTU',11,'#1a8a3a',74))],
+['D-55','koniec strefy czystego transportu',()=>fW(tx('STREFA',14,'#1a8a3a',38)+tx('CZYSTEGO',14,'#1a8a3a',56)+tx('TRANSPORTU',11,'#1a8a3a',74),1)],
+['G-3','krzyż św. Andrzeja przed przejazdem jednotorowym',()=>sv(`<g transform="rotate(35 50 50)"><rect x="-6" y="42" width="112" height="16" fill="#fff" stroke="${RD}" stroke-width="2"/><g fill="${RD}"><rect x="14" y="42" width="14" height="16"/><rect x="72" y="42" width="14" height="16"/></g></g><g transform="rotate(-35 50 50)"><rect x="-6" y="42" width="112" height="16" fill="#fff" stroke="${RD}" stroke-width="2"/><g fill="${RD}"><rect x="14" y="42" width="14" height="16"/><rect x="72" y="42" width="14" height="16"/></g></g>`)],
+['G-4','krzyż św. Andrzeja przed przejazdem wielotorowym',()=>sv(`<g transform="translate(0 -10) scale(1 .8)"><g transform="rotate(35 50 50)"><rect x="-6" y="42" width="112" height="16" fill="#fff" stroke="${RD}" stroke-width="2"/><rect x="20" y="42" width="14" height="16" fill="${RD}"/></g><g transform="rotate(-35 50 50)"><rect x="-6" y="42" width="112" height="16" fill="#fff" stroke="${RD}" stroke-width="2"/><rect x="66" y="42" width="14" height="16" fill="${RD}"/></g></g><g transform="translate(50 82)"><g transform="rotate(35)"><rect x="-22" y="-5" width="44" height="10" fill="#fff" stroke="${RD}" stroke-width="2"/></g><g transform="rotate(-35)"><rect x="-22" y="-5" width="44" height="10" fill="#fff" stroke="${RD}" stroke-width="2"/></g></g>`)]
+].map(([c,n,f])=>({c,n,g:c[0],svg:f()}));
+// ===== Pozostałe grupy znaków =====
+const AS='#4a4d52',OR='#f28c00',GR='#1a7a3a',BR='#7a4a24',YL='#ffd200';
+const asp=i=>sv(`<rect x="3" y="3" width="94" height="94" rx="6" fill="${AS}"/>`+i);
+const pl=(i,bg='#fff')=>sv(`<rect x="3" y="20" width="94" height="60" rx="4" fill="${bg}" stroke="${K}" stroke-width="3"/>`+i);
+const ptx=(t,s=30,c=K,y=60)=>tx(t,s,c,y);
+const pfit=i=>fit(i,32,26,.36);
+const brd=(bg,i,fg='#fff')=>sv(`<rect x="3" y="14" width="94" height="72" rx="6" fill="${bg}" stroke="${fg==='#fff'?'#fff':K}" stroke-width="3"/>`+i);
+const arrW=(i,bg='#fff',fg=K)=>sv(`<path d="M3 26h70l24 24-24 24H3z" fill="${bg}" stroke="${fg}" stroke-width="3"/>`+i);
+const wl=(x,dash)=>`<path d="M${x} 6v88" stroke="#fff" stroke-width="8"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const lamp=(a,b,c)=>sv(`<rect x="30" y="3" width="40" height="94" rx="8" fill="#222"/>`+[a,b,c].map((l,k)=>`<g transform="translate(50 ${20+k*30})">${l}</g>`).join(''));
+const L=(col)=>`<circle r="11" fill="${col}"/>`;
+const off=L('#3a3a3a');
+const sArr=(col,rot)=>`<circle r="11" fill="#111"/><g transform="rotate(${rot}) scale(.18) translate(-50 -50)">${P.up(col)}</g>`;
+const stripes=(n,left)=>sv(`<rect x="36" y="3" width="28" height="94" fill="#fff" stroke="${K}" stroke-width="2"/>`+Array.from({length:n},(_,k)=>`<path d="${left?`M36 ${22+k*24} 64 ${8+k*24}`:`M36 ${8+k*24} 64 ${22+k*24}`}" stroke="${RD}" stroke-width="9"/>`).join(''));
+const andr=``;
+const tri2=(i,col=RD)=>sv(`<path d="M50 6 96 90H4Z" fill="#fff" stroke="${col}" stroke-width="8" stroke-linejoin="round"/>`+fit(i,30,40,.4));
+const sq=i=>sv(`<rect x="8" y="8" width="84" height="84" fill="#fff" stroke="${K}" stroke-width="4"/>`+i);
+const bridge=i=>sv(`<circle cx="50" cy="50" r="46" fill="${YL}" stroke="${K}" stroke-width="3"/>`+i);
+
+const ZN2=[
+// P – poziome
+['P-1','linia pojedyncza przerywana',()=>asp(wl(50,'16 12'))],
+['P-2','linia pojedyncza ciągła',()=>asp(wl(50))],
+['P-3','linia jednostronnie przekraczalna',()=>asp(wl(42)+wl(58,'16 12'))],
+['P-4','linia podwójna ciągła',()=>asp(wl(42)+wl(58))],
+['P-5','linia podwójna przerywana',()=>asp(wl(42,'16 12')+wl(58,'16 12'))],
+['P-6','linia ostrzegawcza',()=>asp(wl(50,'26 6'))],
+['P-7a','linia krawędziowa przerywana',()=>asp(`<path d="M20 6v88" stroke="#fff" stroke-width="12" stroke-dasharray="10 10"/>`)],
+['P-7b','linia krawędziowa ciągła',()=>asp(`<path d="M20 6v88" stroke="#fff" stroke-width="12"/>`)],
+['P-8a','strzałka kierunkowa na wprost',()=>asp(fit(P.up('#fff'),20,6,.6))],
+['P-8b','strzałka kierunkowa do skręcania',()=>asp(fit(P.turn('#fff'),14,8,.72))],
+['P-8c','strzałka kierunkowa do zawracania',()=>asp(fit(`<g transform="rotate(180 50 50)"><path d="M70 96V40a20 20 0 0 0-40 0v30H16l22 26 22-26H46V40a4 4 0 0 1 8 0v56z" fill="#fff"/></g>`,14,8,.72))],
+['P-9','strzałka naprowadzająca',()=>asp(`<path d="M30 94V40L18 44 40 8l14 40-12-4v50z" fill="#fff"/>`+wl(74,'16 12'))],
+['P-10','przejście dla pieszych',()=>asp([10,30,50,70].map(y=>`<rect x="6" y="${y+4}" width="88" height="10" fill="#fff"/>`).join(''))],
+['P-11','przejazd dla rowerzystów',()=>asp(`<path d="M30 6v88M70 6v88" stroke="#fff" stroke-width="10" stroke-dasharray="10 10"/>`)],
+['P-12','linia bezwzględnego zatrzymania – stop',()=>asp(`<rect x="6" y="40" width="88" height="20" fill="#fff"/>`)],
+['P-13','linia warunkowego zatrzymania złożona z trójkątów',()=>asp([8,32,56,80].map(x=>`<path d="M${x} 40h14l-7 20z" fill="#fff"/>`).join(''))],
+['P-14','linia warunkowego zatrzymania złożona z prostokątów',()=>asp(`<path d="M6 50h88" stroke="#fff" stroke-width="12" stroke-dasharray="14 8"/>`)],
+['P-15','trójkąt podporządkowania',()=>asp(`<path d="M50 88 22 14h56z" fill="none" stroke="#fff" stroke-width="8"/>`)],
+['P-16','napis „stop”',()=>asp(tx('STOP',27,'#fff',60))],
+['P-17','linia przystankowa',()=>asp(`<path d="M6 70l11-30 11 30 11-30 11 30 11-30 11 30 11-30 11 30" stroke="${YL}" stroke-width="6" fill="none"/>`)],
+['P-18','stanowisko postojowe',()=>asp(`<path d="M10 20h80M10 50h80M10 80h80M90 20v60" stroke="#fff" stroke-width="5" fill="none"/>`)],
+['P-19','linia wyznaczająca pas postojowy',()=>asp(`<path d="M6 50h88" stroke="#fff" stroke-width="6" stroke-dasharray="16 10"/>`)],
+['P-20','koperta',()=>asp(`<rect x="12" y="20" width="76" height="60" fill="none" stroke="#fff" stroke-width="5"/><path d="M12 20 88 80M88 20 12 80" stroke="#fff" stroke-width="5"/>`)],
+['P-21','powierzchnia wyłączona',()=>asp(`<path d="M50 6 90 94H10z" fill="none" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="5"><path d="M30 60l30-30M22 80l46-46M40 90l38-38"/></g>`)],
+['P-22','napis „BUS”',()=>asp(tx('BUS',38,'#fff',62))],
+['P-23','symbol roweru',()=>asp(fit(P.bike('#fff'),10,10,.8))],
+['P-24','miejsce dla pojazdu osoby niepełnosprawnej',()=>asp(fit(`<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M42 34v26h20l8 16"/><path d="M42 46h16"/><path d="M34 52a18 18 0 1 0 26 20"/></g><circle cx="42" cy="22" r="6" fill="#fff"/>`,6,6,.9))],
+['P-25','próg zwalniający',()=>asp(`<rect x="6" y="34" width="88" height="32" fill="#fff"/>`+[10,34,58,82].map(x=>`<path d="M${x} 66l4-14 4 14z" fill="${AS}"/>`).join(''))],
+// T – tabliczki
+['T-1','odległość znaku ostrzegawczego od miejsca niebezpiecznego',()=>pl(ptx('150 m'))],
+['T-1a','odległość od początku lub końca drogi albo pasa ruchu',()=>pl(ptx('500 m',30,'#fff'),BL2)],
+['T-2','długość odcinka, na którym występuje niebezpieczeństwo',()=>pl(`<path d="M16 30v40M10 36l6-8 6 8M10 64l6 8 6-8" stroke="${K}" stroke-width="3" fill="none"/>`+tx('2 km',26,K,62,58))],
+['T-3','koniec odcinka występowania niebezpieczeństwa',()=>pl(`<path d="M16 30v34M10 58l6 8 6-8M8 70h16" stroke="${K}" stroke-width="3" fill="none"/>`+tx('KONIEC',18,K,58,58))],
+['T-3a','koniec miejsca przeznaczonego na postój',()=>pl(`<path d="M10 50h70M72 40l10 10-10 10M86 36v28" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['T-4','liczba zakrętów',()=>pl(ptx('4',44,K,66))],
+['T-5','początek drogi krętej',()=>pl(`<path d="M50 74q-14-6 0-12t0-12 0-12 0-12" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['T-6a','przebieg drogi z pierwszeństwem (na drodze z pierwszeństwem)',()=>pl(`<path d="M50 76V50h30" stroke="${K}" stroke-width="9" fill="none"/><path d="M20 50h30M50 24v26" stroke="${K}" stroke-width="3"/>`)],
+['T-6b','układ dróg podporządkowanych (na drodze z pierwszeństwem)',()=>pl(`<path d="M50 76V24" stroke="${K}" stroke-width="9"/><path d="M20 50h60" stroke="${K}" stroke-width="3"/>`)],
+['T-6c','przebieg drogi z pierwszeństwem (na drodze podporządkowanej)',()=>pl(`<path d="M20 50h30V24" stroke="${K}" stroke-width="9" fill="none"/><path d="M50 50v26M50 50h30" stroke="${K}" stroke-width="3"/>`)],
+['T-7','układ torów i drogi na przejeździe',()=>pl(`<path d="M50 76V24" stroke="${K}" stroke-width="9"/><path d="M14 36 86 64M14 46 86 74" stroke="${K}" stroke-width="3"/>`)],
+['T-8','miejsce skierowania ruchu na tory tramwajowe',()=>pl(fit(P.tram(K),12,24,.32)+`<path d="M56 70V40h20" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['T-9','rzeczywista wielkość spadku lub wzniesienia',()=>pl(ptx('12%',34))],
+['T-10','bocznica kolejowa',()=>pl(`<path d="M10 66h80M20 66 70 34h20" stroke="${K}" stroke-width="4" fill="none"/>`)],
+['T-11','przeprawa promowa',()=>pl(`<path d="M18 50h64l-8 16H26z" fill="${K}"/><rect x="36" y="36" width="24" height="14" fill="${K}"/><path d="M10 72q10-6 20 0t20 0 20 0 20 0" stroke="${K}" stroke-width="3" fill="none"/>`)],
+['T-12','podłużny uskok nawierzchni',()=>pl(`<path d="M10 62h40v-12h40" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['T-13','odcinek z koleinami',()=>pl(`<path d="M10 40h80M10 60q20 10 40 0t40 0" stroke="${K}" stroke-width="5" fill="none"/>`)],
+['T-14','miejsce częstych wypadków',()=>pl(fit(P.car(K),12,26,.36)+fit(`<g transform="rotate(30 50 50)">${P.car(K)}</g>`,48,22,.36))],
+['T-15','miejsce częstych wypadków na śliskiej jezdni po deszczu',()=>pl(fit(P.carF(K),36,26,.3)+`<path d="M20 36v8M28 44v8M72 36v8M80 44v8" stroke="${K}" stroke-width="3"/>`)],
+['T-16','miejsce wyjazdu pojazdów uprzywilejowanych',()=>pl(ptx('WYJAZD',18))],
+['T-17','granica państwa',()=>pl(ptx('GRANICA',18))],
+['T-18','nieoczekiwana zmiana kierunku ruchu',()=>pl(`<path d="M20 70V40h40V28l20 20-20 20V56H36v14" fill="${K}"/>`)],
+['T-19','informacja o malowaniu znaków poziomych',()=>pl(`<path d="M50 30v40" stroke="${K}" stroke-width="5" stroke-dasharray="8 6"/>`+ptx('!',30,K,60))],
+['T-20','długość odcinka drogi, na którym obowiązuje zakaz',()=>pl(`<path d="M14 30v40M8 36l6-8 6 8M8 64l6 8 6-8" stroke="${K}" stroke-width="3" fill="none"/>`+tx('100 m',24,K,60,58))],
+['T-21','odległość do miejsca, od którego obowiązuje zakaz',()=>pl(`<path d="M14 66V30M8 36l6-8 6 8" stroke="${K}" stroke-width="3" fill="none"/>`+tx('50 m',24,K,60,58))],
+['T-22','znak nie dotyczy rowerów jednośladowych',()=>pl(pfit(P.bike(K)))],
+['T-23a','tabliczka: motocykle',()=>pl(pfit(P.moto(K)))],
+['T-23b','tabliczka: samochody ciężarowe powyżej 3,5 t',()=>pl(pfit(P.truck(K)))],
+['T-23c','tabliczka: ciągniki rolnicze',()=>pl(pfit(P.tractor(K)))],
+['T-23d','tabliczka: pojazdy silnikowe z przyczepą',()=>pl(fit(P.car(K),14,28,.36)+`<rect x="54" y="42" width="24" height="16" fill="${K}"/>`)],
+['T-23e','tabliczka: pojazdy z przyczepą kempingową',()=>pl(fit(P.car(K),10,28,.36)+`<path d="M50 60V40h30l6 10v10z" fill="${K}"/>`)],
+['T-23f','tabliczka: autobusy',()=>pl(pfit(P.bus(K)))],
+['T-23g','tabliczka: trolejbusy',()=>pl(pfit(P.bus(K))+`<path d="M44 34l10-10M54 34l10-10" stroke="${K}" stroke-width="3"/>`)],
+['T-23h','tabliczka: pojazdy z towarami niebezpiecznymi',()=>pl(pfit(P.truck(K))+`<rect x="38" y="38" width="12" height="8" fill="${OR}"/>`)],
+['T-23i','tabliczka: pojazdy z materiałami wybuchowymi lub łatwo zapalnymi',()=>pl(pfit(P.truck(K))+`<path d="M42 46l4-12 4 12z" fill="${OR}"/>`)],
+['T-23j','tabliczka: pojazdy z towarami mogącymi skazić wodę',()=>pl(fit(P.truck(K),40,26,.36)+`<path d="M24 36c-6 10-8 14-8 18a8 8 0 0 0 16 0c0-4-2-8-8-18z" fill="${K}"/>`)],
+['T-24','pojazd zostanie usunięty na koszt właściciela',()=>pl(ptx('ODHOLUJEMY',12.5))],
+['T-25a','początek zakazu postoju lub zatrzymywania',()=>pl(`<path d="M20 36v28M20 50h50" stroke="${K}" stroke-width="5"/><path d="M70 40l14 10-14 10z" fill="${K}"/>`)],
+['T-25b','kontynuacja zakazu postoju lub zatrzymywania',()=>pl(`<path d="M28 50h44" stroke="${K}" stroke-width="5"/><path d="M28 40 14 50l14 10zM72 40l14 10-14 10z" fill="${K}"/>`)],
+['T-25c','odwołanie zakazu postoju lub zatrzymywania',()=>pl(`<path d="M80 36v28M30 50h50" stroke="${K}" stroke-width="5"/><path d="M30 40 16 50l14 10z" fill="${K}"/>`)],
+['T-26','zakaz dotyczy strony placu',()=>pl(`<rect x="24" y="30" width="52" height="40" fill="none" stroke="${K}" stroke-width="3"/><path d="M24 30h52" stroke="${RD}" stroke-width="7"/>`)],
+['T-27','przejście szczególnie uczęszczane przez dzieci',()=>pl(fit(P.kids(K),30,24,.4),'#d7f000')],
+['T-28','za przejazd drogą pobierana jest opłata',()=>pl(ptx('OPŁATA',22,'#fff'),BL2)],
+['T-29','miejsca dla pojazdów osób niepełnosprawnych',()=>pl(fit(`<g fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"><path d="M42 34v26h20l8 16"/><path d="M42 46h16"/><path d="M34 52a18 18 0 1 0 26 20"/></g><circle cx="42" cy="22" r="7" fill="${K}"/>`,30,24,.42))],
+['T-30','sposób ustawienia pojazdu przy krawędzi jezdni',()=>pl(`<path d="M10 70h80" stroke="${K}" stroke-width="3"/><rect x="20" y="40" width="26" height="14" fill="${K}"/><rect x="54" y="52" width="26" height="14" fill="${K}"/>`)],
+['T-34','pobór opłaty elektronicznej',()=>pl(`<rect x="34" y="34" width="32" height="32" rx="4" fill="#fff"/><rect x="40" y="40" width="20" height="10" fill="${OR}"/>`,OR)],
+// F – uzupełniające
+['F-1','punkt przejścia granicznego',()=>brd(BL2,tx('GRANICA',16,'#fff',48)+tx('PAŃSTWA',14,'#fff',68))],
+['F-2','zakaz przekraczania granicy',()=>brd('#fff',`<circle cx="50" cy="50" r="22" fill="#fff" stroke="${RD}" stroke-width="6"/>`+tx('STOP',14,K,55),K)],
+['F-3','granica jednostki administracyjnej',()=>brd('#fff',tx('POWIAT',18,K,48)+tx('…',22,K,70),K)],
+['F-4','nazwa cieku wodnego',()=>brd(BL2,`<path d="M14 64q9-8 18 0t18 0 18 0 18 0" stroke="#fff" stroke-width="5" fill="none"/>`+tx('Wisła',24,'#fff',48))],
+['F-5','zapowiedź zakazu',()=>brd(BL2,`<circle cx="30" cy="50" r="18" fill="#fff" stroke="${RD}" stroke-width="5"/>`+tx('500 m',15,'#fff',56,72))],
+['F-6','zapowiedź skrzyżowania',()=>brd(BL2,`<path d="M50 80V20M20 50h60" stroke="#fff" stroke-width="8"/>`)],
+['F-7','sposób jazdy przy zakazie skrętu w lewo',()=>brd(BL2,`<path d="M40 80V30M40 46h20v20H30" stroke="#fff" stroke-width="7" fill="none"/>`)],
+['F-8','objazd przy zamkniętej drodze',()=>brd(YL,`<path d="M30 80V50h40v-24" stroke="${K}" stroke-width="7" fill="none"/><path d="M20 40h20" stroke="${RD}" stroke-width="9"/>`,K)],
+['F-9','trasa na drodze objazdowej',()=>brd(YL,tx('OBJAZD',19,K,58),K)],
+['F-10','kierunki jazdy na pasach ruchu',()=>brd(BL2,fit(mir(P.turn('#fff')),8,26,.4)+fit(P.up('#fff'),32,26,.4)+fit(P.turn('#fff'),58,26,.4))],
+['F-11','kierunki jazdy na pasie ruchu',()=>brd(BL2,fit(P.up('#fff'),30,22,.46))],
+['F-12','zapowiedź przejazdu tranzytowego',()=>brd(BL2,tx('TRANZYT',17,'#fff',58))],
+['F-13','przejazd tranzytowy',()=>brd(BL2,tx('TRANZYT',17,'#fff',48)+fit(P.up('#fff'),40,54,.2))],
+['F-14a','tablica wskaźnikowa 300 m przed pasem wyłączania',()=>stripes(3,1).replace(new RegExp(RD,'g'),BL2)],
+['F-14b','tablica wskaźnikowa 200 m przed pasem wyłączania',()=>stripes(2,1).replace(new RegExp(RD,'g'),BL2)],
+['F-14c','tablica wskaźnikowa 100 m przed pasem wyłączania',()=>stripes(1,1).replace(new RegExp(RD,'g'),BL2)],
+['F-15','niesymetryczny podział jezdni',()=>brd(BL2,fit(P.up('#fff'),10,24,.36)+fit(P.up('#fff'),32,24,.36)+fit(`<g transform="rotate(180 50 50)">${P.up('#fff')}</g>`,58,24,.36))],
+['F-16','koniec pasa ruchu na jezdni dwukierunkowej',()=>brd(BL2,`<path d="M30 80V24M54 80V60L70 40V24" stroke="#fff" stroke-width="6" fill="none"/>`+fit(`<g transform="rotate(180 50 50)">${P.up('#fff')}</g>`,4,30,.3))],
+['F-17','koniec pasa ruchu na jezdni jednokierunkowej',()=>brd(BL2,`<path d="M24 80V24M50 80V24M76 80V60L50 36" stroke="#fff" stroke-width="6" fill="none"/>`)],
+['F-18','przeciwny kierunek dla określonych pojazdów',()=>brd(BL2,fit(P.up('#fff'),14,24,.4)+fit(`<g transform="rotate(180 50 50)">${P.up('#fff')}</g>`,48,24,.4)+fit(P.bike('#fff'),58,54,.26))],
+['F-19','pas ruchu dla rowerów',()=>brd(BL2,fit(P.up('#fff'),10,24,.4)+fit(P.bike('#fff'),50,32,.4))],
+['F-20','pas ruchu dla określonych pojazdów',()=>brd(BL2,fit(P.up('#fff'),10,24,.4)+tx('BUS',22,'#fff',58,70))],
+['F-21','ruch na sąsiednią jezdnię',()=>brd(BL2,`<path d="M30 80V56l40-20V20" stroke="#fff" stroke-width="7" fill="none"/>`)],
+['F-22','ograniczenia na pasie ruchu',()=>brd(BL2,fit(P.up('#fff'),10,24,.4)+`<circle cx="70" cy="50" r="18" fill="#fff" stroke="${RD}" stroke-width="5"/>`+tx('60',16,K,56,70))],
+// E – kierunku i miejscowości
+['E-1','tablica przeddrogowskazowa',()=>brd(BL2,`<path d="M50 80V20M50 50h30" stroke="#fff" stroke-width="7"/>`+tx('Opole',12,'#fff',28,72))],
+['E-1a','tablica przeddrogowskazowa na autostradzie',()=>brd(GR,`<path d="M50 80V20M50 50l26-22" stroke="#fff" stroke-width="7"/>`)],
+['E-1b','tablica przeddrogowskazowa przed wjazdem na autostradę',()=>brd(BL2,`<rect x="56" y="22" width="36" height="26" fill="${GR}"/><path d="M40 80V30" stroke="#fff" stroke-width="7"/>`)],
+['E-2a','drogowskaz tablicowy obok jezdni',()=>brd(BL2,fit(P.up('#fff'),6,28,.3)+tx('Kraków 25',14,'#fff',56,60))],
+['E-2b','drogowskaz tablicowy nad jezdnią',()=>brd(BL2,tx('Gdańsk',20,'#fff',50)+fit(`<g transform="rotate(180 50 50)">${P.up('#fff')}</g>`,40,56,.2))],
+['E-2c','drogowskaz tablicowy obok jezdni na autostradzie',()=>brd(GR,fit(P.up('#fff'),6,28,.3)+tx('Poznań 40',14,'#fff',56,60))],
+['E-2d','drogowskaz tablicowy nad jezdnią na autostradzie',()=>brd(GR,tx('Łódź',22,'#fff',50)+fit(`<g transform="rotate(180 50 50)">${P.up('#fff')}</g>`,40,56,.2))],
+['E-2e','drogowskaz tablicowy obok jezdni przed wjazdem na autostradę',()=>brd(BL2,`<rect x="10" y="28" width="80" height="22" fill="${GR}"/>`+tx('A4',18,'#fff',45)+tx('Wrocław',16,'#fff',72))],
+['E-2f','drogowskaz tablicowy nad jezdnią przed wjazdem na autostradę',()=>brd(GR,tx('A1',20,'#fff',46)+tx('Katowice',16,'#fff',70))],
+['E-3','drogowskaz w kształcie strzały z numerem drogi',()=>arrW(`<rect x="10" y="38" width="22" height="24" fill="${RD}"/>`+tx('8',18,'#fff',56,21)+tx('Lublin',16,K,56,56))],
+['E-4','drogowskaz w kształcie strzały z odległością',()=>arrW(tx('Opole 12',16,K,56,42))],
+['E-5','drogowskaz do dzielnicy miasta',()=>arrW(tx('Śródmieście',13,K,55,40))],
+['E-6','drogowskaz do lotniska',()=>arrW(fit(P.plane(K),24,30,.4))],
+['E-6a','drogowskaz do dworca lub stacji kolejowej',()=>arrW(fit(P.train(K),18,30,.42))],
+['E-6b','drogowskaz do dworca autobusowego',()=>arrW(fit(P.bus(K),18,30,.42))],
+['E-6c','drogowskaz do przystani promowej',()=>arrW(`<path d="M16 50h44l-6 12H22z" fill="${K}"/><rect x="28" y="40" width="16" height="10" fill="${K}"/>`)],
+['E-7','drogowskaz do przystani wodnej lub żeglugi',()=>arrW(`<path d="M36 30v28h-14zM40 30l16 28H40z" fill="${K}"/><path d="M18 62h40l-6 8H24z" fill="${K}"/>`)],
+['E-8','drogowskaz do plaży lub miejsca kąpielowego',()=>arrW(`<circle cx="30" cy="40" r="6" fill="${K}"/><path d="M14 62q8-6 16 0t16 0 16 0" stroke="${K}" stroke-width="4" fill="none"/><path d="M36 46l14 8" stroke="${K}" stroke-width="5"/>`)],
+['E-9','drogowskaz do muzeum',()=>arrW(`<path d="M18 40l18-10 18 10zM20 42h32v4H20zM22 46h4v14h-4zM34 46h4v14h-4zM46 46h4v14h-4zM18 60h36v4H18z" fill="#fff"/>`,BR,'#fff')],
+['E-10','drogowskaz do zabytku jako dobra kultury',()=>arrW(`<path d="M18 66V36h6v6h6v-6h6v6h6v-6h6v30z" fill="#fff"/>`,BR,'#fff')],
+['E-11','drogowskaz do zabytku przyrody',()=>arrW(`<circle cx="36" cy="40" r="14" fill="#fff"/><rect x="33" y="50" width="6" height="16" fill="#fff"/>`,BR,'#fff')],
+['E-12','drogowskaz do punktu widokowego',()=>arrW(`<circle cx="26" cy="50" r="9" fill="none" stroke="#fff" stroke-width="5"/><circle cx="48" cy="50" r="9" fill="none" stroke="#fff" stroke-width="5"/><path d="M35 50h4" stroke="#fff" stroke-width="5"/>`,BR,'#fff')],
+['E-12a','drogowskaz do szlaku rowerowego',()=>arrW(fit(P.bike('#fff'),12,28,.44),GR,'#fff')],
+['E-13','tablica kierunkowa',()=>brd('#fff',tx('Warszawa',20,K,50)+tx('Radom',16,K,72),K)],
+['E-14','tablica szlaku drogowego',()=>brd(BL2,`<rect x="14" y="30" width="24" height="18" fill="${RD}"/>`+tx('7',14,'#fff',44,26)+tx('Kraków',13,'#fff',44,68)+tx('Gdańsk',16,'#fff',72,58))],
+['E-14a','tablica szlaku drogowego na autostradzie',()=>brd(GR,`<rect x="14" y="30" width="28" height="18" fill="${RD}"/>`+tx('A1',14,'#fff',44,28)+tx('Gdańsk',16,'#fff',72,58))],
+['E-15a','numer drogi krajowej',()=>sv(`<rect x="10" y="28" width="80" height="44" rx="4" fill="${RD}" stroke="#fff" stroke-width="3"/>`+tx('7',36,'#fff',63))],
+['E-15b','numer drogi wojewódzkiej',()=>sv(`<rect x="10" y="28" width="80" height="44" rx="4" fill="${YL}" stroke="${K}" stroke-width="3"/>`+tx('123',32,K,62))],
+['E-15c','numer autostrady',()=>sv(`<rect x="10" y="28" width="80" height="44" rx="4" fill="${RD}" stroke="#fff" stroke-width="3"/>`+tx('A2',34,'#fff',63))],
+['E-15d','numer drogi ekspresowej',()=>sv(`<rect x="10" y="28" width="80" height="44" rx="4" fill="${RD}" stroke="#fff" stroke-width="3"/>`+tx('S8',34,'#fff',63))],
+['E-16','numer szlaku międzynarodowego',()=>sv(`<rect x="10" y="28" width="80" height="44" rx="4" fill="${GR}" stroke="#fff" stroke-width="3"/>`+tx('E30',32,'#fff',62))],
+['E-17a','miejscowość',()=>brd('#fff',tx('Kraków',21,K,58),K)],
+['E-18a','koniec miejscowości',()=>brd('#fff',tx('Kraków',21,K,58)+`<path d="M10 80 90 20" stroke="${RD}" stroke-width="6"/>`,K)],
+['E-19a','obwodnica',()=>brd('#fff',tx('OBWODNICA',14,K,56),K)],
+['E-20','tablica węzła drogowego na autostradzie',()=>brd(GR,`<path d="M40 80V20M40 50q20 0 30-20" stroke="#fff" stroke-width="6" fill="none"/>`+tx('Węzeł',14,'#fff',78,72))],
+['E-21','dzielnica (osiedle)',()=>brd('#fff',tx('Osiedle',22,K,60),K)],
+// S – sygnały świetlne
+['S-1','sygnalizator z sygnałami do kierowania ruchem',()=>lamp(L('#ff2d2d'),L(YL),L('#1db34a'))],
+['S-2','sygnalizator z sygnałem warunkowego skręcania (zielona strzałka)',()=>sv(lamp(L('#ff2d2d'),L(YL),L('#1db34a')).replace(/^<svg[^>]*>|<\/svg>$/g,'')+`<rect x="70" y="58" width="26" height="26" rx="6" fill="#222"/><g transform="translate(83 71) rotate(90) scale(.16) translate(-50 -50)">${P.up('#1db34a')}</g>`)],
+['S-3','sygnalizator kierunkowy',()=>lamp(sArr('#ff2d2d',-90),sArr(YL,-90),sArr('#1db34a',-90))],
+['S-4','sygnalizator z sygnałami dla pasów ruchu',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><path d="M26 26l48 48M74 26 26 74" stroke="#ff2d2d" stroke-width="10"/>`)],
+['S-5','sygnalizator z sygnałami dla pieszych',()=>sv(`<rect x="30" y="3" width="40" height="94" rx="8" fill="#222"/>`+fit(P.man('#ff2d2d'),36,8,.28)+fit(P.man('#1db34a'),36,56,.28))],
+['S-6','sygnalizator z sygnałami dla rowerzystów',()=>lamp(`<g transform="scale(.2) translate(-50 -50)">${P.bike('#ff2d2d')}</g>`,`<g transform="scale(.2) translate(-50 -50)">${P.bike(YL)}</g>`,`<g transform="scale(.2) translate(-50 -50)">${P.bike('#1db34a')}</g>`)],
+['S-7','sygnalizator nakazujący opuszczenie pasa ruchu',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><g transform="rotate(135 50 50)">${fit(P.up(YL),20,20,.6)}</g>`)],
+['SB','sygnalizator z sygnałami dla autobusów',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/>`+tx('B',54,'#fff',70))],
+['ST','sygnalizator z sygnałami dla tramwajów',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><rect x="22" y="44" width="56" height="12" fill="#fff"/>`)],
+['STK','sygnalizator kierunkowy dla tramwajów',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><rect x="44" y="22" width="12" height="56" fill="#fff" transform="rotate(45 50 50)"/>`)],
+['STT1','sygnał zakazu wjazdu tramwaju za sygnalizator',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><rect x="22" y="44" width="56" height="12" fill="#fff"/>`)],
+['STT2','sygnał zezwolenia na jazdę tramwaju we wskazanym kierunku',()=>sv(`<rect x="10" y="10" width="80" height="80" rx="10" fill="#222"/><rect x="44" y="22" width="12" height="56" fill="#fff"/>`)],
+// G – przed przejazdami
+['G-1a','słupek wskaźnikowy z trzema kreskami (prawa strona)',()=>stripes(3)],
+['G-1b','słupek wskaźnikowy z dwiema kreskami (prawa strona)',()=>stripes(2)],
+['G-1c','słupek wskaźnikowy z jedną kreską (prawa strona)',()=>stripes(1)],
+['G-1d','słupek wskaźnikowy z trzema kreskami (lewa strona)',()=>stripes(3,1)],
+['G-1e','słupek wskaźnikowy z dwiema kreskami (lewa strona)',()=>stripes(2,1)],
+['G-1f','słupek wskaźnikowy z jedną kreską (lewa strona)',()=>stripes(1,1)],
+['G-2','sieć pod napięciem',()=>sv(`<rect x="8" y="20" width="84" height="60" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M56 26 38 52h14l-8 22 20-30H50z" fill="${RD}"/>`)],
+// W – mosty (oznakowanie wojskowe)
+['W-1','klasa obciążenia mostu o ruchu jednokierunkowym',()=>bridge(tx('30',40,K,64))],
+['W-2','klasa obciążenia mostu o ruchu dwukierunkowym',()=>bridge(`<path d="M50 6v88" stroke="${K}" stroke-width="3"/>`+tx('30',28,K,60,30)+tx('50',28,K,60,70))],
+['W-3','klasa mostu dla pojazdów kołowych i gąsienicowych',()=>bridge(`<path d="M6 50h88" stroke="${K}" stroke-width="3"/>`+tx('40',22,K,40)+tx('60',22,K,80))],
+['W-4','klasa mostu dwukierunkowego dla pojazdów kołowych',()=>bridge(`<path d="M50 6v88" stroke="${K}" stroke-width="3"/>`+tx('K',22,K,40,30)+tx('K',22,K,40,70)+tx('30',20,K,72,30)+tx('30',20,K,72,70))],
+['W-5','klasa mostu dwukierunkowego dla pojazdów gąsienicowych',()=>bridge(`<path d="M50 6v88" stroke="${K}" stroke-width="3"/>`+tx('G',22,K,40,30)+tx('G',22,K,40,70)+tx('50',20,K,72,30)+tx('50',20,K,72,70))],
+['W-6','wysokość skrajni pionowej na moście lub w tunelu',()=>bridge(tx('4,2',30,K,60)+`<path d="M50 8l-6 8h12zM50 92l-6-8h12z" fill="${K}"/>`)],
+['W-7','szerokość mostu lub środka przeprawowego',()=>bridge(tx('6,0',30,K,60)+`<path d="M8 50l8-6v12zM92 50l-8-6v12z" fill="${K}"/>`)],
+// R – szlaki rowerowe
+['R-1','szlak rowerowy krajowy',()=>sv(`<rect x="14" y="14" width="72" height="72" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="14" y="66" width="72" height="20" fill="${RD}"/>`+fit(P.bike(K),24,18,.52))],
+['R-1a','początek (koniec) szlaku rowerowego krajowego',()=>sv(`<rect x="14" y="14" width="72" height="72" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="14" y="66" width="72" height="20" fill="${RD}"/>`+fit(P.bike(K),24,18,.52)+`<circle cx="50" cy="76" r="6" fill="#fff"/>`)],
+['R-1b','zmiana kierunku szlaku rowerowego krajowego',()=>sv(`<rect x="14" y="14" width="72" height="72" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="14" y="66" width="72" height="20" fill="${RD}"/>`+fit(P.turn(K),26,14,.5))],
+['R-2','szlak rowerowy międzynarodowy',()=>sv(`<rect x="14" y="14" width="72" height="72" fill="${BL2}"/>`+fit(P.bike('#fff'),24,14,.52)+tx('EV',22,YL,80))],
+['R-2a','zmiana kierunku szlaku rowerowego międzynarodowego',()=>sv(`<rect x="14" y="14" width="72" height="72" fill="${BL2}"/>`+fit(P.turn('#fff'),26,12,.5)+tx('EV',18,YL,82))],
+['R-3','tablica szlaku rowerowego',()=>brd('#fff',fit(P.bike(GR),8,24,.36)+tx('Szlak',18,K,48,70)+tx('12 km',16,K,70,70),K)],
+// AT / BT – dla kierujących tramwajami
+['AT-1','sygnalizacja świetlna (dla tramwajów)',()=>tri2(`<rect x="34" y="0" width="32" height="100" rx="8" fill="${K}"/><circle cx="50" cy="20" r="10" fill="#fff"/><circle cx="50" cy="50" r="10" fill="#fff"/><circle cx="50" cy="80" r="10" fill="#fff"/>`)],
+['AT-2','sygnalizacja świetlna wzbudzana (dla tramwajów)',()=>tri2(`<rect x="34" y="0" width="32" height="100" rx="8" fill="${K}"/><circle cx="50" cy="50" r="12" fill="#fff"/>`)],
+['AT-3','niebezpieczny zjazd (dla tramwajów)',()=>tri2(`<path d="M0 30 100 90H0z" fill="${K}"/>`)],
+['AT-4','stromy podjazd (dla tramwajów)',()=>tri2(mir(`<path d="M0 30 100 90H0z" fill="${K}"/>`))],
+['AT-5','ruch kolizyjny (dla tramwajów)',()=>tri2(`<path d="M50 0v100M10 70 90 30" stroke="${K}" stroke-width="12"/>`)],
+['BT-1','ograniczenie prędkości (dla tramwajów)',()=>sq(tx('20',50,K,68))],
+['BT-2','koniec ograniczenia prędkości (dla tramwajów)',()=>sq(tx('20',50,G,68)+`<path d="M12 88 88 12" stroke="${K}" stroke-width="6"/>`)],
+['BT-3','blokada zwrotnicy',()=>sq(`<path d="M30 90V10M30 60 70 10" stroke="${K}" stroke-width="8" fill="none"/><path d="M14 50h32" stroke="${RD}" stroke-width="10"/>`)],
+['BT-4','stop – zwrotnica eksploatowana jednostronnie',()=>sq(tx('STOP',24,RD,60))]
+];
+ZN2.forEach(([c,n,f])=>{const g=/^(AT|BT)/.test(c)?'X':c[0];ZN.push({c,n,g,svg:f()})});
+Object.assign(ZG,{P:'Poziome',T:'Tabliczki',F:'Uzupełniające',E:'Kierunku i miejscowości',S:'Sygnały świetlne',W:'Na mostach',R:'Szlaki rowerowe',X:'Dla tramwajów (AT, BT)'});
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+D.forEach(d=>{d.g=PREV.includes(d.c)?'p':'d';d.sg=signOf(d);d.s=norm(d.n+' '+d.k+' '+C[d.c]+' '+d.q+' '+d.x+(d.sg?' '+d.sg.join(' '):''))});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const st={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let cat=st.get('tf-cat')||'all',grp=st.get('tf-grp')||'all',mine=st.get('tf-mine2')||[];
+function chips(){if(cat!=='all'&&grp!=='all'&&(PREV.includes(cat)?'p':'d')!==grp)cat='all';
+ $('chips').innerHTML=[['all','Wszystkie'],...Object.entries(C).filter(([k])=>grp==='all'||(PREV.includes(k)?'p':'d')===grp)].map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===grp))}
+chips();
+
+const fmt=f=>/\d/.test(f)?f+(f.includes('zł')?'':' zł'):f;
+const hl=(t,ws)=>{let h=esc(t);if(!ws.length)return h;
+ const nt=norm(t);const marks=new Array(t.length).fill(0);
+ ws.forEach(w=>{let i=nt.indexOf(w);while(i>-1){for(let j=i;j<i+w.length;j++)marks[j]=1;i=nt.indexOf(w,i+1)}});
+ let out='',on=0;[...t].forEach((ch,i)=>{if(marks[i]&&!on){out+='<mark>';on=1}if(!marks[i]&&on){out+='</mark>';on=0}out+=esc(ch)});return out+(on?'</mark>':'')};
+
+function render(){
+ const ws=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
+ $('clr').style.display=ws.length?'block':'none';
+ let r=D.filter(d=>(grp==='all'||d.g===grp)&&(cat==='all'||d.c===cat)&&ws.every(w=>d.s.includes(w)||(/^\d+$/.test(w)&&d.c==='v'&&speedHit(d,+w))));
+ const s=$('sort').value;
+ if(s==='p')r.sort((a,b)=>b.p-a.p||b.fn-a.fn);else if(s==='f')r.sort((a,b)=>b.fn-a.fn||b.p-a.p);else if(s==='a')r.sort((a,b)=>a.n.localeCompare(b.n,'pl'));
+ $('cnt').textContent=r.length+' '+(r.length===1?'wykroczenie':r.length%10>=2&&r.length%10<=4&&(r.length%100<10||r.length%100>=20)?'wykroczenia':'wykroczeń');
+ $('hint').innerHTML=grp==='p'||PREV.includes(cat)?'<p class="hint">Wykroczenia prewencyjne nie dają punktów karnych. Gdy taryfikator nie podaje stałej kwoty, mandat za wykroczenie porządkowe wynosi zwykle do 500 zł – decyduje funkcjonariusz.</p>':'';
+ $('list').innerHTML=r.length?r.map(d=>`<article class="it" data-o="${d.i}" tabindex="0" role="button" aria-label="Szczegóły: ${esc(d.n)}">
+  <div><div class="cat">${esc(C[d.c])}</div><h3>${hl(d.n,ws)}</h3></div>
+  ${d.g==='p'?'<div></div>':`<div class="pts${d.p?'':' z'}" aria-label="${d.p} punktów karnych">${d.p}<small>pkt</small></div>`}
+  ${d.sg?`<figure>${SVG[d.sg[0]]}<figcaption><b style="color:var(--ink)">${d.sg[0]}</b> · ${d.sg[1]}</figcaption></figure>`:''}
+  <div class="fine"><b>${esc(fmt(d.f))}</b>${d.r?`<span>recydywa: ${esc(fmt(d.r))}</span>`:''}</div>
+  <div class="row"><button class="add${mine.includes(d.i)?' in':''}" data-i="${d.i}">${mine.includes(d.i)?'✓ W liczniku':'+ Do licznika'}</button><span class="more">Przepis i kwalifikacja ›</span></div>
+ </article>`).join(''):`<div class="empty">Nic nie znaleziono. Spróbuj innego słowa, np. „parkowanie”, „rondo”, „alkohol”.</div>`;
+}
+// wpisanie liczby (np. „35”) trafia w właściwy przedział prędkości
+function speedHit(d,n){const m=d.n.match(/o (\d+)–(\d+)/);if(m)return n>=+m[1]&&n<=+m[2];if(/do 10/.test(d.n))return n<=10;if(/ponad 70/.test(d.n))return n>70;return false}
+
+const ISAP=[['Kodeks wykroczeń','https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19710120114'],['Prawo o ruchu drogowym','https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19970980602'],['Rozporządzenie w sprawie znaków i sygnałów drogowych','https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20021701393']];
+let lastFocus=null;
+function openDet(i){const d=D[i];if(!d)return;lastFocus=document.activeElement;
+ const sg=d.sg?`<div class="dsign">${SVG[d.sg[0]]}<div><b style="font-size:20px">${d.sg[0]}</b><br><span style="color:var(--mut)">${d.sg[1]}</span></div></div>`:'';
+ const pts=d.g==='p'?'<div class="abbr" style="text-align:end">bez punktów<br>karnych</div>':`<div class="pts${d.p?'':' z'}">${d.p}<small>pkt</small></div>`;
+ $('dBody').innerHTML=`<div class="dh"><div class="cat">${esc(C[d.c])}</div><h2 id="dT">${esc(d.n)}</h2></div>
+ <div class="dsum"><div><b>${esc(fmt(d.f))}</b><span>${d.r?'w recydywie: '+esc(fmt(d.r)):'mandat karny'}</span></div>${pts}</div>
+ ${sg}
+ <h3 style="font-size:24px;margin:20px 0 10px">Kwalifikacja prawna</h3>
+ <dl class="kv"><div><dt>Podstawa ukarania</dt><dd>${esc(d.q)}</dd></div><div><dt>Naruszony przepis</dt><dd>${esc(d.x)}</dd></div></dl>
+ <h3 style="font-size:24px;margin:20px 0 10px">Co mówi przepis</h3>
+ <p class="law">${esc(d.t)}</p>
+ ${d.g==='d'&&d.p?'<p class="hint" style="margin-bottom:14px">Punkty karne znikają po 12 miesiącach od opłacenia mandatu. Limit: 24 pkt (20 pkt w pierwszym roku prawa jazdy).</p>':''}
+ <div class="btns"><button class="pri add${mine.includes(d.i)?' in':''}" data-i="${d.i}" style="margin:0">${mine.includes(d.i)?'✓ W liczniku':'+ Do licznika'}</button><button id="dCopy">Kopiuj kwalifikację</button></div>
+ <p class="abbr">k.w. – Kodeks wykroczeń · k.k. – Kodeks karny · p.r.d. – ustawa Prawo o ruchu drogowym · r.z.s. – rozporządzenie w sprawie znaków i sygnałów drogowych. Treść przepisu podano w skrócie; wiążący jest tekst ustawy.</p>
+ <div class="links">${ISAP.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">Pełny tekst: ${t} ›</a>`).join('')}</div>`;
+ $('det').classList.add('on');$('det').scrollTop=0;document.body.style.overflow='hidden';$('dBack').focus();
+ $('dCopy').addEventListener('click',async e=>{const t=`${d.n}\nMandat: ${fmt(d.f)}${d.r?' (recydywa '+fmt(d.r)+')':''}${d.g==='d'?', '+d.p+' pkt':''}\nPodstawa: ${d.q}\nNaruszony przepis: ${d.x}`;try{await navigator.clipboard.writeText(t);e.target.textContent='Skopiowano ✓'}catch(_){e.target.textContent='Nie udało się skopiować'}});
+}
+let zg='all';
+$('zchips').innerHTML=[['all','Wszystkie'],...Object.entries(ZG).map(([k,v])=>[k,k+' – '+v.toLowerCase()])].map(([k,v])=>`<button class="chip" data-z="${k}" aria-pressed="${k===zg}">${v}</button>`).join('');
+function zrender(){const ws=norm($('zq').value.trim()).split(/\s+/).filter(Boolean);
+ const r=ZN.map((z,i)=>({...z,i})).filter(z=>(zg==='all'||z.g===zg)&&ws.every(w=>norm(z.c+' '+z.n+' '+ZG[z.g]).includes(w)));
+ $('zcnt').textContent=r.length+' znaków';
+ $('zgrid').innerHTML=r.length?r.map(z=>`<button class="zc" data-zi="${z.i}">${z.svg}<b>${z.c}</b><span>${hl(z.n,ws)}</span></button>`).join(''):'<div class="empty" style="grid-column:1/-1">Brak znaku o takiej nazwie.</div>'}
+function openSign(i){const z=ZN[i];if(!z)return;lastFocus=document.activeElement;
+ const rel=D.filter(d=>d.sg&&d.sg[0]===z.c);
+ $('dBody').innerHTML=`<div class="dh"><div class="cat">Znaki ${esc(ZG[z.g].toLowerCase())} (${z.g})</div><h2 id="dT">${z.c} – ${esc(z.n)}</h2></div>
+ <div class="zbig">${z.svg}</div>
+ ${rel.length?`<h3 style="font-size:24px;margin:20px 0 10px">Mandaty związane z tym znakiem</h3><div style="display:grid;gap:8px">${rel.map(d=>`<a class="it" href="#w-${d.i}" style="text-decoration:none;color:inherit;display:block"><b>${esc(d.n)}</b><br><span style="color:var(--redt);font-weight:700">${esc(fmt(d.f))}</span>${d.g==='d'?` · ${d.p} pkt`:''}</a>`).join('')}</div>`:''}
+ <p class="abbr" style="margin-top:16px">Rysunek uproszczony. Urzędowy wzór i znaczenie znaku: rozporządzenie w sprawie znaków i sygnałów drogowych.</p>
+ <div class="links"><a href="${ISAP[2][1]}" target="_blank" rel="noopener">Pełny tekst rozporządzenia ›</a></div>`;
+ $('det').classList.add('on');$('det').scrollTop=0;document.body.style.overflow='hidden';$('dBack').focus()}
+$('zq').addEventListener('input',zrender);
+$('zchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;zg=b.dataset.z;document.querySelectorAll('#zchips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));zrender()});
+$('zgrid').addEventListener('click',e=>{const b=e.target.closest('.zc');if(b)location.hash='z-'+b.dataset.zi});
+zrender();
+document.querySelector('#tabs [data-v=zn]').textContent='Znaki drogowe ('+ZN.length+')';
+function closeDet(){$('det').classList.remove('on');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function tally(){
+ const its=mine.map(i=>D[i]).filter(Boolean),p=its.reduce((a,d)=>a+d.p,0),f=its.reduce((a,d)=>a+d.fn,0),lim=$('nov').checked?20:24;
+ $('sP').textContent=p;$('sF').textContent=f.toLocaleString('pl-PL')+' zł';
+ $('gauge').style.width=Math.min(100,p/lim*100)+'%';
+ $('gTxt').textContent=p>lim?`Przekroczony limit ${lim} pkt – skierowanie na egzamin sprawdzający lub cofnięcie uprawnień.`:`${p} z ${lim} pkt · zostało ${lim-p} pkt do limitu.`;
+ $('mine').innerHTML=its.map(d=>`<div class="box" style="padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center"><span>${esc(d.n)}<br><small style="color:var(--mut)">${esc(fmt(d.f))} · ${d.p} pkt</small></span><button class="add" data-i="${d.i}" aria-label="Usuń" style="margin:0">Usuń</button></div>`).join('');
+ const b=$('badge');b.hidden=!its.length;b.textContent=its.length;
+}
+function toggle(i){mine=mine.includes(i)?mine.filter(x=>x!==i):[...mine,i];st.set('tf-mine2',mine);render();tally();if($('det').classList.contains('on'))document.querySelectorAll('#dBody .add').forEach(b=>{const on=mine.includes(i);b.classList.toggle('in',on);b.textContent=on?'✓ W liczniku':'+ Do licznika'})}
+
+$('spd').innerHTML=D.filter(d=>d.c==='v').map(d=>`<div><span>${esc(d.n.replace('Przekroczenie prędkości ','').replace(/ \(.*\)/,''))}</span><i style="width:${d.p/15*100}%"></i><b>${d.p} pkt</b></div>`).join('');
+
+$('q').addEventListener('input',render);
+$('clr').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
+$('sort').addEventListener('change',render);
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;st.set('tf-grp',grp);chips();st.set('tf-cat',cat);render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;st.set('tf-cat',cat);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+document.addEventListener('click',e=>{const b=e.target.closest('.add[data-i]');if(b){toggle(+b.dataset.i);return}const c=e.target.closest('.it[data-o]');if(c)location.hash='w-'+c.dataset.o});
+$('list').addEventListener('keydown',e=>{const c=e.target.closest('.it[data-o]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='w-'+c.dataset.o}});
+$('dBack').addEventListener('click',()=>{if(/^#[wz]-/.test(location.hash))history.back();else closeDet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('det').classList.contains('on'))$('dBack').click()});
+$('reset').addEventListener('click',()=>{mine=[];st.set('tf-mine2',mine);render();tally()});
+$('nov').checked=!!st.get('tf-nov');$('nov').addEventListener('change',()=>{st.set('tf-nov',$('nov').checked);tally()});
+const views=['tar','pkt','zn','cp','new','moj','inst','info'];
+if(window.Capacitor){const ib=document.querySelector('#tabs [data-v=inst]');if(ib)ib.remove()}
+let curV='tar';
+function show(v){const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button,#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0)}
+const navGo=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;history.replaceState(null,'',v==='tar'?location.pathname:'#'+v);show(v)};
+document.querySelector('nav').addEventListener('click',navGo);$('tabs').addEventListener('click',navGo);
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));render();tally();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

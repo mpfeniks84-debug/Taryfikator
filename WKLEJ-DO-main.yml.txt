@@ -1,0 +1,60 @@
+name: Zbuduj aplikację
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      co:
+        description: "Co zbudować?"
+        type: choice
+        default: apk
+        options: [apk, klucz, sklep-play]
+jobs:
+  klucz:
+    if: github.event_name == 'workflow_dispatch' && inputs.co == 'klucz'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Utwórz klucz podpisu
+        env: { KEYSTORE_PASSWORD: "${{ secrets.KEYSTORE_PASSWORD }}" }
+        run: |
+          if [ ${#KEYSTORE_PASSWORD} -lt 8 ]; then echo "::error::Najpierw dodaj sekret KEYSTORE_PASSWORD (min. 8 znaków)"; exit 1; fi
+          mkdir out
+          keytool -genkeypair -keystore out/taryfikator-upload.jks -alias taryfikator -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" -dname "CN=Taryfikator, C=PL"
+          base64 -w0 out/taryfikator-upload.jks > out/KEYSTORE_BASE64.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: KLUCZ-zapisz-i-schowaj, path: out/, retention-days: 1 }
+
+  android:
+    if: github.event_name == 'push' || inputs.co != 'klucz'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: npm ci
+      - run: node scripts/prepare-android.mjs
+      - name: APK do testów
+        if: github.event_name == 'push' || inputs.co == 'apk'
+        working-directory: android
+        env: { VERSION_CODE: "${{ github.run_number }}" }
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || inputs.co == 'apk'
+        with: { name: Taryfikator-APK, path: android/app/build/outputs/apk/debug/app-debug.apk }
+      - name: Paczka do Sklepu Play
+        if: inputs.co == 'sklep-play'
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: "${{ secrets.KEYSTORE_BASE64 }}"
+          KEYSTORE_PASSWORD: "${{ secrets.KEYSTORE_PASSWORD }}"
+          VERSION_CODE: "${{ github.run_number }}"
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Brak sekretu KEYSTORE_BASE64 – najpierw utwórz klucz"; exit 1; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          chmod +x gradlew && ./gradlew bundleRelease
+      - uses: actions/upload-artifact@v4
+        if: inputs.co == 'sklep-play'
+        with: { name: Taryfikator-SklepPlay-AAB, path: android/app/build/outputs/bundle/release/app-release.aab }

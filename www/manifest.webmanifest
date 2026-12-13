@@ -1,0 +1,19 @@
+{
+  "name": "Taryfikator mandatów 2026",
+  "short_name": "Taryfikator",
+  "description": "Taryfikator mandatów z punktami karnymi, przepisami, znakami drogowymi i czasem pracy kierowców.",
+  "lang": "pl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f4f2",
+  "theme_color": "#c8102e",
+  "categories": ["navigation", "reference", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
