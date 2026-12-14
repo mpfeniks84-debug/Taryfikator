@@ -1997,7 +1997,7 @@ const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlat
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
 // TEST: true = Służby odblokowane dla wszystkich (przed publikacją w Sklepie Play zmienić na false)
-const TEST_OPEN=true;
+const TEST_OPEN=false;
 let pro=false;try{pro=localStorage.getItem('tf-pro')==='1'}catch(e){}
 const msg=t=>{$('slMsg').textContent=t};
 function setPro(v){pro=v;try{localStorage.setItem('tf-pro',v?'1':'0')}catch(e){}render()}
