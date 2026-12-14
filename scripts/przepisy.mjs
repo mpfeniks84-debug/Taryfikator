@@ -132,6 +132,7 @@ const DOCS = [
   { id: 'kk', base: '1997/553', tj: true, fallback: '2026/1342', match: /Kodeks karny/i },
   { id: 'rzs', base: '2002/1393', tj: true, fallback: '2019/2310', match: /znaków i sygnałów/i },
   { id: 'krd', base: '2019/2141' },
+  { id: 'punkty', base: '2026/724' },
   { id: 'ppd', base: '2005/1493', tj: true, fallback: '2024/1673', match: /przemocy/i },
   { id: 'zkgp30', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2017/64/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2017 poz. 64' },
   { id: 'zkgp30a', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2019/95/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2019 poz. 95' },
