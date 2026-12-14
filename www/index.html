@@ -1049,6 +1049,13 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
    <p class="st-lab">Wielkość tekstu</p>
    <div class="seg" id="setSize" style="margin-top:6px"><button data-z="1">Normalna</button><button data-z="1.12">Większa</button><button data-z="1.25">Duża</button></div>
   </div>
+  <div class="box st-box">
+   <h3>Kod dostępu</h3>
+   <p class="st-lab" style="margin-top:0">Jeśli masz kod dostępu do wersji PRO (np. do sprawdzenia aplikacji), wpisz go tutaj.</p>
+   <input id="revQ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TRF-XXXX-XXXX-XXXX" aria-label="Kod dostępu" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin:6px 0 8px">
+   <button class="st-btn" id="revOk">Zatwierdź kod</button>
+   <p class="st-msg" id="revMsg" role="status"></p>
+  </div>
   <button class="st-btn st-sec" id="setSub" hidden>Zarządzaj abonamentem PRO</button>
   <button class="st-btn st-sec" data-goto="info">O aplikacji</button>
   <p class="note" id="setVer"></p>
@@ -1999,10 +2006,11 @@ const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
 // TEST: true = Służby odblokowane dla wszystkich (przed publikacją w Sklepie Play zmienić na false)
 const TEST_OPEN=false;
 let pro=false;try{pro=localStorage.getItem('tf-pro')==='1'}catch(e){}
+let rev=false;try{rev=localStorage.getItem('tf-rev')==='1'}catch(e){}
 const msg=t=>{$('slMsg').textContent=t};
 function setPro(v){pro=v;try{localStorage.setItem('tf-pro',v?'1':'0')}catch(e){}render()}
-window.proOpen=()=>pro||PREVIEW||TEST_OPEN;
-function render(){const open=proOpen();$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro);if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';
+window.proOpen=()=>pro||rev||PREVIEW||TEST_OPEN;
+function render(){const open=proOpen();$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro&&!rev);if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';
  document.querySelectorAll('nav button[data-v],#tabs button[data-v]').forEach(b=>b.classList.toggle('lk',!open&&PRO_V.includes(b.dataset.v)));
  {const sb=document.getElementById('setSub');if(sb)sb.hidden=!(NATIVE&&pro)}
  if(!open&&window.curV_&&PRO_V.includes(window.curV_))show(window.curV_);
@@ -2028,6 +2036,15 @@ $('lkBack').addEventListener('click',()=>{location.hash='';show('tar')});
 $('slRestore').addEventListener('click',async()=>{if(!NATIVE)return;msg('Sprawdzam zakupy…');try{await nat('NativePurchases','restorePurchases');}catch(e){}
  try{if(owned(await getAll())){msg('');setPro(true)}else msg('Na tym koncie Google nie ma aktywnego abonamentu PRO.')}catch(e){msg('Brak połączenia ze Sklepem Google Play.')}});
 render();
+
+/* kod dostępu (np. dla recenzentów Google Play) – przechowywany tylko jako skrót */
+{const cy=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+ const RM=t=>{$('revMsg').textContent=t};
+ if(rev)RM('Wersja PRO jest odblokowana kodem dostępu na tym urządzeniu.');
+ const go=()=>{const v=$('revQ').value.trim().toUpperCase().replace(/\s+/g,'');if(!v){RM('Wpisz kod.');return}
+  if(cy(v)===6152087835890501){rev=true;try{localStorage.setItem('tf-rev','1')}catch(e){}render();$('revQ').value='';RM('Kod przyjęty – wersja PRO jest odblokowana na tym urządzeniu.')}
+  else RM('Nieprawidłowy kod.')};
+ $('revOk').addEventListener('click',go);$('revQ').addEventListener('keydown',e=>{if(e.key==='Enter')go()});}
 
 /* treść */
 const A11=['wyegzekwowanie wymaganego prawem zachowania zgodnie z wydanym poleceniem','odparcie bezpośredniego, bezprawnego zamachu na życie, zdrowie lub wolność','przeciwdziałanie czynnościom zmierzającym bezpośrednio do takiego zamachu','przeciwdziałanie naruszeniu porządku lub bezpieczeństwa publicznego','przeciwdziałanie zamachowi na chronione obszary, obiekty lub urządzenia','ochrona porządku lub bezpieczeństwa na obszarach lub w obiektach chronionych','przeciwdziałanie zamachowi na nienaruszalność granicy państwowej','przeciwdziałanie niszczeniu mienia','zapewnienie bezpieczeństwa konwoju lub doprowadzenia','ujęcie osoby, udaremnienie jej ucieczki lub pościg za nią','zatrzymanie osoby, udaremnienie jej ucieczki lub pościg za nią','pokonanie biernego oporu','pokonanie czynnego oporu','przeciwdziałanie czynnościom zmierzającym do autoagresji','unieszkodliwienie bezzałogowego statku powietrznego (drona)','unieszkodliwienie bezzałogowego obiektu pływającego','unieszkodliwienie bezzałogowego obiektu lądowego'];
