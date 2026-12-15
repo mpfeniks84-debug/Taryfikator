@@ -1,0 +1,13 @@
+{
+  "nazwa": "1.4",
+  "data": "2026-12-16",
+  "wymuszona": false,
+  "zmiany": [
+    "Poradnik prewencjusza: legitymowanie, zatrzymanie z przykładowymi wpisami do protokołu, przeszukanie, interwencja domowa, ŚPB, notatka urzędowa, czas służby i więcej",
+    "Poradnik drogówki: kontrola drogowa, zatrzymanie prawa jazdy i dowodu, wypadek czy kolizja, oględziny miejsca i pojazdu",
+    "Dochodzenia: wyszukiwarka Kodeksu karnego i k.p.k., kalkulator terminów, protokół zawiadomienia, postępowanie sprawdzające i dochodzenie",
+    "Druki i wzory w jednym miejscu – nowe druki drogówki i zarządzenia nr 30 KGP",
+    "Wyszukiwanie jednostki Policji po adresie (miasto, ulica i numer) w jednym polu",
+    "Powiadomienie o nowych wersjach i aktualizacja prosto z aplikacji"
+  ]
+}
