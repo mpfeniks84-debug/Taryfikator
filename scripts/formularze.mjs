@@ -31,6 +31,13 @@ const FORMS = [
   { id: 'sg-protokol-zatrzymania-nieletni', act: '2023/2693', zal: 2 },
   { id: 'sg-pouczenie-zatrzymanego', act: '2023/2693', zal: 3 },
   { id: 'sg-nakaz-doprowadzenia', act: '2023/2693', zal: 6 },
+  // Drogówka – rozporządzenie w sprawie kontroli ruchu drogowego (zał. 2 i 9 w brzmieniu z Dz.U. 2022 poz. 1778)
+  { id: 'krd-pokwitowanie-pj', act: '2022/1778', zal: 2 },
+  { id: 'krd-protokol-kontroli-technicznej', act: '2022/1778', zal: 1 },
+  { id: 'krd-wniosek-badanie-techniczne', act: '2019/2141', zal: 3 },
+  { id: 'krd-protokol-plomby', act: '2019/2141', zal: 10 },
+  { id: 'krd-wniosek-badanie-lekarskie', act: '2019/2141', zal: 11 },
+  { id: 'krd-wniosek-egzamin', act: '2019/2141', zal: 12 },
 ];
 
 async function fetchBuf(url) {
@@ -57,8 +64,8 @@ function annexStarts(texts) {
     // nagłówek strony: „Dziennik Ustaw – N – Poz. X” + początek treści
     const head = t.replace(/^\W*Dziennik Ustaw\s*–\s*\d+\s*–\s*/, '').slice(0, 260);
     let n = null;
-    const m = head.match(/Załącznik\s+nr\s+(\d+)\b(?!\s+do\s+(?:ustawy|obwieszczenia))/);
-    if (m) n = m[1];
+    const m = head.match(/Załącznik\s+nr\s+(\d(?:\s?\d)*)\b(?!\s+do\s+(?:ustawy|obwieszczenia))/);
+    if (m) n = m[1].replace(/\s/g, '');
     else if (/Załączniki\s+do\s+rozporządzenia/.test(head)) n = '1';
     else if (/Załącznik\s+do\s+rozporządzenia/.test(head)) n = '0';
     if (n !== null && st[n] === undefined) st[n] = i;
