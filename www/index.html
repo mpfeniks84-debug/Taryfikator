@@ -981,10 +981,10 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
 </div></div></section>
 <section id="v-jed" class="view"><div class="wrap"><div class="sec">
  <h2>Jednostki Policji</h2>
- <p style="margin:-4px 0 12px;color:var(--mut)">Wpisz miejscowość – pokażę, do której komendy należy, z adresem i telefonami.</p>
+ <p style="margin:-4px 0 12px;color:var(--mut)">Wpisz miejscowość – pokażę, do której komendy należy, z adresem i telefonami. W dużych miastach podzielonych między kilka jednostek wyszukasz też po ulicy i numerze domu.</p>
  <div class="search" style="margin-bottom:12px">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-  <input id="jq" type="search" autocomplete="off" placeholder="Miejscowość lub komenda, np. Wadowice" aria-label="Szukaj miejscowości lub komendy">
+  <input id="jq" type="search" autocomplete="off" placeholder="Miejscowość lub komenda, np. Wadowice albo Warszawa, Grójecka 100" aria-label="Szukaj miejscowości lub komendy">
   <button id="jclr" aria-label="Wyczyść">×</button>
  </div>
  <div id="jmsg" class="hint" role="status" aria-live="polite">Wczytywanie bazy miejscowości…</div>
@@ -2622,7 +2622,7 @@ function showLoc(i){const m=J.m[i],g=J.g[m[1]],p=J.p[g[1]],w=J.w[p[0]];
  const pow=/^[A-ZŁŚŻŹĆ]/.test(p[1])?'miasto na prawach powiatu '+p[1]:'powiat '+p[1];
  $('jres').innerHTML='';
  $('jout').innerHTML=`<div class="jhead"><b>${esc(m[0])}</b><br><span style="color:var(--mut)">${m[2]?'miasto · ':''}gmina ${esc(g[0])} · ${esc(pow)} · woj. ${esc(w)}</span></div>`+
-  (p[2].length===1&&unitHtml(i,m[1],p[2][0])||((p[2].length>1?'<p class="hint">W Warszawie właściwa jest komenda rejonowa Twojej dzielnicy (w nawiasie):</p>':'')+p[2].map((ki,n)=>card(J.k[ki],n===0&&p[2].length===1)).join('')));
+  ((J.uc||[]).includes(m[0])&&m[2]?stBox(m[0]):'')+(p[2].length===1&&unitHtml(i,m[1],p[2][0])||((p[2].length>1?'<p class="hint">W Warszawie właściwa jest komenda rejonowa Twojej dzielnicy (w nawiasie):</p>':'')+p[2].map((ki,n)=>card(J.k[ki],n===0&&p[2].length===1)).join('')));
  $('jout').scrollIntoView({behavior:'smooth',block:'start'})}
 function subs(i){const us=J.u.map((u,x)=>[u,x]).filter(([u])=>u[0]===i);if(!us.length)return'';
  const li=(par,d)=>us.filter(([u])=>u[5]===par).map(([u,x])=>`<li style="margin-left:${d}em"><button class="jlink" data-u="${x}">${u[1]==='KP'?'🏢':'🏠'} ${esc(u[2])}</button>${u[4]?' · <a href="'+tl(u[4])+'">'+esc(u[4])+'</a>':''}</li>`+li(x,d+1.2)).join('');
@@ -2633,7 +2633,20 @@ function showU(x){$('jres').innerHTML='';const u=J.u[x],c=chain(x),k=J.k[u[0]];
  const vs=[];J.um_.forEach((v,mi)=>{if(v===x)vs.push(J.m[mi][0])});
  $('jout').innerHTML=`<div class="jchain"><b>Podlega pod:</b> ${c.slice(1).map(y=>J.u[y][2]).concat(k.n).map(esc).join(' <span>→</span> ')}</div>`+card(uo(x),true)+
   (vs.length?`<p class="hint"><b>Obszar działania:</b> ${[...new Set(vs)].sort((a,b)=>a.localeCompare(b,'pl')).map(esc).join(', ')}</p>`:'')+c.slice(1).map(y=>card(uo(y),false)).join('')+card(k,false)}
-let tq;function search(){const q=nrm($('jq').value.trim());$('jclr').style.display=q?'block':'none';$('jout').innerHTML='';if(!J||q.length<2){$('jres').innerHTML='';return}
+// "Krosno ul. Krakowska 5", "Warszawa, Grójecka 100" -> miejscowość + adres
+function locStreet(raw){const t=raw.replace(/,/g,' , ').split(/\s+/).filter(Boolean),comma=raw.indexOf(',');if(t.length<2)return null;
+ for(let k=t.length-1;k>=1;k--){const c=nrm(t.slice(0,k).filter(x=>x!==',').join(' '));if(c.length<2)continue;const cand=[];for(let i=0;i<J.mi.length;i++)if(J.mi[i]===c)cand.push(i);
+  if(cand.length){cand.sort((a,b)=>(J.m[b][2]||0)-(J.m[a][2]||0));const rest=t.slice(k).filter(x=>x!==',').join(' ').trim();if(!rest)return null;return{i:cand[0],rest,more:cand.slice(1,6)}}}
+ return null}
+function showLocAddr(r){showLoc(r.i);const m=J.m[r.i];
+ if((J.uc||[]).includes(m[0])&&m[2]&&$('jst')){$('jst').value=r.rest;stSearch();return}
+ const p=J.p[J.g[m[1]][1]],one=p[2].length===1;
+ const h=`<p class="hint">Adres: <b>${esc(m[0])}, ${esc(r.rest)}</b>. ${one?'Wszystkie adresy w tej miejscowości obsługuje ta sama jednostka – właściwa dla Twojego adresu jest poniżej.':'Dla tej miejscowości nie mamy wykazu ulic – wybierz właściwą komendę poniżej albo sprawdź rejon na stronie komendy (zakładka „Twój dzielnicowy”).'}</p>`+
+  (r.more.length?`<p class="hint">Inne miejscowości o tej nazwie: ${r.more.map(i=>`<button class="jlink" data-m2="${i}">${esc(J.m[i][0])} (gm. ${esc(J.g[J.m[i][1]][0].replace(/ – gmina .*/,''))})</button>`).join(', ')}</p>`:'');
+ const hd=$('jout').querySelector('.jhead');if(hd)hd.insertAdjacentHTML('afterend',h)}
+let tq;function search(){const raw=$('jq').value.trim();
+ if(J&&raw.includes(',')){const r=locStreet(raw);if(r){$('jclr').style.display='block';showLocAddr(r);return}}
+ const q=nrm(raw);$('jclr').style.display=q?'block':'none';$('jout').innerHTML='';if(!J||q.length<2){$('jres').innerHTML='';return}
  const out=[];for(let i=0;i<J.mi.length&&out.length<40;i++)if(J.mi[i].startsWith(q))out.push(i);
  if(out.length<40)for(let i=0;i<J.mi.length&&out.length<40;i++)if(!J.mi[i].startsWith(q)&&J.mi[i].includes(q))out.push(i);
  const ks=[];const qw=q.split(/\s+/);J.ki.forEach((t,i)=>{if(ks.length<6&&q.length>=3&&qw.every(w=>t.includes(w)))ks.push(i)});const us=[];J.ui.forEach((t,i)=>{if(us.length<6&&q.length>=3&&qw.every(w=>t.includes(w)))us.push(i)});
@@ -2641,11 +2654,44 @@ let tq;function search(){const q=nrm($('jq').value.trim());$('jclr').style.displ
  const ex=out.filter(i=>J.mi[i]===q),loc=i=>{const m=J.m[i],g=J.g[m[1]],p=J.p[g[1]];return `<button class="jr" data-m="${i}"><b>${esc(m[0])}${m[2]?' <small>(miasto)</small>':''}</b><small>gm. ${esc(g[0].replace(/ – gmina .*/,''))} · ${/^[A-ZŁŚŻ]/.test(p[1])?'m. '+esc(p[1]):'pow. '+esc(p[1])} · ${esc(J.w[p[0]])}</small></button>`};
  $('jres').innerHTML=ex.map(loc).join('')+(ks.map(i=>`<button class="jr" data-k="${i}"><b>👮 ${esc(J.k[i].n)}</b><small>woj. ${esc(J.k[i].w)}</small></button>`).join(''))+us.map(i=>`<button class="jr" data-u="${i}"><b>${J.u[i][1]==='KP'?'🏢':'🏠'} ${esc(J.u[i][2])}</b><small>${esc(J.k[J.u[i][0]].n)}</small></button>`).join('')+
   out.filter(i=>J.mi[i]!==q).slice(0,30).map(loc).join('')||(ex.length?'':
-  '<p class="hint">Nie znaleziono. Sprawdź pisownię albo wpisz początek nazwy.</p>')}
+  '<p class="hint">Nie znaleziono. Sprawdź pisownię albo wpisz początek nazwy.</p>');
+ if(!ex.length&&!out.length&&!ks.length&&!us.length){const r=locStreet(raw);if(r)showLocAddr(r)}}
 $('jq').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(search,120)});
 $('jclr').addEventListener('click',()=>{$('jq').value='';search();$('jq').focus()});
 $('jres').addEventListener('click',e=>{const b=e.target.closest('.jr');if(!b)return;if(b.dataset.m)showLoc(+b.dataset.m);else if(b.dataset.u)showU(+b.dataset.u);else showK(+b.dataset.k)});
-$('jout').addEventListener('click',e=>{const b=e.target.closest('.jlink');if(b){showU(+b.dataset.u);$('jout').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('jout').addEventListener('click',e=>{const m2=e.target.closest('[data-m2]');if(m2){showLoc(+m2.dataset.m2);return}const b=e.target.closest('.jlink');if(b){showU(+b.dataset.u);$('jout').scrollIntoView({behavior:'smooth',block:'start'})}});
+// ===== wyszukiwanie po ulicy i numerze (miasta podzielone między kilka jednostek) =====
+const UF='ulice.json';let UL=null,UD=null;
+async function uload(){if(UL)return UL;UL=(async()=>{for(const b of ['',GH]){try{const r=await fetch(b+UF,{cache:'no-cache'});if(r.ok){UD=await r.json();break}}catch(e){}}
+ if(!UD){UL=null;return}for(const c in UD.c)UD.c[c].s.forEach(x=>x.push(x[1].split(' ')))})();return UL}
+const STW=new Set('ul al aleja aleje pl plac rondo skwer gen ks sw im os osiedle bulwar park go marsz pplk plk kpt por prof dr abp bp kard adm mjr'.split(' '));
+function stBox(city){uload();return `<div class="jk jst"><h3>🏘️ Szukaj po ulicy i numerze</h3><p class="ja">W tym mieście o właściwej jednostce decyduje adres – granica rejonu potrafi iść środkiem ulicy. Wpisz ulicę i numer domu.</p><div class="search" style="margin:8px 0 4px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="jst" data-c="${esc(city)}" type="search" autocomplete="off" placeholder="Ulica i numer, np. Grójecka 100" aria-label="Ulica i numer domu"></div><div id="jsr"></div></div>`}
+function stParse(q){q=nrm(q).replace(/(\d+)-?go\b/g,'$1');let n=null,s=q;const m=/^(.*?[a-z].*?)[\s,]+(?:nr\.?\s*)?(\d+)\s*[a-z]?(?:\s*\/\s*\d+[a-z]?)?\s*$/.exec(q);if(m){s=m[1];n=+m[2]}
+ return{w:s.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x&&!STW.has(x)),n}}
+function stFind(city,q){const C=UD.c[city],{w,n}=stParse(q);if(!w.length)return{n,list:[]};const j=w.join(' ');
+ const hit=C.s.filter(x=>w.every(a=>x[3].some(t=>t.startsWith(a))));
+ hit.sort((a,b)=>(a[1]===j?0:1)-(b[1]===j?0:1)||a[3].length-b[3].length||a[1].localeCompare(b[1]));return{n,list:hit}}
+const inR=(r,n)=>r.some(([a,b,p])=>n>=a&&n<=b&&(!p||(p===1?n%2===1:n%2===0)));
+function stCard(C,ui){const r=C.u[ui];if(r[0]==='k')return card(J.k[r[1]],true);const x=r[1],k=J.k[J.u[x][0]];return card(uo(x),true)+(J.u[x][4]?`<p class="hint">Komisariat podlega pod: ${esc(k.n)}</p>`:card(k,false))}
+function stShow(city,si,n){const C=UD.c[city],s=C.s[si];let us=s[2],msg='';
+ if(n!=null){const a=us.filter(e=>e[1]&&e[1].length&&inR(e[1],n)),b=us.filter(e=>e[1]&&!e[1].length);
+  if(a.length)us=a;else if(b.length)us=b;else msg=`<p class="hint">Numeru <b>${n}</b> nie ma w wykazach dla tej ulicy. Poniżej wszystkie jednostki, które ją obsługują – sprawdź zakresy.</p>`}
+ const uq=[...new Set(us.map(e=>e[0]))];
+ if(n==null&&uq.length>1)msg='<p class="hint">Ta ulica jest podzielona między kilka jednostek – dopisz numer domu, a wskażę jedną.</p>';
+ else if(n!=null&&uq.length>1&&!msg)msg='<p class="hint">Wykazy wskazują więcej niż jedną jednostkę dla tego adresu – zadzwoń do dyżurnego, a w nagłej sprawie na 112.</p>';
+ $('jsr').innerHTML=`<div class="jhead"><b>ul. ${esc(s[0])}${n!=null?' '+n:''}</b> · ${esc(city)}</div>`+msg+
+  uq.map(ui=>{const t=us.filter(e=>e[0]===ui).map(e=>e[2]).filter(Boolean).join('; ');return (t&&(uq.length>1||n==null)?`<p class="hint" style="margin-bottom:4px">Numery: ${esc(t)}</p>`:'')+stCard(C,ui)}).join('')+
+  `<p class="hint">Dzielnicowego tego rejonu znajdziesz na <a href="${esc(C.l)}" target="_blank" rel="noopener">oficjalnej stronie komendy</a> lub w aplikacji MSWiA „Moja Komenda”. Źródło: wykazy ulic rejonów dzielnicowych publikowane przez Policję – mogą się zmieniać.</p>`}
+let tst;function stSearch(){const el=$('jst');if(!el)return;const city=el.dataset.c,q=el.value.trim(),out=$('jsr');
+ if(!UD){out.innerHTML='<p class="hint">Wczytywanie wykazu ulic…</p>';uload().then(()=>UD?stSearch():out.innerHTML='<p class="hint">Nie udało się wczytać wykazu ulic. Sprawdź internet.</p>');return}
+ if(nrm(q).replace(/[^a-z]/g,'').length<2){out.innerHTML='';return}
+ const {n,list}=stFind(city,q),C=UD.c[city];
+ if(!list.length){out.innerHTML=`<p class="hint">Nie znaleziono takiej ulicy w wykazach. Sprawdź pisownię (np. samo nazwisko: „Szucha”, „Andersa”) albo wybierz komendę poniżej.</p>`;return}
+ const ex=list.filter(x=>x[1]===stParse(q).w.join(' '));
+ if(list.length===1||ex.length===1){stShow(city,C.s.indexOf(ex[0]||list[0]),n);return}
+ out.innerHTML='<p class="hint">Wybierz ulicę:</p>'+list.slice(0,15).map(x=>`<button class="jr" data-si="${C.s.indexOf(x)}" data-n="${n??''}"><b>ul. ${esc(x[0])}</b><small>${x[2].length>1?'podzielona między '+new Set(x[2].map(e=>e[0])).size+' jedn.':''}</small></button>`).join('')}
+$('jout').addEventListener('input',e=>{if(e.target.id==='jst'){clearTimeout(tst);tst=setTimeout(stSearch,150)}});
+$('jout').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(!b)return;const el=$('jst');stShow(el.dataset.c,+b.dataset.si,b.dataset.n===''?null:+b.dataset.n)});
 window.jedShow=()=>{load().then(()=>{if($('jq').value)search()})};
 }
 /*SET*/
