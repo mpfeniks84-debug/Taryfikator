@@ -1,7 +1,10 @@
 // Pobiera z oficjalnego API Sejmu (ELI) aktualne teksty jednolite i zapisuje
 // treść potrzebnych artykułów do www/przepisy.json (aplikacja działa wtedy offline).
 // Błędy nie przerywają budowania – brakujące artykuły aplikacja pokaże jako link.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+// ostatnie udane pobranie zapisane w repozytorium (dane/) – używane, gdy źródło jest chwilowo niedostępne
+const prev = f => { try { return JSON.parse(readFileSync('dane/' + f, 'utf8')); } catch (e) { return null; } };
+const PREV_P = prev('przepisy.json'), PREV_D = prev('dokumenty.json');
 import { pdfLines } from './lawpdf.mjs';
 
 const API = 'https://api.sejm.gov.pl/eli/acts/DU/';
@@ -103,11 +106,13 @@ for (const [key, a] of Object.entries(ACTS)) {
       catch (e) { console.log('  (HTML niedostępny: ' + e.message + ')'); }
     }
     const arts = {};
-    for (const n of list) if (units[n]) { arts[n] = units[n]; ok++; } else console.log(`  brak: ${a.unit === 'par' ? '§' : 'art.'} ${n}`);
+    const pj = PREV_P && PREV_P.akty && PREV_P.akty[key] && PREV_P.akty[key].jednostki || {};
+    for (const n of list) if (units[n]) { arts[n] = units[n]; ok++; } else if (pj[n]) { arts[n] = pj[n]; ok++; console.log(`  ${n}: z poprzedniego pobrania`); } else console.log(`  brak: ${a.unit === 'par' ? '§' : 'art.'} ${n}`);
     console.log(`  znaleziono ${Object.keys(arts).length}/${list.length} (w akcie jednostek: ${Object.keys(units).length})`);
     result.akty[key] = { nazwa: a.name, zrodlo: 'Dz.U. ' + tj.replace('/', ' poz. ') + ' (tekst jednolity)', eli: 'https://eli.gov.pl/eli/DU/' + tj + '/ogl', jednostki: arts };
   } catch (e) {
     console.log(`${a.name}: BŁĄD – ${e.message}`);
+    if (PREV_P && PREV_P.akty && PREV_P.akty[key]) { result.akty[key] = PREV_P.akty[key]; ok += Object.keys(PREV_P.akty[key].jednostki || {}).length; console.log('  użyto poprzedniego pobrania'); }
   }
 }
 writeFileSync('www/przepisy.json', JSON.stringify(result));
@@ -166,7 +171,14 @@ for (const d of DOCS) {
       zrodlo: d.zrodlo || ('Dz.U. ' + src.replace('/', ' poz. ') + (d.tj ? ' (tekst jednolity)' : '')) };
     pdfOk++;
     console.log(`  PDF ${d.id}: ${dok.pliki[d.id].zrodlo}, ${dok.pliki[d.id].kb} kB, status: ${status || '?'}`);
-  } catch (e) { console.log(`  PDF ${d.id}: BŁĄD – ${e.message}`); }
+  } catch (e) {
+    console.log(`  PDF ${d.id}: BŁĄD – ${e.message}`);
+    if (existsSync(`dane/pdf/${d.id}.pdf`)) {
+      copyFileSync(`dane/pdf/${d.id}.pdf`, `www/pdf/${d.id}.pdf`);
+      dok.pliki[d.id] = (PREV_D && PREV_D.pliki && PREV_D.pliki[d.id]) || { plik: `pdf/${d.id}.pdf`, zrodlo: d.zrodlo || '' };
+      pdfOk++; console.log(`  PDF ${d.id}: użyto kopii z poprzedniego pobrania (dane/pdf)`);
+    }
+  }
 }
 writeFileSync('www/dokumenty.json', JSON.stringify(dok));
 console.log(`DOKUMENTY: pobrano ${pdfOk} z ${DOCS.length} plików PDF.`);

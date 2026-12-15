@@ -68,6 +68,7 @@ function annexStarts(texts) {
 export { annexStarts };
 
 mkdirSync('www/druki', { recursive: true });
+let PREV_DR = null; try { PREV_DR = JSON.parse((await import('node:fs')).readFileSync('dane/druki.json', 'utf8')); } catch (e) {}
 const result = { pobrano: new Date().toISOString().slice(0, 10), druki: {} };
 const cache = {};
 let ok = 0;
@@ -104,7 +105,14 @@ for (const f of FORMS) {
       url: `https://eli.gov.pl/eli/DU/${f.act}/ogl` };
     ok++;
     console.log(`  DRUK ${f.id}: strony ${begin + 1}–${end + 1}`);
-  } catch (e) { console.log(`  DRUK ${f.id}: BŁĄD – ${e.message}`); }
+  } catch (e) {
+    console.log(`  DRUK ${f.id}: BŁĄD – ${e.message}`);
+    if (existsSync(`dane/druki/${f.id}.pdf`)) {
+      copyFileSync(`dane/druki/${f.id}.pdf`, `www/druki/${f.id}.pdf`);
+      result.druki[f.id] = (PREV_DR && PREV_DR.druki && PREV_DR.druki[f.id]) || { plik: `druki/${f.id}.pdf`, zrodlo: 'Dz.U. ' + f.act.replace('/', ' poz. ') };
+      ok++; console.log(`  DRUK ${f.id}: użyto kopii z poprzedniego pobrania (dane/druki)`);
+    }
+  }
 }
 writeFileSync('www/druki.json', JSON.stringify(result));
 console.log(`DRUKI: wycięto ${ok} z ${FORMS.length} wzorów.`);
