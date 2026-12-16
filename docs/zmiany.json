@@ -1,13 +1,21 @@
 {
-  "nazwa": "1.4",
-  "data": "2026-12-16",
-  "wymuszona": false,
-  "zmiany": [
-    "Poradnik prewencjusza: legitymowanie, zatrzymanie z przykładowymi wpisami do protokołu, przeszukanie, interwencja domowa, ŚPB, notatka urzędowa, czas służby i więcej",
-    "Poradnik drogówki: kontrola drogowa, zatrzymanie prawa jazdy i dowodu, wypadek czy kolizja, oględziny miejsca i pojazdu",
-    "Dochodzenia: wyszukiwarka Kodeksu karnego i k.p.k., kalkulator terminów, protokół zawiadomienia, postępowanie sprawdzające i dochodzenie",
-    "Druki i wzory w jednym miejscu – nowe druki drogówki i zarządzenia nr 30 KGP",
-    "Wyszukiwanie jednostki Policji po adresie (miasto, ulica i numer) w jednym polu",
-    "Powiadomienie o nowych wersjach i aktualizacja prosto z aplikacji"
-  ]
+ "nazwa": "1.4.1",
+ "data": "2026-12-16",
+ "wymuszona": false,
+ "zmiany": [
+  "Punkty karne przy nieustąpieniu pierwszeństwa (D 01, D 02, D 06) podane dokładnie według skutku: 12, 10 albo 8 pkt",
+  "Kwoty mandatów sprawdzone z k.w. i k.p.w.: najniższa grzywna 20 zł, limity mandatu, sprawy tylko dla sądu (np. jazda bez uprawnień, alkohol)",
+  "Nowe kafelki z ikonami w całej aplikacji: kategorie mandatów, grupy znaków, druki i poradnik",
+  "Poradnik dzielnicowego w kafelkach – jak w prewencji: Niebieska Karta, interwencja, terminy, NK-A, nakazy i zakazy, grupa, telefony, przepisy",
+  "Poradnik prewencjusza: osobny kafelek dla każdego środka przymusu bezpośredniego i broni palnej – przypadki użycia, ograniczenia i pełna treść przepisów",
+  "Wyszukiwarka Kodeksu karnego i k.p.k. w menu głównym i w Służbach",
+  "Wzory dokumentów w menu: dowód osobisty, prawo jazdy i paszport ze zdjęciami zabezpieczeń (PRADO)",
+  "Pouczenie zatrzymanego po angielsku i ukraińsku (oficjalne tłumaczenia MS) w Drukach",
+  "Poradnik prewencjusza: legitymowanie, zatrzymanie z przykładowymi wpisami do protokołu, przeszukanie, interwencja domowa, ŚPB, notatka urzędowa, czas służby i więcej",
+  "Poradnik drogówki: kontrola drogowa, zatrzymanie prawa jazdy i dowodu, wypadek czy kolizja, oględziny miejsca i pojazdu",
+  "Dochodzenia: wyszukiwarka Kodeksu karnego i k.p.k., kalkulator terminów, protokół zawiadomienia, postępowanie sprawdzające i dochodzenie",
+  "Druki i wzory w jednym miejscu – nowe druki drogówki i zarządzenia nr 30 KGP",
+  "Wyszukiwanie jednostki Policji po adresie (miasto, ulica i numer) w jednym polu",
+  "Powiadomienie o nowych wersjach i aktualizacja prosto z aplikacji"
+ ]
 }
