@@ -21,6 +21,9 @@ const ACTS = {
   ppoz:{ base: '1991/351',  fallback: '2025/188',  name: 'Ustawa o ochronie przeciwpożarowej', unit: 'art', match: /ochronie przeciwpożarowej/i },
 };
 const need = JSON.parse(readFileSync('scripts/przepisy-lista.json', 'utf8'));
+// jednostki zmienione aktami, których nie ma w tekście jednolitym ani w tekście ujednoliconym Sejmu
+// (np. rozporządzenie o znakach) – sprawdzone ręcznie z Dziennikiem Ustaw
+const ZMIANY = (() => { try { return JSON.parse(readFileSync('scripts/przepisy-zmiany.json', 'utf8')); } catch (e) { return {}; } })();
 
 async function get(url, type = 'text') {
   const r = await fetch(url, { headers: { 'User-Agent': 'taryfikator-build' } });
@@ -110,6 +113,9 @@ for (const [key, a] of Object.entries(ACTS)) {
     for (const n of list) if (units[n]) { arts[n] = units[n]; ok++; } else if (pj[n]) { arts[n] = pj[n]; ok++; console.log(`  ${n}: z poprzedniego pobrania`); } else console.log(`  brak: ${a.unit === 'par' ? '§' : 'art.'} ${n}`);
     console.log(`  znaleziono ${Object.keys(arts).length}/${list.length} (w akcie jednostek: ${Object.keys(units).length})`);
     result.akty[key] = { nazwa: a.name, zrodlo: 'Dz.U. ' + tj.replace('/', ' poz. ') + ' (tekst jednolity)', eli: 'https://eli.gov.pl/eli/DU/' + tj + '/ogl', jednostki: arts };
+    const zm = ZMIANY[key];
+    if (zm && zm.tj === tj) { for (const [n, txt] of Object.entries(zm.jednostki || {})) if (list.includes(n)) arts[n] = txt; result.akty[key].zrodlo = zm.zrodlo; console.log('  naniesiono zmiany: ' + zm.zrodlo); }
+    else if (zm) console.log('  UWAGA: przepisy-zmiany.json dotyczy tekstu ' + zm.tj + ', a najnowszy to ' + tj + ' – sprawdź zmiany');
   } catch (e) {
     console.log(`${a.name}: BŁĄD – ${e.message}`);
     if (PREV_P && PREV_P.akty && PREV_P.akty[key]) { result.akty[key] = PREV_P.akty[key]; ok += Object.keys(PREV_P.akty[key].jednostki || {}).length; console.log('  użyto poprzedniego pobrania'); }
@@ -166,9 +172,36 @@ for (const d of DOCS) {
       } catch (e) {}
     }
     if (!buf) throw new Error('brak pliku PDF');
+    // tekst bez ujednolicenia (text.pdf) – dołączamy obowiązujące akty zmieniające, żeby plik był aktualny
+    let zmiany = [];
+    if (src && !used.includes('/text/U/')) {
+      try {
+        const j = await get(API + src, 'json'), refs = j.references || {};
+        const cand = [...(refs['Nowelizacje po tekście jednolitym'] || []), ...(d.tj ? [] : (refs['Akty zmieniające'] || []))];
+        const today = new Date().toISOString().slice(0, 10), seen = new Set();
+        for (const c of cand) {
+          const m = /^DU\/(\d+)\/(\d+)$/.exec(c.id || ''); if (!m || seen.has(c.id)) continue; seen.add(c.id);
+          const a2 = await get(API + m[1] + '/' + m[2], 'json');
+          if (!a2.entryIntoForce || a2.entryIntoForce > today) continue;
+          zmiany.push([+m[1], +m[2]]);
+        }
+        zmiany.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+        if (zmiany.length) {
+          const { PDFDocument } = await import('pdf-lib');
+          const out = await PDFDocument.load(buf, { ignoreEncryption: true });
+          for (const [y2, p2] of zmiany) {
+            const r = await fetch(`${API}${y2}/${p2}/text.pdf`, { headers: { 'User-Agent': 'taryfikator-build' } });
+            if (!r.ok) throw new Error('brak PDF zmiany ' + y2 + '/' + p2);
+            const z = await PDFDocument.load(Buffer.from(await r.arrayBuffer()), { ignoreEncryption: true });
+            (await out.copyPages(z, z.getPageIndices())).forEach(pg => out.addPage(pg));
+          }
+          buf = Buffer.from(await out.save());
+        }
+      } catch (e) { console.log(`  PDF ${d.id}: nie udało się dołączyć zmian – ${e.message}`); zmiany = []; }
+    }
     writeFileSync(`www/pdf/${d.id}.pdf`, buf);
     dok.pliki[d.id] = { plik: `pdf/${d.id}.pdf`, url: used, status, kb: Math.round(buf.length / 1024),
-      zrodlo: d.zrodlo || ('Dz.U. ' + src.replace('/', ' poz. ') + (d.tj ? ' (tekst jednolity)' : '')) };
+      zrodlo: d.zrodlo || ('Dz.U. ' + src.replace('/', ' poz. ') + (d.tj ? ' (tekst jednolity)' : '') + (zmiany.length ? ' + zmiany: ' + zmiany.map(([y2, p2]) => 'Dz.U. ' + y2 + ' poz. ' + p2).join(', ') + ' (w jednym pliku)' : '')) };
     pdfOk++;
     console.log(`  PDF ${d.id}: ${dok.pliki[d.id].zrodlo}, ${dok.pliki[d.id].kb} kB, status: ${status || '?'}`);
   } catch (e) {
