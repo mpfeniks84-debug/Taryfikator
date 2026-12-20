@@ -1,6 +1,6 @@
 // Wycina wzory formularzy (załączniki) z urzędowych PDF-ów Dziennika Ustaw
 // i zapisuje je jako osobne druki w www/druki/ + www/druki.json
-import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, existsSync, cpSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
@@ -126,5 +126,7 @@ console.log(`DRUKI: wycięto ${ok} z ${FORMS.length} wzorów.`);
 
 // przeglądarka PDF w aplikacji
 mkdirSync('www/pdfjs', { recursive: true });
-for (const f of ['pdf.min', 'pdf.worker.min']) copyFileSync(`node_modules/pdfjs-dist/build/${f}.mjs`, `www/pdfjs/${f}.js`);
+// wersja legacy – zgodna także ze starszymi WebView w telefonach; do tego dekodery obrazów (wasm), czcionki i mapy znaków
+for (const f of ['pdf.min', 'pdf.worker.min']) copyFileSync(`node_modules/pdfjs-dist/legacy/build/${f}.mjs`, `www/pdfjs/${f}.js`);
+for (const d of ['wasm', 'standard_fonts', 'cmaps', 'iccs']) cpSync(`node_modules/pdfjs-dist/${d}`, `www/pdfjs/${d}`, { recursive: true });
 console.log('PDFJS: skopiowano przeglądarkę PDF.');
