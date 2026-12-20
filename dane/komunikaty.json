@@ -1,0 +1,15 @@
+{
+ "_instrukcja": "Komunikaty pokazują się w aplikacji przy otwarciu – bez aktualizacji. Dodaj nowy wpis na POCZĄTKU listy 'komunikaty'. Pola: id (unikalny, bez spacji, np. 2027-01-stawki), tytul, tresc (nowa linia = nowy akapit, linia zaczynająca się od '- ' = punkt listy, **tekst** = pogrubienie), od i do (data RRRR-MM-DD – komunikat jest widoczny w tych dniach), rodzaj: info / wazne / pilne, opcjonalnie link (https://… albo #widok w aplikacji, np. #kk) i linkTekst. Po zapisaniu komunikat dociera do telefonów w ciągu kilku minut. Plik jest publiczny – tylko informacje ogólne.",
+ "komunikaty": [
+  {
+   "id": "kpk-1600-2026-12",
+   "rodzaj": "wazne",
+   "od": "2026-12-18",
+   "do": "2027-02-28",
+   "tytul": "Od 18.12.2026 zmiany w k.p.k. – dane świadka i pokrzywdzonego w protokole",
+   "tresc": "Weszła w życie nowelizacja Kodeksu postępowania karnego (Dz.U. 2026 poz. 1600).\n- **Art. 148a** – w protokole nie wpisujesz miejsca zamieszkania, miejsca pracy, telefonu i e-maila, a od teraz także **numeru PESEL oraz nazwy i numeru dokumentu tożsamości** (wraz z organem, który go wydał) pokrzywdzonego i świadka. Te dane trafiają do załącznika adresowego.\n- Odstąpienie od tej zasady (np. gdy dane są znane oskarżonemu) wymaga zarządzenia **z uzasadnieniem** (art. 148a § 4a).\n- **Art. 191 § 1a** – PESEL świadka ustalasz z dokumentu tożsamości albo z powiadomienia o nadaniu numeru PESEL; gdy świadek nie ma PESEL – nazwę i numer dokumentu z dokumentu tożsamości. Miejsce zamieszkania, telefon i e-mail – z **pisemnego oświadczenia** świadka.\n- Do protokołów sporządzonych **przed 18.12.2026** stosuje się dotychczasowe brzmienie art. 148a (art. 3 ustawy nowelizującej).\n- Z k.p.k. zniknął telefaks – zostaje e-mail.\nPełna treść przepisów: menu → K.k. i k.p.k. → K.p.k. → wpisz 148a lub 191.",
+   "link": "#kk",
+   "linkTekst": "Otwórz wyszukiwarkę k.p.k."
+  }
+ ]
+}
