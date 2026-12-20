@@ -1,28 +1,44 @@
 {
- "nazwa": "1.5.1",
+ "nazwa": "1.5.2",
  "data": "2026-12-20",
  "wymuszona": false,
  "zmiany": [
-  "Nowość: Komunikaty – ważne informacje i zmiany przepisów pojawiają się w aplikacji od razu, bez aktualizacji (menu → Komunikaty)",
-  "Przepisy na 20.12.2026: nowelizacja k.p.k. od 18.12.2026 (Dz.U. 2026 poz. 1600) – w protokole bez PESEL i danych dokumentu świadka i pokrzywdzonego, nowe zasady ustalania danych świadka (art. 148a, 191)",
-  "Wyszukiwarka k.k. i k.p.k.: naniesione wszystkie zmiany po tekstach jednolitych (m.in. art. 42 i 84 k.k., art. 87, 213, 332 k.p.k.)",
-  "Znaki poziome: § 86 i § 90 rozporządzenia o znakach w aktualnym brzmieniu (P-3, oznaczenia EV na kopercie)",
-  "Przepisy w PDF: rozporządzenia razem ze wszystkimi zmianami – aktualizują się automatycznie co tydzień",
-  "Podgląd druków działa także bez internetu w wersji przeglądarkowej",
-  "Prewencja: nowy kafelek „Imprezy masowe i zgromadzenia” – w środku 6 tematów i kalkulator liczby służb oraz zabezpieczenia medycznego",
-  "Druki: ustawa o bezpieczeństwie imprez masowych i Prawo o zgromadzeniach w PDF (teksty jednolite)",
-  "Druki i wzory w menu głównym",
-  "Znaki drogowe zgodne z aktualnym rozporządzeniem (zmiany do Dz.U. 2026 poz. 133): 33 nowe znaki, m.in. D-23b, D-23c, E-1c, E-20a, F-23, F-24, R-4, P-26, P-27, T-32; poprawione nazwy, znaki uchylone oznaczone",
-  "Przepisy w PDF: rozporządzenia o znakach, kontroli ruchu drogowego i czynnościach kontrolno-rozpoznawczych PSP razem ze wszystkimi zmianami",
-  "Punkty karne przy nieustąpieniu pierwszeństwa (D 01, D 02, D 06) podane dokładnie według skutku: 12, 10 albo 8 pkt",
-  "Kwoty mandatów sprawdzone z k.w. i k.p.w.: najniższa grzywna 20 zł, limity mandatu, sprawy tylko dla sądu (np. jazda bez uprawnień, alkohol)",
-  "Nowe kafelki z ikonami w całej aplikacji: kategorie mandatów, grupy znaków, druki i poradnik",
-  "Poradnik dzielnicowego w kafelkach – jak w prewencji: Niebieska Karta, interwencja, terminy, NK-A, nakazy i zakazy, grupa, telefony, przepisy",
-  "Pomoce i czas pracy kierowców w kafelkach – każdy temat otwiera się osobno",
-  "Sprawdzona aktualność ustaw, rozporządzeń i druków; art. 11 ustawy o ŚPB uzupełniony o pkt 16 i 17 (Dz.U. 2026 poz. 815)",
-  "Poradnik prewencjusza: osobny kafelek dla każdego środka przymusu bezpośredniego i broni palnej – przypadki użycia, ograniczenia i pełna treść przepisów",
-  "Wyszukiwarka Kodeksu karnego i k.p.k. w menu głównym i w Służbach",
-  "Wzory dokumentów w menu: dowód osobisty, prawo jazdy i paszport ze zdjęciami zabezpieczeń (PRADO)",
-  "Pouczenie zatrzymanego po angielsku i ukraińsku (oficjalne tłumaczenia MS) w Drukach"
- ]
+  "Podgląd druków i ustaw w PDF działa na większej liczbie telefonów, także starszych – koniec z białymi stronami",
+  "Poprawione wyświetlanie skanów i pieczątek w drukach (np. notatka z pomiaru prędkości)",
+  "Gdy telefon nie radzi sobie z dokumentem, aplikacja sama przełącza się w tryb zgodności, a w ostateczności podpowiada, jak otworzyć plik w innej aplikacji",
+  "„Co nowego” pokazuje teraz zmiany ze wszystkich pominiętych wersji, gdy ktoś zaktualizuje aplikację po dłuższym czasie"
+ ],
+ "historia": [
+  {
+   "nazwa": "1.5.1",
+   "data": "2026-12-20",
+   "zmiany": [
+    "Nowość: Komunikaty – ważne informacje i zmiany przepisów pojawiają się w aplikacji od razu, bez aktualizacji (menu → Komunikaty)",
+    "Przepisy na 20.12.2026: nowelizacja k.p.k. od 18.12.2026 (Dz.U. 2026 poz. 1600) – w protokole bez PESEL i danych dokumentu świadka i pokrzywdzonego, nowe zasady ustalania danych świadka (art. 148a, 191)",
+    "Wyszukiwarka k.k. i k.p.k.: naniesione wszystkie zmiany po tekstach jednolitych (m.in. art. 42 i 84 k.k., art. 87, 213, 332 k.p.k.)",
+    "Znaki poziome: § 86 i § 90 rozporządzenia o znakach w aktualnym brzmieniu (P-3, oznaczenia EV na kopercie)",
+    "Przepisy w PDF: rozporządzenia razem ze wszystkimi zmianami – aktualizują się automatycznie co tydzień"
+   ]
+  },
+  {
+   "nazwa": "1.5",
+   "data": "2026-12-17",
+   "zmiany": [
+    "Prewencja: nowy kafelek „Imprezy masowe i zgromadzenia” – w środku 6 tematów i kalkulator liczby służb oraz zabezpieczenia medycznego",
+    "Druki: ustawa o bezpieczeństwie imprez masowych i Prawo o zgromadzeniach w PDF (teksty jednolite)",
+    "Druki i wzory w menu głównym",
+    "Punkty karne przy nieustąpieniu pierwszeństwa (D 01, D 02, D 06) podane dokładnie według skutku: 12, 10 albo 8 pkt",
+    "Kwoty mandatów sprawdzone z k.w. i k.p.w.: najniższa grzywna 20 zł, limity mandatu, sprawy tylko dla sądu (np. jazda bez uprawnień, alkohol)",
+    "Nowe kafelki z ikonami w całej aplikacji: kategorie mandatów, grupy znaków, druki i poradnik",
+    "Poradnik dzielnicowego w kafelkach – jak w prewencji: Niebieska Karta, interwencja, terminy, NK-A, nakazy i zakazy, grupa, telefony, przepisy",
+    "Pomoce i czas pracy kierowców w kafelkach – każdy temat otwiera się osobno",
+    "Sprawdzona aktualność ustaw, rozporządzeń i druków; art. 11 ustawy o ŚPB uzupełniony o pkt 16 i 17 (Dz.U. 2026 poz. 815)",
+    "Poradnik prewencjusza: osobny kafelek dla każdego środka przymusu bezpośredniego i broni palnej – przypadki użycia, ograniczenia i pełna treść przepisów",
+    "Wyszukiwarka Kodeksu karnego i k.p.k. w menu głównym i w Służbach",
+    "Wzory dokumentów w menu: dowód osobisty, prawo jazdy i paszport ze zdjęciami zabezpieczeń (PRADO)",
+    "Pouczenie zatrzymanego po angielsku i ukraińsku (oficjalne tłumaczenia MS) w Drukach"
+   ]
+  }
+ ],
+ "_instrukcja": "Przy nowej wersji: przenieś obecne nazwa/data/zmiany na początek listy historia, a u góry wpisz nową wersję. Aplikacja pokaże zmiany ze wszystkich wersji nowszych niż ta, którą użytkownik miał wcześniej."
 }

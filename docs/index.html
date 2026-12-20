@@ -2892,23 +2892,36 @@ const nd=(p,m,o)=>CAPd.nativePromise(p,m,o||{});
 const b64d=buf=>{let s='',u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 /* --- przeglądarka PDF (pdf.js) --- */
 const PJV='6.5.438';let pjP=null;
+/* wersja „legacy” pdf.js – działa także na starszych WebView w telefonach z Androidem */
+let PJB='./pdfjs/';
 const loadPj=()=>pjP||(pjP=import('./pdfjs/pdf.min.js').then(m=>{m.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.js';return m})
- .catch(()=>import(`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PJV}/build/pdf.min.mjs`).then(m=>{m.GlobalWorkerOptions.workerSrc=`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PJV}/build/pdf.worker.min.mjs`;return m})));
+ .catch(()=>{PJB=`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PJV}/`;return import(PJB+'legacy/build/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=PJB+'legacy/build/pdf.worker.min.mjs';return m})}));
+const pjAbs=x=>new URL(PJB+x,location.href).href;
+const pjOpt=safe=>({wasmUrl:pjAbs('wasm/'),standardFontDataUrl:pjAbs('standard_fonts/'),cMapUrl:pjAbs('cmaps/'),iccUrl:pjAbs('iccs/'),cMapPacked:true,useSystemFonts:!safe,disableFontFace:!!safe,isOffscreenCanvasSupported:!safe,isImageDecoderSupported:!safe});
+/* czy strona coś zawiera (nie jest całkiem biała) */
+const blank=c=>{try{const x=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let k=0;k<x.length;k+=64)if(x[k+3]>0&&(x[k]<200||x[k+1]<200||x[k+2]<200))return false;return true}catch(e){return false}};
 let PV=null,io=null;
-window.showPdf=async(path,title,name)=>{const V=$('pdv'),B=$('pdB');PV={path,title,name:name||path.split('/').pop()};
+const pdFail=()=>{const B=$('pdB');B.innerHTML='<p class="pdm">Nie udało się wyświetlić dokumentu na tym telefonie. Użyj przycisku <b>Pobierz</b> – plik otworzysz w innej aplikacji do PDF.</p>'};
+window.showPdf=async(path,title,name,safe)=>{const V=$('pdv'),B=$('pdB');PV={path,title,name:name||path.split('/').pop(),safe:!!safe};
+ if(!safe&&ST.get('tf-pdf-safe','0')==='1')safe=PV.safe=true;
  $('pdT').textContent=title;B.innerHTML='<p class="pdm">Otwieram dokument…</p>';V.classList.add('on');document.body.style.overflow='hidden';$('pdX').focus();
- try{const lib=await loadPj();const doc=await lib.getDocument({url:path}).promise;if(PV.path!==path)return;
+ try{const lib=await loadPj();const doc=await lib.getDocument({url:path,...pjOpt(safe)}).promise;if(PV.path!==path)return;PV.doc=doc;
   B.innerHTML='';io&&io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.r){e.target.dataset.r=1;render(doc,+e.target.dataset.p,e.target)}}),{root:B,rootMargin:'600px'});
   const p1=await doc.getPage(1),vp=p1.getViewport({scale:1});
   for(let i=1;i<=doc.numPages;i++){const d=document.createElement('div');d.className='pdp';d.dataset.p=i;d.style.aspectRatio=vp.width+'/'+vp.height;B.append(d);const n=document.createElement('div');n.className='pn';n.textContent='Strona '+i+' z '+doc.numPages;B.append(n);io.observe(d)}
- }catch(e){B.innerHTML='<p class="pdm">Nie udało się otworzyć dokumentu w aplikacji.</p>'}};
-async function render(doc,n,box){const pg=await doc.getPage(n);const w=box.clientWidth||340,dpr=Math.min(window.devicePixelRatio||1,2)*($('pdv').classList.contains('zoom')?1.6:1);
- const vp=pg.getViewport({scale:w*dpr/pg.getViewport({scale:1}).width});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;box.append(c);
- await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
-const pdClose=()=>{$('pdv').classList.remove('on');document.body.style.overflow='';io&&io.disconnect();$('pdB').innerHTML='';PV=null};
+ }catch(e){if(!safe){showPdf(path,title,name,true);return}B.innerHTML='<p class="pdm">Nie udało się otworzyć dokumentu w aplikacji. Użyj przycisku <b>Pobierz</b> – plik otworzysz w innej aplikacji do PDF.</p>'}};
+async function render(doc,n,box){try{const pg=await doc.getPage(n);const w=box.clientWidth||340,dpr=Math.min(window.devicePixelRatio||1,2)*($('pdv').classList.contains('zoom')?1.6:1);
+ let sc=w*dpr/pg.getViewport({scale:1}).width;const v1=pg.getViewport({scale:sc});const mx=4e6;if(v1.width*v1.height>mx)sc*=Math.sqrt(mx/(v1.width*v1.height));
+ const vp=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+ const ctx=c.getContext('2d',{willReadFrequently:n===1});ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);box.append(c);
+ await pg.render({canvasContext:ctx,viewport:vp}).promise;
+ /* pierwsza strona wyszła pusta albo z błędem – ponownie w trybie zgodności (bez czcionek systemowych i dekoderów sprzętowych) */
+ if(n===1&&blank(c)&&PV&&!PV.safe){ST.set('tf-pdf-safe','1');const p=PV;showPdf(p.path,p.title,p.name,true)}}
+ catch(e){if(PV&&!PV.safe){ST.set('tf-pdf-safe','1');const p=PV;showPdf(p.path,p.title,p.name,true)}else if(n===1)pdFail()}}
+const pdClose=()=>{$('pdv').classList.remove('on');document.body.style.overflow='';io&&io.disconnect();$('pdB').innerHTML='';try{PV&&PV.doc&&PV.doc.destroy()}catch(e){}PV=null};
 $('pdX').addEventListener('click',pdClose);addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pdv').classList.contains('on'))pdClose()});
-$('pdZ').addEventListener('click',()=>{const z=$('pdv').classList.toggle('zoom');$('pdZ').textContent=z?'Dopasuj':'Powiększ';if(PV){const p=PV;showPdf(p.path,p.title,p.name)}});
+$('pdZ').addEventListener('click',()=>{const z=$('pdv').classList.toggle('zoom');$('pdZ').textContent=z?'Dopasuj':'Powiększ';if(PV){const p=PV;showPdf(p.path,p.title,p.name,p.safe)}});
 $('pdP').addEventListener('click',e=>PV&&printPdf(PV.path,PV.name,e.currentTarget));
 $('pdD').addEventListener('click',e=>PV&&savePdf(PV.path,PV.name,e.currentTarget));
 /* --- drukowanie --- */
@@ -3158,6 +3171,9 @@ const ST=window.ST,GHU='https://raw.githubusercontent.com/mpfeniks84-debug/Taryf
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const box=document.getElementById('upd');
 const noteHtml=z=>`<ul class="updl">${(z.zmiany||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const vCmp=(a,b)=>{const p=s=>String(s).split('.').map(n=>parseInt(n,10)||0),x=p(a),y=p(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
+const allNotes=(z,was)=>{const h=(z.historia||[]).filter(v=>v&&v.nazwa&&was&&vCmp(v.nazwa,was)>0&&vCmp(v.nazwa,z.nazwa)<0);if(!h.length)return noteHtml(z);
+ return `<p class="updm"><b>Wersja ${esc(z.nazwa)}</b></p>${noteHtml(z)}`+h.map(v=>`<p class="updm"><b>Wersja ${esc(v.nazwa)}</b></p>${noteHtml(v)}`).join('')};
 function updShow(h){box.querySelector('.card').innerHTML=h;box.classList.add('on');document.body.style.overflow='hidden'}
 let afterHide=null;function updHide(){box.classList.remove('on');document.body.style.overflow='';const f=afterHide;afterHide=null;if(f)setTimeout(f,400)}
 box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-u="x"]'))updHide()});
@@ -3166,7 +3182,7 @@ const getJ=async b=>{try{const r=await fetch(b+UPD_F+(b?'?t='+Date.now():''),{ca
 async function whatsNew(){const z=await getJ('');if(!z||!z.nazwa)return;const was=ST.get(stK,null);
  let old=false;try{old=Object.keys(localStorage).some(k=>k.startsWith('tf-')&&k!==stK)}catch(e){}
  ST.set(stK,z.nazwa);if(was===z.nazwa||(was===null&&!old))return;
- updShow(`<span class="updb">Nowa wersja ${esc(z.nazwa)}</span><h3>Co nowego</h3>${noteHtml(z)}<div class="upda"><button data-u="x">Super, dzięki</button></div>`)}
+ updShow(`<span class="updb">Nowa wersja ${esc(z.nazwa)}</span><h3>Co nowego</h3>${allNotes(z,was)}<div class="upda"><button data-u="x">Super, dzięki</button></div>`)}
 // 2) Aktualizacja ze Sklepu Play (In-App Updates)
 async function playCheck(){if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='android'))return;
  let AU=null;try{if(Capacitor.registerPlugin)AU=Capacitor.registerPlugin('AppUpdate')}catch(e){}
