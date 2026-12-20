@@ -1,0 +1,113 @@
+{
+ "_instrukcja": "Zmiany przepisów w zakładce Menu → Zmiany w przepisach. Edytuj na GitHubie plik dane/prawo.json – aplikacja pobiera go przy starcie, bez aktualizacji. Pola: data (RRRR-MM-DD, do sortowania), kiedy (tekst, opcjonalnie – np. 'styczeń'), tytul, tresc (linie zaczynające się od '- ' to punkty, **tekst** to pogrubienie), zrodlo (Dz.U.), link (opcjonalnie: #kk, #kw, #zn, #pkt, #sl/pol/pv/<temat> albo https://...), linkTekst. 'zapowiedzi' = zmiany, które jeszcze nie obowiązują – po dacie wejścia w życie same przechodzą do listy zmian.",
+ "stan": "2026-12-20",
+ "zapowiedzi": [
+  {
+   "data": "2027-01-01",
+   "tytul": "Imprezy masowe artystyczno-rozrywkowe – milcząca zgoda",
+   "tresc": "- Wniosek o zezwolenie na imprezę artystyczno-rozrywkową musi zawierać m.in. miejsce, czas, maksymalną liczbę uczestników i liczbę służb porządkowych i informacyjnych (nowy art. 25a)\n- Gdy organ nie wyda decyzji w terminie, uznaje się, że zezwolenie zostało wydane na warunkach z wniosku (nowy art. 29a)\n- Przebieg takiej imprezy kontroluje się z warunkami z wniosku; art. 58 ust. 1 obejmie też organizowanie imprezy niezgodnie z tymi warunkami",
+   "zrodlo": "Dz.U. 2026 poz. 875, art. 11 – od 1.01.2027",
+   "link": "#sl/pol/pv/imz",
+   "linkTekst": "Imprezy masowe w Prewencji"
+  },
+  {
+   "data": "2027-06-01",
+   "tytul": "Alkohol – zakaz sprzedaży na wynos w nocy i obowiązek sprawdzania wieku",
+   "tresc": "- Zakaz sprzedaży napojów alkoholowych przeznaczonych do spożycia poza miejscem sprzedaży między 22.00 a 6.00 w całym kraju (nowy art. 14 ust. 1b ustawy o wychowaniu w trzeźwości; wyjątki: wolne obszary celne i strefy zastrzeżone lotnisk)\n- Przy wątpliwości co do pełnoletności sprzedawca **musi** żądać dokumentu, a gdy go nie dostanie – odmówić sprzedaży (art. 15 ust. 2 i 3)\n- Zakaz sprzedaży alkoholu w postaci innej niż płyn, np. w proszku (art. 14¹, kara – art. 45⁴)\n- Zakaz sprzedaży i podawania alkoholu na terenie zakładów leczniczych (art. 14 ust. 1 pkt 1a)",
+   "zrodlo": "Dz.U. 2026 poz. 1703 – od 1.06.2027 (część przepisów o opakowaniach i reklamie później)"
+  },
+  {
+   "data": "2029-10-01",
+   "tytul": "k.p.k. – adres do doręczeń elektronicznych w protokole",
+   "tresc": "Art. 148a k.p.k. obejmie też adres do doręczeń elektronicznych.",
+   "zrodlo": "Dz.U. 2026 poz. 1600 – od 1.10.2029",
+   "link": "#kk",
+   "linkTekst": "Wyszukiwarka k.p.k."
+  }
+ ],
+ "zmiany": [
+  {
+   "data": "2026-12-18",
+   "tytul": "k.p.k. – dane świadka i pokrzywdzonego w protokole",
+   "tresc": "- W protokole nie wpisuje się już numeru PESEL ani danych dokumentu tożsamości świadka i pokrzywdzonego\n- Nowe zasady ustalania danych świadka (**art. 148a i 191 k.p.k.**)\n- Do protokołów sporządzonych wcześniej stosuje się dotychczasowe brzmienie",
+   "zrodlo": "Dz.U. 2026 poz. 1600",
+   "link": "#kk",
+   "linkTekst": "Wyszukiwarka k.p.k."
+  },
+  {
+   "data": "2026-11-21",
+   "tytul": "Przejazdy kolejowe i zakaz prowadzenia pojazdów",
+   "tresc": "- Zatrzymanie prawa jazdy na 3 miesiące za wykroczenia na przejazdach kolejowych: objeżdżanie zapór lub półzapór, wjazd podczas ich opuszczania lub podnoszenia, wjazd przy czerwonym świetle i wjazd bez miejsca za przejazdem. Dotyczy także zagranicznych praw jazdy (art. 135 i 135a p.r.d.)\n- k.k.: obowiązkowy zakaz prowadzenia pojazdów przy skazaniu za katastrofę w ruchu (art. 173 – na co najmniej 3 lata) i sprowadzenie niebezpieczeństwa katastrofy (art. 174) – **art. 42 § 1b i 1c k.k.**",
+   "zrodlo": "Dz.U. 2026 poz. 1466",
+   "link": "#kk",
+   "linkTekst": "Wyszukiwarka k.k."
+  },
+  {
+   "data": "2026-09-03",
+   "tytul": "Okres próbny dla nowych kierowców",
+   "tresc": "Okres próbny dla nowych kierowców kat. B: 2 lata (3 lata przy prawie jazdy w wieku 17 lat, najdłużej do 20. roku życia), zasada 0,0‰. Ponad 12 pkt w okresie próbnym – płatne szkolenie w ośrodku doskonalenia techniki jazdy; dwa poważne wykroczenia wydłużają okres o 2 lata. Jazda mimo zatrzymania prawa jazdy – cofnięcie uprawnień na 5 lat."
+  },
+  {
+   "data": "2026-07-21",
+   "tytul": "k.p.k. – zażalenie na odmowę dopuszczenia pełnomocnika",
+   "tresc": "Zażalenie na odmowę dopuszczenia pełnomocnika osoby niebędącej stroną w postępowaniu przygotowawczym rozpoznaje sąd rejonowy w ciągu 7 dni; do uprawomocnienia czynności niecierpiące zwłoki mogą być dokonywane bez pełnomocnika (**art. 87 § 4 i 5 k.p.k.**).",
+   "zrodlo": "Dz.U. 2026 poz. 901",
+   "link": "#kk",
+   "linkTekst": "Wyszukiwarka k.p.k."
+  },
+  {
+   "data": "2026-07-16",
+   "tytul": "k.p.k. – europejski nakaz aresztowania",
+   "tresc": "Zmiany w przepisach o europejskim nakazie aresztowania (art. 607k, 607m, 607t, 607y, 607zb k.p.k.).",
+   "zrodlo": "Dz.U. 2026 poz. 882"
+  },
+  {
+   "data": "2026-07-04",
+   "tytul": "ŚPB – bezzałogowe obiekty pływające i lądowe",
+   "tresc": "Środków przymusu bezpośredniego można użyć także do zniszczenia, unieruchomienia lub przejęcia kontroli nad bezzałogowym obiektem pływającym oraz lądowym, gdy m.in. zagraża życiu lub zdrowiu, chronionym obiektom, zgromadzeniu lub imprezie masowej albo może posłużyć do ataku terrorystycznego (**art. 11 pkt 16 i 17 ustawy o ŚPB**).",
+   "zrodlo": "Dz.U. 2026 poz. 815",
+   "link": "#sl/pol/pv/spb",
+   "linkTekst": "ŚPB w Prewencji"
+  },
+  {
+   "data": "2026-06-03",
+   "tytul": "Punkty karne i bezpieczeństwo dzieci",
+   "tresc": "- Nowe rozporządzenie o ewidencji kierujących naruszających przepisy (punkty karne)\n- Kurs reedukacyjny nie usuwa punktów za najcięższe wykroczenia\n- Kask obowiązkowy dla dzieci do 16 lat na rowerze, hulajnodze i UTO",
+   "zrodlo": "Dz.U. 2026 poz. 724",
+   "link": "#pkt",
+   "linkTekst": "Punkty karne"
+  },
+  {
+   "data": "2026-05-28",
+   "tytul": "k.p.k. – właściwość sądu okręgowego",
+   "tresc": "Nowe brzmienie listy występków rozpoznawanych w I instancji przez sąd okręgowy (**art. 25 § 1 pkt 2 k.p.k.**).",
+   "zrodlo": "Dz.U. 2026 poz. 638",
+   "link": "#kk",
+   "linkTekst": "Wyszukiwarka k.p.k."
+  },
+  {
+   "data": "2026-03-30",
+   "tytul": "Drift i jazda „na jednym kole”",
+   "tresc": "Zatrzymanie prawa jazdy na 3 miesiące za celowy drift i jazdę „na jednym kole”."
+  },
+  {
+   "data": "2026-03-03",
+   "tytul": "Prędkość poza terenem zabudowanym, hulajnogi",
+   "tresc": "Zatrzymanie prawa jazdy na 3 miesiące za ponad 50 km/h także poza terenem zabudowanym. Hulajnoga elektryczna i UTO – minimalny wiek z 10 do 13 lat."
+  },
+  {
+   "data": "2026-02-19",
+   "tytul": "Nowe znaki drogowe",
+   "tresc": "33 nowe znaki (m.in. D-23b, D-23c, E-1c, E-20a, F-23, F-24, R-4, P-26, P-27, T-32), zmienione nazwy, część znaków uchylona; nowe oznaczenia na kopercie (EV, CNG, LNG, H2).",
+   "zrodlo": "Dz.U. 2026 poz. 133",
+   "link": "#zn",
+   "linkTekst": "Znaki drogowe"
+  },
+  {
+   "data": "2026-01-01",
+   "kiedy": "styczeń",
+   "tytul": "Najcięższe sankcje",
+   "tresc": "Zaostrzenie najcięższych sankcji: przepadek pojazdu od 1,5‰, dożywotni zakaz za złamanie sądowego zakazu, kary za nielegalne wyścigi i drift."
+  }
+ ]
+}
