@@ -44,6 +44,49 @@ button{cursor:pointer}
 @keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#tfSplash .spm,#tfSplash .spbar i{animation:none}#tfSplash{transition:none}}
 </style>
+<style>
+#v-eur .eus{margin:4px 0 0}#v-eur .eus svg{fill:none;stroke:var(--mut);stroke-width:2}
+.euch{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}.euch::-webkit-scrollbar{display:none}
+.euch button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Barlow,sans-serif}
+.euch button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.eupw{margin:8px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px}
+.eupw summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-direction:column}.eupw summary::-webkit-details-marker{display:none}
+.eupw summary span{font-size:13.5px;color:var(--mut)}.eupw summary b::after{content:' ›';color:var(--mut)}.eupw[open] summary b::after{content:' ⌄'}
+.eupw h4{margin:6px 0 4px;font-size:15px}.eupw ul{margin:0 0 8px;padding-left:20px}
+.eucnt{margin:10px 2px 6px;color:var(--mut);font-size:14px}
+.eugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.eut{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;min-height:56px}
+.eut:active{transform:scale(.99)}
+.euf{font-size:30px;line-height:1;flex:none;width:38px;text-align:center}
+.eun{flex:1;min-width:0;display:flex;flex-direction:column}.eun b{font-size:16.5px}.eun small{color:var(--mut);font-size:13.5px}
+.eut i{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:48px}
+.eut i+i{margin-left:0}
+.euw{background:#fff1c2;color:#6b4e00}.eub{background:#e6eefc;color:#1d4a9a}.eufr{background:#e9f6ec;color:#1f6b33}.eul{background:#fde3e6;color:#9a1024}.eukm{background:#ffe9cc;color:#7a3d00}.eukam{display:flex;gap:10px;padding:12px;border-radius:14px;background:#ffe9cc;color:#4a2500;margin:0 0 10px;border:1.5px solid #f0a040}.eukam svg{width:26px;height:26px;flex:none;stroke:#c25e00;fill:none;stroke-width:2}.eukam p{margin:2px 0 0}
+@media (prefers-color-scheme:dark){.euw{background:#4a3a00;color:#ffe08a}.eub{background:#1c2c4a;color:#b9cdf5}.eufr{background:#173a22;color:#a6e3b6}.eul{background:#4a1018;color:#ffc2ca}}
+:root[data-theme=dark] .euw{background:#4a3a00;color:#ffe08a}:root[data-theme=light] .euw{background:#fff1c2;color:#6b4e00}
+.eubk{border:0;background:none;color:var(--red);font:600 15.5px Barlow,sans-serif;padding:6px 0;margin-bottom:4px;cursor:pointer}
+.euh{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.euh .euf{font-size:48px;width:56px}.euh h2{margin:0}.euh p{margin:0;color:var(--mut)}
+.eulb{color:var(--red)}
+.euw8{display:flex;gap:10px;padding:12px;border-radius:14px;background:#fde3e6;color:#5c0c17;margin:6px 0 12px}.euw8 svg{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2}.euw8 p{margin:2px 0 6px}.euw8 a{color:inherit;font-weight:700}
+.eupods{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:14px;color:var(--mut)}
+.eust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.eust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.eust small{font-size:11.5px;color:var(--mut);line-height:1.2;min-height:28px;display:flex;align-items:center;justify-content:center}
+.eust b{font:700 26px "Barlow Condensed",Barlow,sans-serif}.eust .eusa b{font-size:20px;padding-top:4px}
+.eusu{margin:4px 2px 10px;font-size:12.5px;color:var(--mut)}
+.eubx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.eubx h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px}.eubx h3 svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2;flex:none}
+.eubx p{margin:4px 0}.eubx ul{margin:4px 0;padding-left:20px}
+.eusub{font-size:13.5px;color:var(--mut);margin:6px 0 2px!important}
+ul.euok,ul.euzl{list-style:none;padding-left:0}ul.euok li,ul.euzl li{padding:3px 0 3px 26px;position:relative}
+ul.euok li::before{content:'✓';position:absolute;left:4px;color:#1f8a3b;font-weight:700}ul.euzl li::before{content:'+';position:absolute;left:6px;color:var(--mut);font-weight:700}
+.eutb{width:100%;border-collapse:collapse;font-size:15px}.eutb th{text-align:left;font-weight:600;padding:6px 8px 6px 0;vertical-align:top;width:45%;border-bottom:1px solid var(--line)}.eutb td{padding:6px 0;border-bottom:1px solid var(--line)}
+.eutb tr:last-child th,.eutb tr:last-child td{border-bottom:0}
+.eunum{font-size:18px;font-weight:700}.eunum a{color:var(--red)}
+.eusrc a{color:var(--red)}.eunote{font-size:13px;color:var(--mut)}
+@media (max-width:360px){.eust{grid-template-columns:repeat(2,1fr)}}
+</style>
+
 </head>
 <body>
 <div id="tfSplash" hidden aria-hidden="true"><div class="spm"><div class="sps">PL</div><h2>Taryfikator</h2><p>mandaty · znaki · przepisy</p><div class="spbar"><i></i></div></div><div class="spad" hidden></div></div>
@@ -110,7 +153,7 @@ header p{margin:1px 0 0;font-size:13.5px;opacity:.92;line-height:1.3}
   <button class="mbtn" id="tmBtn" hidden aria-label="Aktywne liczniki czasu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>0:00</span></button><button class="mbtn" id="gsBtn" aria-label="Szukaj w całej aplikacji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Szukaj</span></button><button class="mbtn" id="mBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
  </div>
 </header>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="mcard"><div class="mhead"><h2>Menu</h2><button class="mx" id="mX" aria-label="Zamknij menu">✕</button></div><div class="mlist" id="tabs"><button data-v="kom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>Komunikaty <em class="kbadge" id="komBadge" hidden></em></b><small>ważne informacje i zmiany przepisów</small></span></button><button data-v="tar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span><b>Mandaty</b><small>taryfikator, wyszukiwarka, kwalifikacje</small></span></button><button data-v="ocz" class="ocz-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/><path d="m4 14 2 2 3-4"/></svg><span><b>Opis czynu i kwalifikacja</b><small>opisz sytuację → gotowy opis czynu i zarzut</small></span></button><button data-v="kre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 11-11M14 4v2M19 9h2M17.5 5.5 19 4M9 4l.5 1.5M18.5 13.5 20 14"/><path d="m13 7 4 4"/></svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></button><button data-v="kw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-3 3 6 6 3-3"/><path d="M11 11 4 18l2 2 7-7"/></svg><span><b>Wyszukiwarka wykroczeń</b><small>Kodeks wykroczeń + wysokość mandatu</small></span></button><button data-v="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/><path d="M7 9h2M15 9h2M7 12h2M15 12h2"/></svg><span><b>Kodeks karny i k.p.k.</b><small>wyszukiwarka przepisów – słowo lub nr art.</small></span></button><button data-v="wd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2"/><circle cx="16" cy="11" r="3"/><path d="m18.2 13.2 2 2"/></svg><span><b>Wzory dokumentów</b><small>dowód, prawo jazdy, paszport – zabezpieczenia</small></span></button><button data-v="dr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 11.5h.01"/></svg><span><b>Druki i wzory</b><small>protokoły, pouczenia, NK, ustawy w PDF</small></span></button><button data-v="pkt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Punkty karne</b><small>limity, kasowanie, okres próbny</small></span></button><button data-v="zn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2Z"/><path d="M12 9v5M12 17v.5"/></svg><span><b>Znaki drogowe</b><small>wszystkie grupy znaków z rysunkami</small></span></button><button data-v="pom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 14v6.5M14 17.25h6.5"/></svg><span><b>Pomoce</b><small>kalkulatory, prawo jazdy, sprawdzenia online</small></span></button><button data-v="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span><b>Liczniki czasu</b><small>zatrzymanie, wytrzeźwienie, pokwitowanie</small></span></button><button data-v="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Służby</b><small>Policja, Straż Graniczna, Straż Pożarna</small></span></button><button data-v="zue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Znaki w krajach UE</b><small>znaki, których nie ma w Polsce</small></span></button><button data-v="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg><span><b>Pierwsza pomoc</b><small>RKO, krwotok, zadławienie, oparzenia</small></span></button><button data-v="um"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><b>Umowa kupna-sprzedaży</b><small>wzór PDF do pobrania i wydruku</small></span></button><button data-v="jed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Jednostki Policji</b><small>miejscowość → komenda, telefony</small></span></button><button data-v="osw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M4 16h16v3H4z"/><path d="m11 3 2 3M13 3l-2 3"/></svg><span><b>Oświadczenie sprawcy kolizji</b><small>wzór PDF i co zrobić po kolizji</small></span></button><button data-v="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg><span><b>Czas pracy kierowców</b><small>normy i kary ITD</small></span></button><button data-v="moj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Licznik punktów</b><small>Twoje wykroczenia i suma</small></span><em id="badge" hidden></em></button><button data-v="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg><span><b>Zmiany w przepisach</b><small>nowe prawo i zapowiedzi</small></span></button><button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/></svg><span><b>Ustawienia</b><small>aktualizacje przepisów, wygląd</small></span></button><button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>O aplikacji</b><small>źródła, prywatność</small></span></button></div></div></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="mcard"><div class="mhead"><h2>Menu</h2><button class="mx" id="mX" aria-label="Zamknij menu">✕</button></div><div class="mlist" id="tabs"><button data-v="kom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>Komunikaty <em class="kbadge" id="komBadge" hidden></em></b><small>ważne informacje i zmiany przepisów</small></span></button><button data-v="tar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span><b>Mandaty</b><small>taryfikator, wyszukiwarka, kwalifikacje</small></span></button><button data-v="ocz" class="ocz-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/><path d="m4 14 2 2 3-4"/></svg><span><b>Opis czynu i kwalifikacja</b><small>opisz sytuację → gotowy opis czynu i zarzut</small></span></button><button data-v="kre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 11-11M14 4v2M19 9h2M17.5 5.5 19 4M9 4l.5 1.5M18.5 13.5 20 14"/><path d="m13 7 4 4"/></svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></button><button data-v="kw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-3 3 6 6 3-3"/><path d="M11 11 4 18l2 2 7-7"/></svg><span><b>Wyszukiwarka wykroczeń</b><small>Kodeks wykroczeń + wysokość mandatu</small></span></button><button data-v="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/><path d="M7 9h2M15 9h2M7 12h2M15 12h2"/></svg><span><b>Kodeks karny i k.p.k.</b><small>wyszukiwarka przepisów – słowo lub nr art.</small></span></button><button data-v="wd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2"/><circle cx="16" cy="11" r="3"/><path d="m18.2 13.2 2 2"/></svg><span><b>Wzory dokumentów</b><small>dowód, prawo jazdy, paszport – zabezpieczenia</small></span></button><button data-v="dr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 11.5h.01"/></svg><span><b>Druki i wzory</b><small>protokoły, pouczenia, NK, ustawy w PDF</small></span></button><button data-v="pkt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Punkty karne</b><small>limity, kasowanie, okres próbny</small></span></button><button data-v="zn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2Z"/><path d="M12 9v5M12 17v.5"/></svg><span><b>Znaki drogowe</b><small>wszystkie grupy znaków z rysunkami</small></span></button><button data-v="pom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 14v6.5M14 17.25h6.5"/></svg><span><b>Pomoce</b><small>kalkulatory, prawo jazdy, sprawdzenia online</small></span></button><button data-v="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span><b>Liczniki czasu</b><small>zatrzymanie, wytrzeźwienie, pokwitowanie</small></span></button><button data-v="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Służby</b><small>Policja, Straż Graniczna, Straż Pożarna</small></span></button><button data-v="eur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-1.5-5h-11z"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/><path d="M7 12l1.5-4h7L17 12M12 3v2"/></svg><span><b>Jazda za granicą</b><small>wyposażenie, limity, alkohol, winiety – państwa Europy</small></span></button><button data-v="zue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Znaki w krajach UE</b><small>znaki, których nie ma w Polsce</small></span></button><button data-v="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg><span><b>Pierwsza pomoc</b><small>RKO, krwotok, zadławienie, oparzenia</small></span></button><button data-v="um"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><b>Umowa kupna-sprzedaży</b><small>wzór PDF do pobrania i wydruku</small></span></button><button data-v="jed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Jednostki Policji</b><small>miejscowość → komenda, telefony</small></span></button><button data-v="osw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M4 16h16v3H4z"/><path d="m11 3 2 3M13 3l-2 3"/></svg><span><b>Oświadczenie sprawcy kolizji</b><small>wzór PDF i co zrobić po kolizji</small></span></button><button data-v="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg><span><b>Czas pracy kierowców</b><small>normy i kary ITD</small></span></button><button data-v="moj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Licznik punktów</b><small>Twoje wykroczenia i suma</small></span><em id="badge" hidden></em></button><button data-v="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg><span><b>Zmiany w przepisach</b><small>nowe prawo i zapowiedzi</small></span></button><button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/></svg><span><b>Ustawienia</b><small>aktualizacje przepisów, wygląd</small></span></button><button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>O aplikacji</b><small>źródła, prywatność</small></span></button></div></div></div>
 
 <style>
 .ocz-off{display:none!important}
@@ -295,6 +338,11 @@ mark{background:var(--yel);color:#141414;border-radius:3px;padding:0 1px}
  <p style="margin:-4px 0 6px;color:var(--mut)">Odpowiedz na kilka pytań – dostaniesz kwalifikację prawną, kwotę mandatu, punkty karne, informację o zatrzymaniu prawa jazdy i o tym, czy sprawa nadaje się na mandat.</p>
  <div id="krB"></div><div id="krCase"></div>
  <p class="note">Stan prawny: 20 grudnia 2026 r. Kwoty – taryfikator (rozp. Prezesa Rady Ministrów, Dz.U. 2013 poz. 1624 ze zm.), limity mandatu – art. 96 k.p.w. (Dz.U. 2026 poz. 1336), punkty – rozp. MSWiA (Dz.U. 2026 poz. 724), zatrzymanie prawa jazdy – art. 135 p.r.d. Kreator pomaga, ale decyzję podejmuje funkcjonariusz; wiążący jest tekst przepisów.</p>
+</div></div></section>
+<section id="v-eur" class="view"><div class="wrap"><div class="sec">
+ <h2>Jazda za granicą</h2>
+ <p style="margin:-4px 0 6px;color:var(--mut)">Obowiązkowe wyposażenie auta, limity prędkości, alkohol, opony zimowe, winiety i ubezpieczenie – w państwach Europy.</p>
+ <div id="euB"></div>
 </div></div></section>
 <section id="v-czas" class="view"><div class="wrap"><div class="sec">
  <h2>Liczniki czasu</h2>
@@ -2245,7 +2293,7 @@ CQ.addEventListener('input',fc);fc();
 {
 const SUB_ID='pro_abonament',PLAN_ID='miesieczny',PRO_ID='pro_sluzby'; // abonament miesięczny; pro_sluzby = dawny zakup jednorazowy (nadal honorowany)
 // działy płatne (Mandaty, Punkty, Licznik, Pierwsza pomoc, Ustawienia i O aplikacji są za darmo)
-const PRO_V=window.PRO_V=['ocz','kre','czas','kw','kk','wd','zn','zue','pom','sl','dr','um','cp','new','osw','jed'];
+const PRO_V=window.PRO_V=['ocz','kre','czas','eur','kw','kk','wd','zn','zue','pom','sl','dr','um','cp','new','osw','jed'];
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
@@ -3259,10 +3307,10 @@ const CAP=window.Capacitor;
 // automatyczne sprawdzenie po starcie (z opóźnieniem, żeby nie spowalniać uruchomienia)
 if(ST.get('tf-auto','1')==='1')setTimeout(()=>tfCheck(),2500);
 }
-const views=['kom','tar','ocz','kre','czas','kw','kk','wd','pom','sl','dr','zue','fa','um','osw','jed','pkt','zn','cp','new','moj','info','set','lock'];
+const views=['kom','tar','ocz','kre','czas','eur','kw','kk','wd','pom','sl','dr','zue','fa','um','osw','jed','pkt','zn','cp','new','moj','info','set','lock'];
 if(window.Capacitor){const ib=document.querySelector('#tabs [data-v=inst]');if(ib)ib.remove()}
 let curV='tar';
-function show(v){if(v==='ocz'&&!window.OCZ_ON){v='tar';try{history.replaceState(null,'',location.pathname)}catch(e){}}menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];if(window.PRO_V&&PRO_V.includes(base)&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',ocz:'tar',kre:'tar',czas:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
+function show(v){if(v==='ocz'&&!window.OCZ_ON){v='tar';try{history.replaceState(null,'',location.pathname)}catch(e){}}menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let euId=null;{const me=/^eur\/([a-z]{2})$/.exec(v);if(me){euId=me[1];v='eur'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];if(window.PRO_V&&PRO_V.includes(base)&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='eur'&&window.eurShow)eurShow(euId);if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',ocz:'tar',kre:'tar',czas:'pom',eur:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
 const navGo=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;history.pushState(null,'',v==='tar'?location.pathname:'#'+v);show(v)};
 document.querySelector('nav').addEventListener('click',navGo);document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)location.hash=b.dataset.goto});$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');window.drMenu=!!b&&b.dataset.v==='dr'},true);$('tabs').addEventListener('click',navGo);
 function menuClose(){const m=$('menu');if(!m||!m.classList.contains('on'))return;m.classList.remove('on');$('mBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
@@ -3319,6 +3367,8 @@ async function playCheck(){if(!(window.Capacitor&&Capacitor.isNativePlatform&&Ca
   }catch(e){try{await AU.openAppStore()}catch(x){}b.disabled=false}};
 }
 setTimeout(()=>{whatsNew().then(()=>{if(box.classList.contains('on'))afterHide=playCheck;else playCheck()})},1500);
+// ponowne sprawdzenie po powrocie do aplikacji (gdy była tylko w tle), nie częściej niż co 6 h
+let lastPC=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||Date.now()-lastPC<6*3600e3)return;lastPC=Date.now();if(!box.classList.contains('on'))playCheck()});
 }
 
 </script>
@@ -3397,6 +3447,7 @@ function resolve(k){k=String(k||'').replace(/^#/,'');let m;
   if(m[1]==='dz'){const t=A.find(x=>x[0]===m[2]);return t?{t:t[1],s:t[2],g,ic:t[3]}:null}
   const t=A.find(x=>x.id===m[2]);return t?{t:t.t,s:t.s,g,ic:t.ic}:null}
  if((m=/^(pom|cp)\/([a-z]+)$/.exec(k))){const ti=m[1]==='pom'?tileInfo('pomHub','pm-'+m[2]):tileInfo('cpHub',m[2]);return ti?{t:ti[0],s:ti[1],g:m[1]==='pom'?'Pomoce':'Czas pracy kierowców',ic:I.book}:null}
+ if((m=/^eur\/([a-z]{2})$/.exec(k))){const c=(window.EURD||[]).find(x=>x.id===m[1]);return c?{t:c.n,s:'jazda za granicą',g:'Za granicą',ic:I.book}:null}
  if((m=/^wd\/([a-z]+)$/.exec(k))){const w=(X.WD||[]).find(x=>x.id===m[1]);return w?{t:w.t,s:'wzór dokumentu',g:'Wzory dokumentów',ic:I.book}:null}
  if((m=/^dr\/([\w-]+)$/.exec(k))&&DRA[m[1]]){const d=DRA[m[1]];return{t:d[2],s:d[3],g:'Druk',ic:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'}}
  if(VIEWN[k]&&!['tar','lock','kom'].includes(k))return{t:VIEWN[k][0],s:VIEWN[k][1],g:'Dział',ic:I.book};
@@ -3419,7 +3470,7 @@ function home(){const H=$('hq');if(!H)return;const f=FAV.filter(resolve),r=REC.f
 let KJ=null,KP=null;
 const kodeksy=()=>KP||(KP=(async()=>{for(const b of ['',window.GHraw||'https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/']){try{const r=await fetch(b+'kodeksy.json',{cache:'no-cache'});if(r.ok){KJ=await r.json();break}}catch(e){}}
  if(KJ)for(const c of ['kk','kpk'])KJ[c].forEach(a=>a.n=' '+N(a[1]+' '+a[2]).replace(/[^a-z0-9§]+/g,' ')+' ');return KJ})());
-let IDX=null;
+let IDX=null;window.tfIdxReset=()=>{IDX=null};
 function buildIdx(){const L=[];const add=(k,t,s,g,txt,w)=>L.push({k,t,s,g,w:w||0,n:' '+N(t+' '+s+' '+(txt||'')).replace(/[^a-z0-9§-]+/g,' ')+' ',nt:' '+N(t).replace(/[^a-z0-9-]+/g,' ')+' '});
  (X.D||[]).forEach(d=>add('w-'+d.i,d.n,fmt(d.f)+(d.g==='d'?' · '+d.p+' pkt':'')+' · '+d.q,'Mandaty',d.k+' '+(X.C?X.C[d.c]:'')+' '+d.q+' '+(d.kod||''),3));
  (X.ZN||[]).forEach((z,i)=>add('z-'+i,z.c+' '+z.n,'znak drogowy','Znaki drogowe',z.c.replace('-','')+' '+(X.ZG?X.ZG[z.g]:''),2));
@@ -3428,10 +3479,11 @@ function buildIdx(){const L=[];const add=(k,t,s,g,txt,w)=>L.push({k,t,s,g,w:w||0
  document.querySelectorAll('#cpHub .tile[data-go]').forEach(t=>add('cp/'+t.dataset.go,t.querySelector('b').textContent,(t.querySelector('span')||{}).textContent||'','Czas pracy kierowców','',1));
  (X.WD||[]).forEach(w=>add('wd/'+w.id,w.t,'wzór dokumentu – zabezpieczenia','Wzory dokumentów','',1));
  Object.values(DRA).forEach(d=>add('dr/'+d[0],d[2],d[3],'Druki i wzory','',2));
+ (window.EURD||[]).forEach(c=>add('eur/'+c.id,c.n,'jazda za granicą – wyposażenie, limity, alkohol, winiety','Za granicą',(c.wyp||[]).join(' ')+' '+(c.opl&&c.opl.t==='winieta'?'winieta':''),3));
  (X.KWA||[]).forEach(a=>add('kwa:'+a[0],'Art. '+a[0]+' k.w.',a[1].replace(/^Rozdz\. [IVXL]+ · /,''),'Kodeks wykroczeń',a[2].slice(0,600)+' '+a[3],1));
  for(const [v,[t,s]] of Object.entries(VIEWN))if(!['lock'].includes(v))add(v,t,s,'Działy','',4);
  IDX=L}
-const GORD=['Działy','Mandaty','Znaki drogowe','Kodeks wykroczeń','Kodeks karny','Kodeks postępowania karnego','Służby – Prewencja','Służby – Ruch drogowy','Służby – Dochodzeniówka','Służby – Dzielnicowy','Druki i wzory','Pomoce','Czas pracy kierowców','Wzory dokumentów'];
+const GORD=['Działy','Za granicą','Mandaty','Znaki drogowe','Kodeks wykroczeń','Kodeks karny','Kodeks postępowania karnego','Służby – Prewencja','Służby – Ruch drogowy','Służby – Dochodzeniówka','Służby – Dzielnicowy','Druki i wzory','Pomoce','Czas pracy kierowców','Wzory dokumentów'];
 let gsOpen={},gsQ='';
 function search(q){if(!IDX)buildIdx();let n=N(q).trim();if(!n)return[];
  let am=null,code='';{const q2=n.replace(/\./g,'').replace(/\s+/g,' ').trim();const m1=/^(?:art )?(\d+[a-z]*) ?(kk|kpk|kw|kpw)?$/.exec(q2)||/^(kk|kpk|kw) (?:art )?(\d+[a-z]*)$/.exec(q2)||/^art (\d+[a-z]*) (kk|kpk|kw)$/.exec(q2);
@@ -4326,6 +4378,75 @@ window.ogenSet=(pre)=>{Object.assign(G,{unit:'',pk:''},pre);save()};
 window.OGEN={past,units,disp,build:()=>build(),G:()=>G,load:loadKK};
 })();
 
+</script>
+<script>
+/* ===== Jazda za granicą – przepisy drogowe państw Europy ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+let D=null,chip='',q='',cur=null;
+const SAS=['de','cz','sk','ua','by','lt','ru'];
+const short=v=>{const m=/^\s*(\d+)/.exec(String(v==null?'':v));return m?m[1]:'–'};
+const alk0=c=>c.alk&&c.alk[0]?c.alk[0].v.replace(/\s*\(.*$/,''):'–';
+function load(){if(D)return Promise.resolve(D);
+ return window.tfData('zagranica.json','kraje',j=>{D=j;window.EURD=j.kraje;window.tfIdxReset&&tfIdxReset();render()})}
+const OPL={winieta:['Winieta','euw'],bramki:['Płatne drogi','eub'],brak:['Bez winiety','eufr']};
+function list(){
+ const K=(D.kraje||[]).filter(c=>{if(chip==='sas'&&!SAS.includes(c.id))return false;if(chip==='kam'&&!c.kam)return false;if(chip&&chip!=='sas'&&chip!=='kam'&&c.g!==chip)return false;
+  if(q){const n=N(c.n+' '+c.id+' '+(c.wyp||[]).join(' '));return N(q).split(/\s+/).every(w=>n.includes(w))}return true});
+ const ch=[['','Wszystkie'],['sas','Sąsiedzi Polski'],['UE','Unia Europejska'],['EOG/EFTA','Szwajcaria, Norwegia…'],['poza UE','Poza UE'],['kam','Kamizelki dla wszystkich']];
+ return `<div class="search eus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="euQ" type="search" placeholder="Szukaj państwa, np. Niemcy, Chorwacja" value="${E(q)}" autocomplete="off" aria-label="Szukaj państwa"></div>
+ <div class="euch" role="group" aria-label="Filtr państw">${ch.map(([k,l])=>`<button type="button" data-euc="${k}" aria-pressed="${k===chip}">${l}</button>`).join('')}</div>
+ <details class="eupw"><summary><b>Przed wyjazdem za granicę</b><span>dokumenty, zestaw do auta, mandaty z UE</span></summary>
+  <h4>Dokumenty</h4><ul>${(D.ogolne.dok||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul>
+  <h4>Zestaw, który warto mieć w każdym kraju</h4><ul class="euok">${(D.ogolne.zestaw||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul>
+  ${D.ogolne.kam?`<h4>Kamizelki odblaskowe</h4><p>${E(D.ogolne.kam)}</p>`:''}<p class="eunote">${E(D.ogolne.eu||'')}</p></details>
+ <p class="eucnt">${K.length} ${K.length===1?'państwo':(K.length%10>=2&&K.length%10<=4&&(K.length%100<10||K.length%100>=20))?'państwa':'państw'}</p>
+ <div class="eugrid">${K.map(c=>{const o=c.opl&&OPL[c.opl.t];return`<a class="eut" href="#eur/${c.id}"><span class="euf" aria-hidden="true">${c.f}</span><span class="eun"><b>${E(c.n)}</b><small>${c.ostrz?'⚠ ostrzeżenie MSZ':c.pr&&c.pr.zab?`${short(c.pr.zab)}/${short(c.pr.poza)}/${short(c.pr.aut)} km/h · ${E(alk0(c))}`:'zobacz szczegóły'}</small></span>${c.kam?'<i class="eukm">kamizelki dla wszystkich</i>':''}${c.ruch==='L'?'<i class="eul">ruch lewostronny</i>':''}${o?`<i class="${o[1]}">${o[0]}</i>`:''}</a>`}).join('')||'<p class="empty">Brak takiego państwa.</p>'}</div>
+ <p class="note">Dane: Komisja Europejska – serwis Your Europe (informacje przekazane przez władze państw UE, EOG i Szwajcarii) oraz MSZ. Stan na ${E(fd(D.stan))}. Przepisy w innych krajach zmieniają się – przed wyjazdem sprawdź stronę źródłową przy danym państwie.</p>`}
+const fd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(s||'')};
+const box=(t,ic,body)=>body?`<section class="eubx"><h3>${ic}${E(t)}</h3>${body}</section>`:'';
+const IC={w:'<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17h.01"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg>',a:'<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v6M8 21h8"/></svg>',p:'<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',z:'<svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg>',l:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',o:'<svg viewBox="0 0 24 24"><path d="M3 17h18M5 17V9l7-5 7 5v8"/></svg>',u:'<svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg>',t:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',i:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>'};
+function det(c){
+ const pr=c.pr||{};
+ const st=c.pr&&c.pr.zab?`<div class="eust"><div><small>teren zabudowany</small><b>${E(short(pr.zab))}</b></div><div><small>poza terenem</small><b>${E(short(pr.poza))}</b></div><div><small>autostrada</small><b>${E(short(pr.aut))}</b></div><div class="eusa"><small>alkohol</small><b>${E(alk0(c))}</b></div></div><p class="eusu">${/mph/.test(pr.zab||'')?'limity w milach na godzinę (przeliczone na km/h niżej)':'km/h – podstawowe limity dla samochodu osobowego, chyba że znaki stanowią inaczej'}</p>`:'';
+ const ul=(a,cls)=>a&&a.length?`<ul class="${cls||''}">${a.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:'';
+ const wyp=(c.wyp&&c.wyp.length?`<p class="eusub">Obowiązkowe według źródła:</p>${ul(c.wyp,'euok')}`:'<p class="eusub">Źródło nie podaje obowiązkowego wyposażenia dla samochodów z zagranicy.</p>')+(c.zal&&c.zal.length?`<p class="eusub">Zalecane – warto mieć:</p>${ul(c.zal,'euzl')}`:'');
+ const rows=[['Teren zabudowany',pr.zab],['Poza terenem zabudowanym',pr.poza],['Drogi ekspresowe',pr.eksp],['Autostrady',pr.aut],['Z przyczepą',pr.prz&&String(pr.prz).replace(/^z przyczepą:\s*/i,'')]].filter(r=>r[1]!=null&&r[1]!=='');
+ const prd=rows.length?`<table class="eutb">${rows.map(r=>`<tr><th>${r[0]}</th><td>${E(r[1])}</td></tr>`).join('')}</table>${pr.uw?`<p>${E(pr.uw)}</p>`:''}`:'';
+ const alk=c.alk&&c.alk.length?`<table class="eutb">${c.alk.map(a=>`<tr><th>${E(a.v)}</th><td>${E(a.k)}</td></tr>`).join('')}</table>`:'';
+ const o=c.opl?`<p><b>${E((OPL[c.opl.t]||[''])[0])}</b> – ${E(c.opl.txt)}</p>${c.opl.u?`<p><a href="${E(c.opl.u)}" target="_blank" rel="noopener">Oficjalna strona: ${E(c.opl.u.replace(/^https?:\/\//,''))} ›</a></p>`:''}`:'';
+ const num=c.num?`<p class="eunum">${E(c.num).replace(/\b(112|999)\b/g,'<a href="tel:$1">$1</a>')}</p>`:'';
+ const src=(c.src||[]).map(s=>s.u?`<li><a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.t)}</a>${s.d?` – sprawdzone przez władze państwa: ${E(s.d)}`:''}</li>`:`<li>${E(s.t)}</li>`).join('');
+ return `<button type="button" class="eubk" id="euBk">‹ Wszystkie państwa</button>
+ <div class="euh"><span class="euf" aria-hidden="true">${c.f}</span><div><h2>${E(c.n)}</h2><p>${E(c.g==='UE'?'Unia Europejska':c.g==='EOG/EFTA'?'Europejski Obszar Gospodarczy / EFTA':'poza Unią Europejską')}${c.ruch==='L'?' · <b class="eulb">ruch lewostronny</b>':''}</p></div></div>
+ ${c.ostrz?`<div class="euw8">${IC.w}<div><b>Ostrzeżenie</b><p>${E(c.ostrz)}</p><a href="https://www.gov.pl/web/dyplomacja" target="_blank" rel="noopener">Komunikaty MSZ ›</a></div></div>`:''}
+ ${c.pods?'<p class="eupods">Dane podstawowe – przed wyjazdem koniecznie sprawdź aktualne przepisy.</p>':''}
+ ${st}
+ ${c.kam?`<div class="eukam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 4-2 2v12H7V9L5 7z"/><path d="M7 13h10M7 17h10"/></svg><div><b>Kamizelki dla wszystkich osób w aucie</b><p>${E(c.kam.txt)}</p></div></div>`:''}
+ ${box('Obowiązkowe wyposażenie auta',IC.w,c.pr&&c.pr.zab||c.wyp.length||c.zal.length?wyp:'')}
+ ${box('Ograniczenia prędkości',IC.s,prd)}
+ ${box('Alkohol',IC.a,alk)}
+ ${box('Telefon w czasie jazdy',IC.p,c.pr&&c.pr.zab&&c.tel?`<p>${E(c.tel)}</p>`:'')}
+ ${box('Zima – opony i łańcuchy',IC.z,c.zima?`<p>${E(c.zima)}</p>`:'')}
+ ${box('Światła w dzień',IC.l,c.sw?`<p>${E(c.sw)}</p>`:'')}
+ ${box('Opłaty drogowe',IC.o,o)}
+ ${box('Ubezpieczenie OC',IC.u,c.oc?`<p>${E(c.oc)}</p>`:'')}
+ ${box('Numer alarmowy',IC.t,num)}
+ ${box('Warto wiedzieć',IC.i,ul(c.uw))}
+ <section class="eubx eusrc"><h3>Źródła</h3><ul>${src}</ul><p class="eunote">Informacje pomocnicze, stan na ${E(fd(D.stan))}. Wiążące są przepisy danego państwa i znaki drogowe na miejscu.</p></section>`}
+function render(){const B=$('euB');if(!B)return;
+ if(!D){B.innerHTML='<p class="empty">Wczytuję dane…</p>';return}
+ const c=cur&&(D.kraje||[]).find(x=>x.id===cur);
+ if(c){B.innerHTML=det(c);document.title='Taryfikator – '+c.n}else{B.innerHTML=list();cur=null}}
+window.eurShow=id=>{cur=id||null;load().then(()=>{render();if(cur)window.scrollTo(0,0)});render()};
+document.addEventListener('input',e=>{if(e.target.id!=='euQ')return;q=e.target.value;const p=e.target.selectionStart;render();const i=$('euQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(_){}}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-eur'))return;let b;
+ if(b=t.closest('[data-euc]')){chip=b.dataset.euc;render();return}
+ if(t.closest('#euBk')){if(window.tfBack)tfBack();else location.hash='eur'}});
+load();
+})();
 </script>
 <script>
 /* Paski systemowe Androida: aplikacja nie może zasłaniać paska stanu ani przycisków nawigacji */
