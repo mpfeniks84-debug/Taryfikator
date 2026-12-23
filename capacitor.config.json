@@ -3,5 +3,11 @@
   "appName": "Taryfikator",
   "webDir": "www",
   "ios": {"contentInset": "never", "backgroundColor": "#c8102e"},
-  "android": {"backgroundColor": "#c8102e"}
+  "android": {"backgroundColor": "#c8102e"},
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }
