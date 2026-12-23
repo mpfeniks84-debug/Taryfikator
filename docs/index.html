@@ -15,7 +15,7 @@
 .jlink{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 </style>
 <style>
-:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));color-scheme:light dark;--bg:light-dark(#f4f4f2,#121314);--card:light-dark(#fff,#1d1f21);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#474a50,#b9bdc3);--line:light-dark(#d9d9d4,#3a3d41);--red:#c8102e;--redt:light-dark(#c8102e,#ff5a6e);--yel:#ffcd00;--soft:light-dark(#fde8ea,#3a1a1f)}
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px),var(--sat-fb,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px),var(--sab-fb,0px));color-scheme:light dark;--bg:light-dark(#f4f4f2,#121314);--card:light-dark(#fff,#1d1f21);--ink:light-dark(#141414,#f2f2f0);--mut:light-dark(#474a50,#b9bdc3);--line:light-dark(#d9d9d4,#3a3d41);--red:#c8102e;--redt:light-dark(#c8102e,#ff5a6e);--yel:#ffcd00;--soft:light-dark(#fde8ea,#3a1a1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + var(--sab))}
@@ -26,8 +26,58 @@ button{cursor:pointer}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+#tfSplash{position:fixed;inset:0;z-index:2147483000;background:#c8102e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + var(--sat)) 24px calc(24px + var(--sab));transition:opacity .35s ease;font-family:Barlow,system-ui,sans-serif}
+#tfSplash.out{opacity:0;pointer-events:none}
+#tfSplash .spm{display:flex;flex-direction:column;align-items:center;gap:14px;animation:spIn .5s ease-out both}
+#tfSplash .sps{width:118px;height:118px;border-radius:50%;background:#fff;border:16px solid #fff;box-shadow:inset 0 0 0 15px #c8102e;display:grid;place-items:center;font:700 46px "Barlow Condensed",Barlow,sans-serif;color:#141414;box-sizing:content-box}
+#tfSplash h2{margin:6px 0 0;font:700 40px/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.2px;color:#fff}
+#tfSplash p{margin:0;font-size:15px;opacity:.92}
+#tfSplash .spbar{width:120px;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden;margin-top:26px}
+#tfSplash .spbar i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:spBar var(--spt,2.5s) linear both}
+#tfSplash .spad{position:absolute;left:16px;right:16px;bottom:calc(20px + var(--sab));display:flex;flex-direction:column;align-items:center;gap:6px}
+#tfSplash .spad small{font-size:11px;letter-spacing:.6px;text-transform:uppercase;opacity:.85}
+#tfSplash .spad a,#tfSplash .spad span.spbox{display:block;max-width:min(420px,100%);border-radius:12px;overflow:hidden;background:#fff}
+#tfSplash .spad img{display:block;max-width:100%;max-height:22vh;object-fit:contain}
+#tfSplash .spad .spt{font-size:14px;text-align:center;opacity:.95;max-width:420px}
+@keyframes spIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#tfSplash .spm,#tfSplash .spbar i{animation:none}#tfSplash{transition:none}}
+</style>
 </head>
 <body>
+<div id="tfSplash" hidden aria-hidden="true"><div class="spm"><div class="sps">PL</div><h2>Taryfikator</h2><p>mandaty · znaki · przepisy</p><div class="spbar"><i></i></div></div><div class="spad" hidden></div></div>
+<script>
+/* Ekran powitalny: tylko w aplikacji (Android/iOS) i w zainstalowanej wersji PWA, raz na uruchomienie.
+   Miejsce na reklamę sponsora – plik dane/reklama.json na GitHubie (domyślnie wyłączona). */
+(function(){
+ var S=document.getElementById('tfSplash');if(!S)return;
+ var C=window.Capacitor,native=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+ var pwa=false;try{pwa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+ var skip=false;try{skip=localStorage.getItem('tf-nosplash')==='1'||sessionStorage.getItem('tf-splash')==='1'}catch(e){}
+ if(!(native||pwa)||skip){S.remove();return}
+ try{sessionStorage.setItem('tf-splash','1')}catch(e){}
+ S.hidden=false;
+ var T=2500,ad=null;
+ try{ad=JSON.parse(localStorage.getItem('tf-reklama')||'null')}catch(e){}
+ var pro=false;try{pro=localStorage.getItem('tf-pro')==='1'||localStorage.getItem('tf-rev')==='1'||!!localStorage.getItem('tf-tst')}catch(e){}
+ var today=new Date().toISOString().slice(0,10);
+ function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ if(ad&&ad.wlaczona&&(ad.obraz||ad.tekst)&&!(pro&&ad.pro===false)&&(!ad.od||ad.od<=today)&&(!ad.do||ad.do>=today)){
+  var A=S.querySelector('.spad'),okLink=/^https:\/\//.test(ad.link||''),img=ad.obraz&&/^https:\/\//.test(ad.obraz)?'<img alt="'+esc(ad.tekst||ad.sponsor||'Reklama')+'" src="'+esc(ad.obraz)+'">':'';
+  var inner=img?(okLink?'<a href="'+esc(ad.link)+'" target="_blank" rel="noopener sponsored">'+img+'</a>':'<span class="spbox">'+img+'</span>'):'';
+  A.innerHTML='<small>'+esc(ad.etykieta||'Reklama · partner aplikacji')+'</small>'+inner+(ad.tekst?'<div class="spt">'+esc(ad.tekst)+'</div>':'');
+  A.hidden=false;S.removeAttribute('aria-hidden');
+  T=Math.min(Math.max(+ad.czas||3,2),5)*1000;
+ }
+ S.style.setProperty('--spt',T/1000+'s');
+ var done=false;function close(){if(done)return;done=true;S.classList.add('out');setTimeout(function(){S.remove()},400)}
+ setTimeout(close,T);
+ S.addEventListener('click',function(e){if(!e.target.closest('a'))close()});
+ // pobierz aktualne ustawienia reklamy na następne uruchomienie
+ window.addEventListener('load',function(){try{fetch('https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/reklama.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j)localStorage.setItem('tf-reklama',JSON.stringify(j))}).catch(function(){})}catch(e){}});
+})();
+</script>
 
 <style>
 header{background:var(--red);color:#fff;padding:calc(10px + var(--sat)) 0 12px}
@@ -55,14 +105,16 @@ header p{margin:1px 0 0;font-size:13.5px;opacity:.92;line-height:1.3}
 </style>
 <header>
  <div class="wrap top">
-  <button class="mbtn bkb" id="bkBtn" hidden aria-label="Wstecz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Wstecz</span></button><div class="sign" aria-hidden="true">PL</div>
-  <div style="flex:1"><h1>Taryfikator</h1><p>mandaty · znaki · przepisy</p></div>
+  <button class="mbtn bkb" id="bkBtn" hidden aria-label="Wstecz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><span>Wstecz</span></button><div class="sign tfh" aria-hidden="true">PL</div>
+  <div style="flex:1;min-width:0"><h1 class="tfh" role="link" tabindex="0" aria-label="Taryfikator – ekran główny">Taryfikator</h1><p>mandaty · znaki · przepisy</p></div>
   <button class="mbtn" id="tmBtn" hidden aria-label="Aktywne liczniki czasu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>0:00</span></button><button class="mbtn" id="gsBtn" aria-label="Szukaj w całej aplikacji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Szukaj</span></button><button class="mbtn" id="mBtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
  </div>
 </header>
-<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="mcard"><div class="mhead"><h2>Menu</h2><button class="mx" id="mX" aria-label="Zamknij menu">✕</button></div><div class="mlist" id="tabs"><button data-v="kom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>Komunikaty <em class="kbadge" id="komBadge" hidden></em></b><small>ważne informacje i zmiany przepisów</small></span></button><button data-v="tar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span><b>Mandaty</b><small>taryfikator, wyszukiwarka, kwalifikacje</small></span></button><button data-v="kre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 11-11M14 4v2M19 9h2M17.5 5.5 19 4M9 4l.5 1.5M18.5 13.5 20 14"/><path d="m13 7 4 4"/></svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></button><button data-v="kw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-3 3 6 6 3-3"/><path d="M11 11 4 18l2 2 7-7"/></svg><span><b>Wyszukiwarka wykroczeń</b><small>Kodeks wykroczeń + wysokość mandatu</small></span></button><button data-v="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/><path d="M7 9h2M15 9h2M7 12h2M15 12h2"/></svg><span><b>Kodeks karny i k.p.k.</b><small>wyszukiwarka przepisów – słowo lub nr art.</small></span></button><button data-v="wd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2"/><circle cx="16" cy="11" r="3"/><path d="m18.2 13.2 2 2"/></svg><span><b>Wzory dokumentów</b><small>dowód, prawo jazdy, paszport – zabezpieczenia</small></span></button><button data-v="dr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 11.5h.01"/></svg><span><b>Druki i wzory</b><small>protokoły, pouczenia, NK, ustawy w PDF</small></span></button><button data-v="pkt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Punkty karne</b><small>limity, kasowanie, okres próbny</small></span></button><button data-v="zn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2Z"/><path d="M12 9v5M12 17v.5"/></svg><span><b>Znaki drogowe</b><small>wszystkie grupy znaków z rysunkami</small></span></button><button data-v="pom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 14v6.5M14 17.25h6.5"/></svg><span><b>Pomoce</b><small>kalkulatory, prawo jazdy, sprawdzenia online</small></span></button><button data-v="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span><b>Liczniki czasu</b><small>zatrzymanie, wytrzeźwienie, pokwitowanie</small></span></button><button data-v="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Służby</b><small>Policja, Straż Graniczna, Straż Pożarna</small></span></button><button data-v="zue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Znaki w krajach UE</b><small>znaki, których nie ma w Polsce</small></span></button><button data-v="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg><span><b>Pierwsza pomoc</b><small>RKO, krwotok, zadławienie, oparzenia</small></span></button><button data-v="um"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><b>Umowa kupna-sprzedaży</b><small>wzór PDF do pobrania i wydruku</small></span></button><button data-v="jed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Jednostki Policji</b><small>miejscowość → komenda, telefony</small></span></button><button data-v="osw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M4 16h16v3H4z"/><path d="m11 3 2 3M13 3l-2 3"/></svg><span><b>Oświadczenie sprawcy kolizji</b><small>wzór PDF i co zrobić po kolizji</small></span></button><button data-v="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg><span><b>Czas pracy kierowców</b><small>normy i kary ITD</small></span></button><button data-v="moj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Licznik punktów</b><small>Twoje wykroczenia i suma</small></span><em id="badge" hidden></em></button><button data-v="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg><span><b>Zmiany w przepisach</b><small>nowe prawo i zapowiedzi</small></span></button><button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/></svg><span><b>Ustawienia</b><small>aktualizacje przepisów, wygląd</small></span></button><button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>O aplikacji</b><small>źródła, prywatność</small></span></button></div></div></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="mcard"><div class="mhead"><h2>Menu</h2><button class="mx" id="mX" aria-label="Zamknij menu">✕</button></div><div class="mlist" id="tabs"><button data-v="kom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>Komunikaty <em class="kbadge" id="komBadge" hidden></em></b><small>ważne informacje i zmiany przepisów</small></span></button><button data-v="tar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span><b>Mandaty</b><small>taryfikator, wyszukiwarka, kwalifikacje</small></span></button><button data-v="ocz" class="ocz-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/><path d="m4 14 2 2 3-4"/></svg><span><b>Opis czynu i kwalifikacja</b><small>opisz sytuację → gotowy opis czynu i zarzut</small></span></button><button data-v="kre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 11-11M14 4v2M19 9h2M17.5 5.5 19 4M9 4l.5 1.5M18.5 13.5 20 14"/><path d="m13 7 4 4"/></svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></button><button data-v="kw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-3 3 6 6 3-3"/><path d="M11 11 4 18l2 2 7-7"/></svg><span><b>Wyszukiwarka wykroczeń</b><small>Kodeks wykroczeń + wysokość mandatu</small></span></button><button data-v="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0zM20 5c-3-1.5-5.5-1.5-8 0v14c2.5-1.5 5-1.5 8 0z"/><path d="M7 9h2M15 9h2M7 12h2M15 12h2"/></svg><span><b>Kodeks karny i k.p.k.</b><small>wyszukiwarka przepisów – słowo lub nr art.</small></span></button><button data-v="wd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.4 1.6-2 2.7-2s2.1.6 2.7 2"/><circle cx="16" cy="11" r="3"/><path d="m18.2 13.2 2 2"/></svg><span><b>Wzory dokumentów</b><small>dowód, prawo jazdy, paszport – zabezpieczenia</small></span></button><button data-v="dr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17 11.5h.01"/></svg><span><b>Druki i wzory</b><small>protokoły, pouczenia, NK, ustawy w PDF</small></span></button><button data-v="pkt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Punkty karne</b><small>limity, kasowanie, okres próbny</small></span></button><button data-v="zn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2Z"/><path d="M12 9v5M12 17v.5"/></svg><span><b>Znaki drogowe</b><small>wszystkie grupy znaków z rysunkami</small></span></button><button data-v="pom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 14v6.5M14 17.25h6.5"/></svg><span><b>Pomoce</b><small>kalkulatory, prawo jazdy, sprawdzenia online</small></span></button><button data-v="czas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span><b>Liczniki czasu</b><small>zatrzymanie, wytrzeźwienie, pokwitowanie</small></span></button><button data-v="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Służby</b><small>Policja, Straż Graniczna, Straż Pożarna</small></span></button><button data-v="zue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Znaki w krajach UE</b><small>znaki, których nie ma w Polsce</small></span></button><button data-v="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M9 6V4h6v2M12 10v6M9 13h6"/></svg><span><b>Pierwsza pomoc</b><small>RKO, krwotok, zadławienie, oparzenia</small></span></button><button data-v="um"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><b>Umowa kupna-sprzedaży</b><small>wzór PDF do pobrania i wydruku</small></span></button><button data-v="jed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Jednostki Policji</b><small>miejscowość → komenda, telefony</small></span></button><button data-v="osw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M4 16h16v3H4z"/><path d="m11 3 2 3M13 3l-2 3"/></svg><span><b>Oświadczenie sprawcy kolizji</b><small>wzór PDF i co zrobić po kolizji</small></span></button><button data-v="cp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg><span><b>Czas pracy kierowców</b><small>normy i kary ITD</small></span></button><button data-v="moj"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Licznik punktów</b><small>Twoje wykroczenia i suma</small></span><em id="badge" hidden></em></button><button data-v="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg><span><b>Zmiany w przepisach</b><small>nowe prawo i zapowiedzi</small></span></button><button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/></svg><span><b>Ustawienia</b><small>aktualizacje przepisów, wygląd</small></span></button><button data-v="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>O aplikacji</b><small>źródła, prywatność</small></span></button></div></div></div>
 
 <style>
+.ocz-off{display:none!important}
+header .tfh{cursor:pointer;-webkit-tap-highlight-color:transparent}header h1.tfh:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
 .view{display:none}.view.on{display:block}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
 .bar.stuck{padding-top:calc(12px + var(--sat))}
@@ -231,6 +283,12 @@ mark{background:var(--yel);color:#141414;border-radius:3px;padding:0 1px}
  <p style="margin:-4px 0 12px;color:var(--mut)">Ważne informacje od autora aplikacji – zmiany przepisów, nowe funkcje, ogłoszenia. Pojawiają się bez aktualizacji aplikacji.</p>
  <div id="komL"></div>
  <p class="note" style="margin-top:12px">Komunikaty mają charakter informacyjny – wiążące są przepisy w wersji urzędowej.</p>
+</div></div></section>
+<section id="v-ocz" class="view"><div class="wrap"><div class="sec">
+ <h2>Opis czynu i kwalifikacja</h2>
+ <p style="margin:-4px 0 6px;color:var(--mut)">Opisz zdarzenie swoimi słowami albo wybierz dowolny artykuł k.k. lub k.w. – dostaniesz opis czynu z kwalifikacją prawną w formie jak w zarzucie, wniosku o ukaranie lub wyroku (bez danych sprawcy). Wszystko możesz poprawić i skopiować.</p>
+ <div id="ozB"></div>
+ <p class="note">Wzory oparte na aktualnym brzmieniu k.k. (Dz.U. 2026 poz. 1342 ze zm.), k.w. (Dz.U. 2026 poz. 1372) i ustawy o przeciwdziałaniu narkomanii (Dz.U. 2023 poz. 1939 ze zm.) – stan prawny 20.12.2026. Narzędzie pomocnicze; wiążąca jest ocena prowadzącego postępowanie.</p>
 </div></div></section>
 <section id="v-kre" class="view"><div class="wrap"><div class="sec">
  <h2>Kreator kwalifikacji</h2>
@@ -660,6 +718,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
    <div class="sub">abonament miesięczny · aktualizacje przepisów w cenie</div>
    <button class="btn" id="slBuy">Wykup abonament PRO</button>
    <button class="btn ghost" id="slRestore">Przywróć zakup</button>
+   <button class="btn ghost" data-goto="set">Mam kod dostępu (np. kod testera)</button>
    <div class="pmsg" id="slMsg" aria-live="polite"></div>
    <p class="note" style="text-align:left;margin:12px 0 4px">Abonament odnawia się automatycznie co miesiąc, a opłatę pobiera Google Play z metody płatności przypisanej do Twojego konta Google. Możesz go anulować w każdej chwili: Sklep Play → ikona profilu → Płatności i subskrypcje → Subskrypcje. Po anulowaniu wersja PRO działa do końca opłaconego miesiąca.</p>
    <button class="btn ghost" id="lkBack" style="margin-top:6px">‹ Wróć do mandatów</button>
@@ -1176,8 +1235,8 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
   </div>
   <div class="box st-box">
    <h3>Kod dostępu</h3>
-   <p class="st-lab" style="margin-top:0">Jeśli masz kod dostępu do wersji PRO (np. do sprawdzenia aplikacji), wpisz go tutaj.</p>
-   <input id="revQ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TRF-XXXX-XXXX-XXXX" aria-label="Kod dostępu" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin:6px 0 8px">
+   <p class="st-lab" style="margin-top:0">Jeśli masz kod dostępu do wersji PRO (np. kod testera), wpisz go tutaj. Kod testera daje wersję PRO za darmo przez rok od wpisania.</p>
+   <input id="revQ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="np. TST-XXXX-XXXX-XXXX" aria-label="Kod dostępu" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin:6px 0 8px">
    <button class="st-btn" id="revOk">Zatwierdź kod</button>
    <p class="st-msg" id="revMsg" role="status"></p>
   </div>
@@ -2186,18 +2245,26 @@ CQ.addEventListener('input',fc);fc();
 {
 const SUB_ID='pro_abonament',PLAN_ID='miesieczny',PRO_ID='pro_sluzby'; // abonament miesięczny; pro_sluzby = dawny zakup jednorazowy (nadal honorowany)
 // działy płatne (Mandaty, Punkty, Licznik, Pierwsza pomoc, Ustawienia i O aplikacji są za darmo)
-const PRO_V=window.PRO_V=['kre','czas','kw','kk','wd','zn','zue','pom','sl','dr','um','cp','new','osw','jed'];
+const PRO_V=window.PRO_V=['ocz','kre','czas','kw','kk','wd','zn','zue','pom','sl','dr','um','cp','new','osw','jed'];
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
 // TEST: true = Służby odblokowane dla wszystkich (przed publikacją w Sklepie Play zmienić na false)
 const TEST_OPEN=false;
+// Opis czynu i kwalifikacja – na razie wyłączone (kod zostaje na później)
+window.OCZ_ON=false;
 let pro=false;try{pro=localStorage.getItem('tf-pro')==='1'}catch(e){}
 let rev=false;try{rev=localStorage.getItem('tf-rev')==='1'}catch(e){}
+/* kody testerów: rok PRO od wpisania; w aplikacji tylko skróty kodów */
+const TST_H=[7336937187527876, 2037192061635588, 8674911388313847, 54826812398623, 8405325510501866, 2778729082246070, 8441278036940655, 7182008768989620, 2437100411905354, 5355648024480637, 1525362207256345, 6085486458499367, 2603803635492664, 4121750960612332, 1854858137521556, 5356257984354207],TST_DO='2027-03-31';
+let tst=null;try{tst=JSON.parse(localStorage.getItem('tf-tst')||'null')}catch(e){}
+let tstBlk=[];try{tstBlk=JSON.parse(localStorage.getItem('tf-tst-blk')||'[]')}catch(e){}
+const tstOk=()=>!!(tst&&TST_H.includes(tst.h)&&Date.now()<Date.parse(tst.do+'T23:59:59')&&!tstBlk.includes(tst.h));
+window.tstInfo=()=>tst;
 const msg=t=>{$('slMsg').textContent=t};
 function setPro(v){pro=v;try{localStorage.setItem('tf-pro',v?'1':'0')}catch(e){}render()}
-window.proOpen=()=>pro||rev||PREVIEW||TEST_OPEN;
-function render(){const open=proOpen();$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro&&!rev);if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';
+window.proOpen=()=>pro||rev||tstOk()||PREVIEW||TEST_OPEN;
+function render(){const open=proOpen();$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro&&!rev&&!tstOk());if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';
  document.querySelectorAll('nav button[data-v],#tabs button[data-v]').forEach(b=>b.classList.toggle('lk',!open&&PRO_V.includes(b.dataset.v)));
  {const sb=document.getElementById('setSub');if(sb)sb.hidden=!(NATIVE&&pro)}
  if(!open&&window.curV_&&PRO_V.includes(window.curV_))show(window.curV_);
@@ -2227,10 +2294,21 @@ render();
 /* kod dostępu (np. dla recenzentów Google Play) – przechowywany tylko jako skrót */
 {const cy=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
  const RM=t=>{$('revMsg').textContent=t};
- if(rev)RM('Wersja PRO jest odblokowana kodem dostępu na tym urządzeniu.');
- const go=()=>{const v=$('revQ').value.trim().toUpperCase().replace(/\s+/g,'');if(!v){RM('Wpisz kod.');return}
-  if(cy(v)===6152087835890501){rev=true;try{localStorage.setItem('tf-rev','1')}catch(e){}render();$('revQ').value='';RM('Kod przyjęty – wersja PRO jest odblokowana na tym urządzeniu.')}
-  else RM('Nieprawidłowy kod.')};
+ const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${m[3]}.${m[2]}.${m[1]}`:s};
+ const tstMsg=()=>{if(!tst||!TST_H.includes(tst.h))return;if(tstBlk.includes(tst.h))RM('Kod testera został zablokowany przez autora aplikacji.');else if(tstOk())RM(`Wersja PRO z kodu testera – ważna do ${pd(tst.do)} r.`);else RM(`Kod testera wygasł ${pd(tst.do)} r.`)};
+ if(rev)RM('Wersja PRO jest odblokowana kodem dostępu na tym urządzeniu.');else tstMsg();
+ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const go=()=>{const v=$('revQ').value.trim().toUpperCase().replace(/\s+/g,'').replace(/^(TST)-?(\w{4})-?(\w{4})-?(\w{4})$/,'$1-$2-$3-$4');if(!v){RM('Wpisz kod.');return}
+  if(cy(v)===6152087835890501){rev=true;try{localStorage.setItem('tf-rev','1')}catch(e){}render();$('revQ').value='';RM('Kod przyjęty – wersja PRO jest odblokowana na tym urządzeniu.');return}
+  const th=cy(v,11);
+  if(TST_H.includes(th)){if(tstBlk.includes(th)){RM('Ten kod został zablokowany.');return}
+   if(tst&&tst.h===th){tstMsg();$('revQ').value='';return}
+   if(Date.now()>Date.parse(TST_DO+'T23:59:59')){RM('Termin aktywacji kodów testerów minął.');return}
+   const d=new Date();const e=new Date(d.getTime()+365*864e5);tst={h:th,od:iso(d),do:iso(e)};try{localStorage.setItem('tf-tst',JSON.stringify(tst))}catch(_){}
+   render();$('revQ').value='';RM(`Kod przyjęty – wersja PRO za darmo do ${pd(tst.do)} r. Dziękujemy za testy!`);return}
+  RM('Nieprawidłowy kod.')};
+ /* blokowanie kodów bez aktualizacji: dane/kody-zablokowane.json na GitHubie */
+ fetch('https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/kody-zablokowane.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.zablokowane))return;tstBlk=j.zablokowane.map(c=>cy(String(c).trim().toUpperCase(),11));try{localStorage.setItem('tf-tst-blk',JSON.stringify(tstBlk))}catch(_){}render();if(!rev)tstMsg()}).catch(()=>{});
  $('revOk').addEventListener('click',go);$('revQ').addEventListener('keydown',e=>{if(e.key==='Enter')go()});}
 
 /* treść */
@@ -2980,7 +3058,8 @@ const DR=[
   ['kpk-pouczenie-pokrzywdzony','pol sg','Pouczenie pokrzywdzonego','zał. 3','2024/1658'],
   ['kpk-pouczenie-pokrzywdzony-18','pol sg','Pouczenie pokrzywdzonego poniżej 18 lat','zał. 4','2024/1658'],
   ['kpk-pouczenie-swiadek','pol sg','Pouczenie świadka','zał. 5','2024/1658'],
-  ['kpk-pouczenie-swiadek-18','pol sg','Pouczenie świadka poniżej 18 lat','zał. 6','2024/1658']]],
+  ['kpk-pouczenie-swiadek-18','pol sg','Pouczenie świadka poniżej 18 lat','zał. 6','2024/1658'],
+  ['kpk-zalacznik-adresowy','pol sg','Załącznik do protokołu przesłuchania – dane adresowe świadka / pokrzywdzonego','wzór pomocniczy · art. 148a § 1 i art. 191 § 1a k.p.k. · od 18.12.2026 (Dz.U. 2026 poz. 1600)','',1]]],
  ['Przemoc domowa – Niebieska Karta','Przemoc domowa',[
   ['nk-a','pol','Niebieska Karta – A','wszczęcie procedury · Dz.U. 2023 poz. 1870, zał. 1','2023/1870'],
   ['nk-b','pol','Niebieska Karta – B','informacja dla osoby doznającej przemocy · zał. 2','2023/1870'],
@@ -3180,10 +3259,10 @@ const CAP=window.Capacitor;
 // automatyczne sprawdzenie po starcie (z opóźnieniem, żeby nie spowalniać uruchomienia)
 if(ST.get('tf-auto','1')==='1')setTimeout(()=>tfCheck(),2500);
 }
-const views=['kom','tar','kre','czas','kw','kk','wd','pom','sl','dr','zue','fa','um','osw','jed','pkt','zn','cp','new','moj','info','set','lock'];
+const views=['kom','tar','ocz','kre','czas','kw','kk','wd','pom','sl','dr','zue','fa','um','osw','jed','pkt','zn','cp','new','moj','info','set','lock'];
 if(window.Capacitor){const ib=document.querySelector('#tabs [data-v=inst]');if(ib)ib.remove()}
 let curV='tar';
-function show(v){menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];if(window.PRO_V&&PRO_V.includes(base)&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',kre:'tar',czas:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
+function show(v){if(v==='ocz'&&!window.OCZ_ON){v='tar';try{history.replaceState(null,'',location.pathname)}catch(e){}}menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];if(window.PRO_V&&PRO_V.includes(base)&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',ocz:'tar',kre:'tar',czas:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
 const navGo=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;history.pushState(null,'',v==='tar'?location.pathname:'#'+v);show(v)};
 document.querySelector('nav').addEventListener('click',navGo);document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)location.hash=b.dataset.goto});$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');window.drMenu=!!b&&b.dataset.v==='dr'},true);$('tabs').addEventListener('click',navGo);
 function menuClose(){const m=$('menu');if(!m||!m.classList.contains('on'))return;m.classList.remove('on');$('mBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
@@ -3245,7 +3324,7 @@ setTimeout(()=>{whatsNew().then(()=>{if(box.classList.contains('on'))afterHide=p
 </script>
 <div id="gs" role="dialog" aria-modal="true" aria-label="Szukaj wszędzie"><div class="gstop"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="gsQ" type="search" inputmode="search" autocomplete="off" placeholder="Szukaj wszędzie: hulajnoga, B-35, art. 87…" aria-label="Szukaj wszędzie"></div><button id="gsX" aria-label="Zamknij">✕</button></div><div id="gsL"></div></div>
 <button id="favB" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Ulubione</span></button>
-<style>#gsBtn,#tmBtn{margin-right:8px}.bkb{margin-right:4px}#bkBtn[hidden]{display:none}#bkBtn:not([hidden])+.sign{display:none}header .top>div:nth-of-type(2){min-width:0}header .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kqb{border:2px solid var(--red);border-radius:16px;padding:12px 14px;margin:14px 0;background:var(--card)}.kqh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.kqh b{font:700 18px 'Barlow Condensed'}.kqt{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.kqt button{border:0;background:none;padding:6px 10px;font:600 13px Barlow;color:var(--mut)}.kqt button[aria-pressed=true]{background:var(--soft);color:var(--redt)}.kql{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}.kqs{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:600 15px Barlow;width:100%}.kqv{font:600 17px/1.45 Barlow;padding:12px;border-radius:12px;background:var(--soft);color:var(--ink);user-select:text;-webkit-user-select:text}.kqa{margin-top:8px}.kqc{height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Barlow}.kqn{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.4}#tmBtn[hidden]{display:none}@media(max-width:480px){header .top p{display:none}header .top .mbtn{width:50px;margin-right:0}header .top{gap:6px}}#favB{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}#favB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#favB svg{width:24px;height:24px}#tmBtn.al{background:#ffd23f33;border-color:#ffd23f}#tmBtn span{font-variant-numeric:tabular-nums}
+<style>#gsBtn,#tmBtn{margin-right:8px}.ozmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px}.ozmode button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Barlow;padding:4px 8px}.ozmode button[aria-pressed=true]{border-color:var(--red);background:var(--soft);color:var(--redt)}.hqo{margin-bottom:10px;background:linear-gradient(135deg,var(--card),var(--soft));border-color:var(--red)}.ozf{display:grid;gap:4px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}.ozf input,.ozf select,.ozf textarea{width:100%;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:500 16px/1.4 Barlow}.ozf input,.ozf select{height:48px;padding:0 12px}.ozf textarea{resize:vertical}.ozw{font-size:12.5px;color:var(--mut);margin:-4px 0 8px}#ozMsg .hint{margin:10px 0}.ozc{display:grid;gap:8px}.ozc button{display:grid;text-align:left;gap:2px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.ozc button b{font:700 18px 'Barlow Condensed'}.ozc button small{color:var(--mut);font-size:13px}.ozc button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}.ozall h4{margin:10px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.ozall button{margin:0 6px 6px 0;height:38px;padding:0 12px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow}.ozall button[aria-pressed=true]{border-color:var(--red);color:var(--redt);background:var(--soft)}.ozform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 12px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card)}.ozform .krchk{grid-column:1/-1}.ozr{border:2px solid var(--red);border-radius:18px;padding:14px 16px;margin:14px 0;background:var(--card)}.ozt{display:flex;gap:8px;align-items:center;margin-bottom:10px}.ozt b{font:700 22px 'Barlow Condensed'}.ozb{font:700 11px Barlow;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:6px;background:var(--soft);color:var(--redt)}.ozb.w{background:light-dark(#e6f4ea,#1d3324);color:light-dark(#1d6b37,#8fd3a7)}.ozb.p{background:light-dark(#fde7e7,#3a1f1f)}#ozOut{font:500 16px/1.55 Barlow}.ozm{margin:10px 0 4px;font-size:15px}.ozn{margin:6px 0 10px;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--ink)}.bkb{margin-right:4px}#bkBtn[hidden]{display:none}#bkBtn:not([hidden])+.sign{display:none}header .top>div:nth-of-type(2){min-width:0}header .top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kqb{border:2px solid var(--red);border-radius:16px;padding:12px 14px;margin:14px 0;background:var(--card)}.kqh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.kqh b{font:700 18px 'Barlow Condensed'}.kqt{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.kqt button{border:0;background:none;padding:6px 10px;font:600 13px Barlow;color:var(--mut)}.kqt button[aria-pressed=true]{background:var(--soft);color:var(--redt)}.kql{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:8px}.kqs{height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:600 15px Barlow;width:100%}.kqv{font:600 17px/1.45 Barlow;padding:12px;border-radius:12px;background:var(--soft);color:var(--ink);user-select:text;-webkit-user-select:text}.kqa{margin-top:8px}.kqc{height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Barlow}.kqn{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.4}#tmBtn[hidden]{display:none}@media(max-width:480px){header .top p{display:none}header .top .mbtn{width:50px;margin-right:0}header .top{gap:6px}}#favB{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}#favB span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#favB svg{width:24px;height:24px}#tmBtn.al{background:#ffd23f33;border-color:#ffd23f}#tmBtn span{font-variant-numeric:tabular-nums}
 #gs{position:fixed;inset:0;z-index:46;background:var(--bg);display:none;flex-direction:column}#gs.on{display:flex}
 #gs .gstop{display:flex;gap:8px;align-items:center;padding:calc(10px + var(--sat)) 14px 10px;border-bottom:1px solid var(--line);max-width:860px;width:100%;margin:0 auto}
 #gs .gstop .search{flex:1}#gsX{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:20px;color:var(--ink)}
@@ -3307,7 +3386,7 @@ const I={
 
 /* ---------- Indeks wszystkiego, co da się otworzyć ---------- */
 const VIEWN={};document.querySelectorAll('#tabs button[data-v]').forEach(b=>{const t=b.querySelector('b');if(t)VIEWN[b.dataset.v]=[t.childNodes[0].textContent.trim(),(b.querySelector('small')||{}).textContent||'']});
-VIEWN.kre=['Kreator kwalifikacji','co się stało → przepis, mandat, punkty'];VIEWN.czas=['Liczniki czasu','zatrzymanie, wytrzeźwienie, pokwitowanie'];
+if(window.OCZ_ON)VIEWN.ocz=['Opis czynu i kwalifikacja','opisz sytuację → opis czynu i zarzut'];else delete VIEWN.ocz;VIEWN.kre=['Kreator kwalifikacji','co się stało → przepis, mandat, punkty'];VIEWN.czas=['Liczniki czasu','zatrzymanie, wytrzeźwienie, pokwitowanie'];
 const tileInfo=(hub,go)=>{const t=document.querySelector('#'+hub+' .tile[data-go="'+go+'"]');return t?[t.querySelector('b').textContent,(t.querySelector('span')||{}).textContent||'']:null};
 const TOP={pv:['PRW','Prewencja'],dg:['DRW','Ruch drogowy'],dc:['DCH','Dochodzeniówka'],dz:['DZ','Dzielnicowy']};
 const DRA={};(X.DR||[]).forEach(g=>g[2].forEach(d=>DRA[d[0]]=d));
@@ -3332,7 +3411,7 @@ const curKey=()=>{const h=location.hash.slice(1);if(h)return h;return window.cur
 function favBtn(){const b=$('favB');if(!b)return;const k=curKey(),r=resolve(k);const ok=r&&!$('gs').classList.contains('on')&&!$('menu').classList.contains('on');b.hidden=!ok;if(!ok)return;const on=isFav(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Usuń z ulubionych':'Dodaj do ulubionych');b.querySelector('span').textContent=on?'W ulubionych':'Ulubione'}
 const chip=k=>{const r=resolve(k);return r?`<a class="qch" href="#${E(k)}"><svg viewBox="0 0 24 24" aria-hidden="true">${r.ic||I.book}</svg><span><b>${E(r.t)}</b><small>${E(r.g)}</small></span></a>`:''};
 function home(){const H=$('hq');if(!H)return;const f=FAV.filter(resolve),r=REC.filter(k=>resolve(k)&&!f.includes(k)).slice(0,6);
- H.innerHTML=`<div class="hqt"><a href="#kre" class="hqa"><svg viewBox="0 0 24 24" aria-hidden="true">${I.wand}</svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></a><a href="#czas" class="hqa"><svg viewBox="0 0 24 24" aria-hidden="true">${I.clock}</svg><span><b>Liczniki czasu</b><small>${tmActiveTxt()||'zatrzymanie, wytrzeźwienie'}</small></span></a></div>`+
+ H.innerHTML=(window.OCZ_ON?`<a href="#ocz" class="hqa hqo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span><b>Opis czynu i kwalifikacja</b><small>opisz sytuację swoimi słowami → gotowy opis czynu z kwalifikacją</small></span></a>`:'')+`<div class="hqt"><a href="#kre" class="hqa"><svg viewBox="0 0 24 24" aria-hidden="true">${I.wand}</svg><span><b>Kreator kwalifikacji</b><small>co się stało → przepis, mandat, punkty</small></span></a><a href="#czas" class="hqa"><svg viewBox="0 0 24 24" aria-hidden="true">${I.clock}</svg><span><b>Liczniki czasu</b><small>${tmActiveTxt()||'zatrzymanie, wytrzeźwienie'}</small></span></a></div>`+
  (f.length?`<h4 class="qh">${SV(I.star)}Ulubione</h4><div class="qrow">${f.map(chip).join('')}</div>`:'')+
  (r.length?`<h4 class="qh">${SV(I.hist)}Ostatnio otwierane</h4><div class="qrow">${r.map(chip).join('')}</div>`:'')}
 
@@ -3566,7 +3645,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
 });
 
 /* ---------- Po zmianie widoku ---------- */
-window.tfAfter=v=>{if(v==='kre'){if(!K.step)K.step='who';kr()}
+window.tfAfter=v=>{if(v==='ocz'&&window.oczShow)oczShow();if(v==='kre'){if(!K.step)K.step='who';kr()}
  if(v==='czas'){if(window.tmWant){tmSel=window.tmWant;window.tmWant=null}tm()}
  if(v==='tar')home();
  if(v==='dr'&&window.drWant){const d=DRA[window.drWant];window.drWant=null;if(d)setTimeout(()=>{for(const id of ['drAQ','drQ']){const q=$(id);if(q&&q.offsetParent){q.value=d[2];q.dispatchEvent(new Event('input',{bubbles:true}))}}window.drR&&drR()},60)}
@@ -3650,9 +3729,628 @@ function goBack(){
 $('bkBtn').addEventListener('click',goBack);
 cur=keyOf(location.hash||window.curV_);
 window.tfBack=goBack;
+/* klik w logo / nazwę „Taryfikator” – powrót do ekranu głównego */
+function goHome(){
+ if($('gs')&&$('gs').classList.contains('on'))$('gsX').click();
+ if($('menu').classList.contains('on'))$('mX').click();
+ if($('det').classList.contains('on'))closeDet();
+ S.length=0;bk=true;
+ if(location.hash||window.curV_!=='tar')history.pushState(null,'',location.pathname);
+ window.show('tar');window.scrollTo(0,0);setTimeout(()=>{window.scrollTo(0,0);upd()},0)}
+window.tfHome=goHome;
+document.querySelectorAll('header .tfh').forEach(el=>{el.addEventListener('click',goHome);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})});
 upd();
 })();
 
+</script>
+<script>
+/* ===== Opis czynu i kwalifikacja prawna – z opisu sytuacji (offline + opcjonalnie AI) ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MON=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const fd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} ${MON[+m[2]-1]} ${m[1]} r.`:''};
+const num=v=>{const x=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));return isNaN(x)?null:x};
+const zl=v=>{const x=num(v);return x==null?'…':x.toLocaleString('pl-PL',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' zł'};
+const has=v=>v!=null&&String(v).trim()!=='';
+/* --- formy gramatyczne --- */
+const accF=g=>g.split(' ').map(w=>w.replace(/ej$/,'ą').replace(/([gk])i$/,'$1ę').replace(/ii$/,'ię').replace(/ji$/,'ję').replace(/y$/,'ę')).join(' ');
+const vic=v=>{const k=v.psx==='k',g=has(v.pg)?v.pg.trim():(k?'pokrzywdzonej':'pokrzywdzonego');return{G:g,A:k?accF(g):g,jej:k?'jej':'jego',ja:k?'ją':'go',wb:k?'jej':'go'}};
+const V=(v,m,f)=>v.sx==='k'?f:m;
+const SUB=v=>'';
+const DT=v=>{let s=has(v.data2)&&has(v.data)?`w okresie od ${fd(v.data)} do ${fd(v.data2)}`:has(v.data)?`w dniu ${fd(v.data)}`:'w dniu …';if(has(v.godz)&&!has(v.data2))s+=` około godz. ${v.godz}`;return s};
+const ML=v=>has(v.miejsce)?' '+v.miejsce.trim():' w …';
+const head=v=>`${DT(v)}${ML(v)} `;
+const headP=v=>`${DT(v)}${ML(v)}, `;
+const Q=(a,c='k.k.')=>`art. ${a} ${c}`;
+const join=p=>p.filter(Boolean).join(' w zw. z ');
+const UPN='ustawy z dnia 29 lipca 2005 r. o przeciwdziałaniu narkomanii';
+/* progi – art. 115 § 5 i 6 k.k., art. 119, 122, 124 k.w. */
+const P294_1=['278 § 1','278 § 1a','278 § 3a','284 § 1','284 § 2','286 § 1','287 § 1','288 § 1','291 § 1'];
+const w294=(base,kw)=>{const x=num(kw)||0;const a=base.replace(/^art\. /,'').replace(/ k\.k\.$/,'');
+ if(x>10000000)return'art. 294 § 4 k.k.';if(x>5000000)return'art. 294 § 3 k.k.';if(x>200000&&P294_1.includes(a))return'art. 294 § 1 k.k.';return''};
+const ciagQ=v=>v.ciag==='1'?'art. 12 § 1 k.k.':v.ciag==='2'?'art. 12 § 2 k.k.':'';
+const ciagT=v=>v.ciag==='1'?', działając w krótkich odstępach czasu w wykonaniu z góry powziętego zamiaru,':'';
+const tryb=(t)=>t;
+/* pola wspólne */
+const F={
+ data:{l:'Data czynu (albo początek okresu)',t:'date'},
+ data2:{l:'Koniec okresu (gdy czyn trwał dłużej)',t:'date',opt:1},
+ godz:{l:'Godzina (opcjonalnie)',t:'time',opt:1},
+ miejsce:{l:'Miejsce – z przyimkiem',ph:'w Krakowie przy ul. Długiej 5'},
+ sx:{l:'Sprawca (forma czasownika)',t:'sel',o:[['m','mężczyzna'],['k','kobieta']],d:'m'},
+ pg:{l:'Pokrzywdzony – kogo? (dopełniacz)',ph:'Jana Kowalskiego / Anny Nowak',opt:1},
+ psx:{l:'Pokrzywdzony to',t:'sel',o:[['m','mężczyzna'],['k','kobieta']],d:'m'},
+ kwota:{l:'Kwota / wartość (zł)',t:'num',ph:'np. 1500'},
+ przedmiot:{l:'Co? (biernik)',ph:'telefon komórkowy marki Samsung Galaxy S24'},
+ najbl:{l:'Pokrzywdzony to osoba najbliższa sprawcy (art. 115 § 11 k.k.)',t:'chk',opt:1},
+ mw:{l:'Wypadek mniejszej wagi',t:'chk',opt:1},
+ usil:{l:'Usiłowanie (skutek nie nastąpił)',t:'chk',opt:1},
+ powod:{l:'Dlaczego skutek nie nastąpił',ph:'pokrzywdzony zorientował się, że został oszukany',opt:1,show:v=>v.usil},
+ ciag:{l:'Kilka zachowań',t:'sel',o:[['','jeden czyn'],['1','art. 12 § 1 – z góry powzięty zamiar'],['2','art. 12 § 2 – seria wykroczeń przeciwko mieniu o łącznej wartości ponad 800 zł']],d:'',opt:1}
+};
+const BASE=['data','data2','godz','miejsce','sx','pg','psx'];
+const T=[];
+const add=o=>T.push(o);
+/* ===== MIENIE ===== */
+add({id:'osz',t:'Oszustwo',s:'internet, telefon, „na wnuczka”, „na policjanta”, „na bank”, pożyczka',g:'Mienie',art:[['kk','286'],['kk','294']],
+ kw:'oszus oszuk naciagn wyludz olx allegro vinted marketplace facebook ogloszen blik przelew wnucz policjant konsultant bank inwestyc kryptowalut pozyczk zaplacil nie dostal nie wyslal paczk towar sprzedaw kupil oszukany oszukana',
+ f:[...BASE,'kanal','portal','blad','bladx','rozp','kwota','mw','usil','powod','ciag','najbl'],
+ x:{kanal:{l:'Jak sprawca działał',t:'sel',o:[['portal','portal internetowy (np. OLX, Allegro, Vinted)'],['kom','komunikator / serwis społecznościowy'],['tel','telefonicznie'],['os','osobiście'],['inne','nie wskazuj']],d:'inne'},
+  portal:{l:'Nazwa portalu / komunikatora (opcjonalnie)',ph:'OLX',opt:1,show:v=>v.kanal==='portal'||v.kanal==='kom'},
+  blad:{l:'Na czym polegało wprowadzenie w błąd',t:'sel',o:[['towar','co do zamiaru wysłania kupionego towaru'],['wnuczek','podał się za członka rodziny potrzebującego pieniędzy („na wnuczka”)'],['policja','podał się za policjanta („na policjanta”)'],['bank','podał się za pracownika banku („bezpieczne konto”)'],['inwest','fikcyjna inwestycja (np. kryptowaluty)'],['pozyczka','pożyczka, której nie zamierzał zwrócić'],['usluga','usługa, której nie zamierzał wykonać'],['inne','inaczej – wpiszę sam']],d:'towar'},
+  bladx:{l:'Opis wprowadzenia w błąd („co do …”)',ph:'co do zamiaru i możliwości …',opt:1,show:v=>v.blad==='inne'},
+  rozp:{l:'Jak pokrzywdzony przekazał pieniądze',t:'sel',o:[['przelew','przelewem na rachunek bankowy'],['blik','kodem BLIK'],['gotowka','gotówką'],['karta','płatnością kartą'],['krypto','w kryptowalucie'],['inne','inaczej / nie wpisuj']],d:'przelew'}},
+ gen(v){const P=vic(v);
+  const kan={portal:`za pośrednictwem portalu internetowego${has(v.portal)?' '+v.portal.trim():''}, `,kom:`za pośrednictwem komunikatora internetowego${has(v.portal)?' '+v.portal.trim():''}, `,tel:'w trakcie rozmowy telefonicznej, ',os:'',inne:''}[v.kanal]||'';
+  const B={towar:'co do zamiaru i możliwości wywiązania się z zawartej umowy sprzedaży, tj. wysłania zakupionego towaru',
+   wnuczek:'co do swojej tożsamości, podając się za członka rodziny potrzebującego pilnie pieniędzy',
+   policja:'co do swojej tożsamości, podając się za funkcjonariusza Policji, oraz co do konieczności przekazania pieniędzy w celu ich zabezpieczenia',
+   bank:'co do swojej tożsamości, podając się za pracownika banku, oraz co do konieczności przelania środków na tzw. bezpieczne konto',
+   inwest:'co do możliwości osiągnięcia zysku z inwestycji, której w rzeczywistości nie zamierzał prowadzić',
+   pozyczka:'co do zamiaru i możliwości zwrotu pożyczonych pieniędzy',
+   usluga:'co do zamiaru i możliwości wykonania zamówionej i opłaconej usługi',
+   inne:(has(v.bladx)?v.bladx.trim().replace(/^co do /,'co do '):'co do …')}[v.blad];
+  const rz0={przelew:'przekazanej przelewem na wskazany rachunek bankowy',blik:'przekazanej kodem BLIK',gotowka:'przekazanej w gotówce',karta:'zapłaconej kartą płatniczą',krypto:'przekazanej w kryptowalucie',inne:''}[v.rozp]||'';const rz=rz0?', '+rz0+',':'';
+  const korz='działając w celu osiągnięcia korzyści majątkowej'+(v.ciag==='1'?', w krótkich odstępach czasu w wykonaniu z góry powziętego zamiaru':'');
+  const czyn=v.usil?`${V(v,'usiłował','usiłowała')} doprowadzić ${P.A} do niekorzystnego rozporządzenia mieniem w kwocie ${zl(v.kwota)} za pomocą wprowadzenia ${P.wb} w błąd ${B}, lecz zamierzonego celu nie ${V(v,'osiągnął','osiągnęła')}${has(v.powod)?', ponieważ '+v.powod.trim():' z przyczyn od siebie niezależnych'}`:
+   `${V(v,'doprowadził','doprowadziła')} ${P.A} do niekorzystnego rozporządzenia mieniem w kwocie ${zl(v.kwota)}${rz} za pomocą wprowadzenia ${P.wb} w błąd ${B}, czym ${V(v,'działał','działała')} na ${P.jej} szkodę`;
+  const base=v.mw?Q('286 § 3'):Q('286 § 1');const q=join([v.usil?Q('13 § 1'):'',base,v.mw?'':w294(base,v.kwota),ciagQ(v)]);
+  const n=['Oszustwo jest przestępstwem bez względu na kwotę – nie ma progu 800 zł.','Gdy sprawca sam wykonał przelew lub transakcję po przejęciu danych (pokrzywdzony nie rozporządzał mieniem) – wybierz wzór „Oszustwo komputerowe” (art. 287 k.k.).','Mienie znacznej wartości: ponad 200 000 zł (art. 115 § 5 k.k.) – wtedy art. 294 § 1 k.k.'];
+  if(v.mw)n.push('Wypadku mniejszej wagi nie łącz z art. 294 § 1 k.k.');
+  return{opis:`${headP(v)}${korz}, ${kan}${czyn}`,q,typ:'przestępstwo',tryb:v.najbl?'na wniosek pokrzywdzonego (art. 286 § 4 k.k.)':'z urzędu',n}}});
+add({id:'oszk',t:'Oszustwo komputerowe',s:'przejęcie konta bankowego, użycie danych karty, fałszywa strona płatności',g:'Mienie',art:[['kk','287'],['kk','294']],
+ kw:'konto bankow bankowosc logowan zalogowal przejal karta dane karty phishing link fałszyw falszyw strona platnosc odbior platnosci sms kod 3d transakcj aplikacj zdalny pulpit anydesk',
+ f:[...BASE,'spos','sposx','kwota','mw','usil','powod','ciag','najbl'],
+ x:{spos:{l:'Sposób działania',t:'sel',o:[['bank','zalogował się do bankowości elektronicznej pokrzywdzonego i zlecił przelew'],['karta','użył danych karty płatniczej pokrzywdzonego do transakcji'],['phish','przechwycił dane przez fałszywą stronę płatności i wykonał transakcję'],['zdalny','przez program do zdalnego pulpitu wykonał operacje na rachunku'],['inne','inaczej – wpiszę sam']],d:'bank'},
+  sposx:{l:'Opis („w ten sposób, że …”)',ph:'po uzyskaniu danych logowania …',opt:1,show:v=>v.spos==='inne'}},
+ gen(v){const P=vic(v);
+  const S={bank:`${V(v,'posłużywszy się','posłużywszy się')} uzyskanymi bez upoważnienia danymi logowania, ${V(v,'zalogował','zalogowała')} się do bankowości elektronicznej ${P.G} i ${V(v,'zlecił','zleciła')} przelew środków z ${P.jej} rachunku`,
+   karta:`${V(v,'użył','użyła')} bez upoważnienia danych karty płatniczej ${P.G} do dokonania transakcji`,
+   phish:`za pomocą fałszywej strony internetowej imitującej bramkę płatności ${V(v,'uzyskał','uzyskała')} dane ${P.G} niezbędne do autoryzacji operacji, a następnie ${V(v,'dokonał','dokonała')} przy ich użyciu transakcji`,
+   zdalny:`po nakłonieniu ${P.G} do zainstalowania programu do zdalnej obsługi komputera ${V(v,'wykonał','wykonała')} bez upoważnienia operacje na ${P.jej} rachunku bankowym`,
+   inne:has(v.sposx)?v.sposx.trim():'…'}[v.spos];
+  const core=`bez upoważnienia ${V(v,'wpłynął','wpłynęła')} na automatyczne przetwarzanie i przekazywanie danych informatycznych oraz ${V(v,'wprowadził','wprowadziła')} nowy zapis danych informatycznych w ten sposób, że ${S}`;
+  const opis=`${headP(v)}działając w celu osiągnięcia korzyści majątkowej${ciagT(v)}, `+(v.usil?`${V(v,'usiłował','usiłowała')} bez upoważnienia wpłynąć na automatyczne przetwarzanie danych informatycznych w ten sposób, że ${S}, na kwotę ${zl(v.kwota)}, lecz zamierzonego celu nie ${V(v,'osiągnął','osiągnęła')}${has(v.powod)?', ponieważ '+v.powod.trim():''}`:`${core}, na kwotę ${zl(v.kwota)}, czym ${V(v,'działał','działała')} na szkodę ${P.G}`);
+  const base=v.mw?Q('287 § 2'):Q('287 § 1');
+  return{opis,q:join([v.usil?Q('13 § 1'):'',base,v.mw?'':w294(base,v.kwota),ciagQ(v)]),typ:'przestępstwo',tryb:v.najbl?'na wniosek pokrzywdzonego (art. 287 § 3 k.k.)':'z urzędu',
+   n:['Różnica: przy art. 286 to pokrzywdzony, wprowadzony w błąd, sam rozporządza mieniem (np. sam robi przelew lub podaje BLIK). Przy art. 287 sprawca sam ingeruje w dane (loguje się, używa karty).','Przy przejęciu danych logowania rozważ też art. 267 § 1 k.k. (nielegalne uzyskanie informacji) – ściganie na wniosek.']}}});
+add({id:'kra',t:'Kradzież',s:'zabór rzeczy – wykroczenie do 800 zł, powyżej przestępstwo',g:'Mienie',art:[['kk','278'],['kw','119'],['kk','294']],
+ kw:'ukradl ukradla kradziez skradzion zabral zabrala wyniosl sklep portfel telefon rower torebk kieszen kradnie zginal zginela',
+ f:[...BASE,'przedmiot','kwota','rodz','zuchx','usil','powod','mw','ciag','najbl'],
+ x:{rodz:{l:'Rodzaj kradzieży',t:'sel',o:[['zw','zwykła'],['zuch','szczególnie zuchwała (np. wyrwanie z ręki, z odzieży)'],['karta','karta bankomatowa']],d:'zw'},
+  zuchx:{l:'Na czym polegała zuchwałość',ph:'wyrywając ją z ręki pokrzywdzonej',opt:1,show:v=>v.rodz==='zuch'}},
+ gen(v){const P=vic(v),x=num(v.kwota);
+  const zuch=v.rodz==='zuch'?`w sposób szczególnie zuchwały${has(v.zuchx)?', '+v.zuchx.trim()+',':''} `:'';
+  const co=v.rodz==='karta'?`kartę płatniczą uprawniającą do podjęcia pieniędzy z automatu bankowego${has(v.przedmiot)?' ('+v.przedmiot.trim()+')':''}`:(has(v.przedmiot)?v.przedmiot.trim():'…');
+  const war=v.rodz==='karta'?'':` o ${v.ciag?'łącznej ':''}wartości ${zl(v.kwota)}`;
+  const wyk=v.rodz==='zw'&&!v.ciag&&x!=null&&x<=800;
+  const czyn=v.usil?`${V(v,'usiłował','usiłowała')} zabrać ${zuch}w celu przywłaszczenia ${co}${war} na szkodę ${P.G}, lecz zamierzonego celu nie ${V(v,'osiągnął','osiągnęła')}${has(v.powod)?', ponieważ '+v.powod.trim():''}`:`${zuch}${V(v,'zabrał','zabrała')} w celu przywłaszczenia ${co}${war} na szkodę ${P.G}`;
+  if(wyk)return{opis:`${head(v)}${czyn}`,q:v.usil?'art. 11 § 1 k.w. w zw. z art. 119 § 1 k.w.':'art. 119 § 1 k.w.',typ:'wykroczenie',tryb:v.najbl?'na żądanie pokrzywdzonego (art. 119 § 3 k.w.)':'z urzędu (wniosek o ukaranie)',
+   n:['Wartość do 800 zł – wykroczenie (art. 119 § 1 k.w.); usiłowanie jest karalne (art. 119 § 2 k.w.).','Kilka kradzieży do 800 zł w krótkich odstępach o łącznej wartości ponad 800 zł – przestępstwo z art. 278 § 1 w zw. z art. 12 § 2 k.k. (pole „Kilka zachowań”).','Kradzież szczególnie zuchwała i kradzież karty bankomatowej to przestępstwa bez względu na wartość.']};
+  const base=v.rodz==='karta'?Q('278 § 1a'):v.rodz==='zuch'?Q('278 § 3a'):v.mw?Q('278 § 3'):Q('278 § 1');
+  return{opis:`${head(v)}${czyn}`,q:join([v.usil?Q('13 § 1'):'',base,v.mw?'':w294(base,v.kwota),ciagQ(v)]),typ:'przestępstwo',tryb:v.najbl?'na wniosek pokrzywdzonego (art. 278 § 4 k.k.)':'z urzędu',
+   n:['Wartość ponad 800 zł – przestępstwo z art. 278 § 1 k.k.; ponad 200 000 zł – w zw. z art. 294 § 1 k.k.','Zabór z pokonaniem zabezpieczenia (drzwi, okno, kłódka, samochód) – wybierz „Kradzież z włamaniem”.']}}});
+add({id:'wla',t:'Kradzież z włamaniem',s:'piwnica, mieszkanie, samochód, sklep, altana',g:'Mienie',art:[['kk','279'],['kk','294']],
+ kw:'wlamal wlamanie wlamania wywazyl wybil szybe wybita szyba piwnic komork altan garaz mieszkani sklep wywazone wylamal klodk zamek pokonal zabezpiecz wszedl do',
+ f:[...BASE,'obiekt','wlam','przedmiot','kwota','usil','powod','najbl'],
+ x:{obiekt:{l:'Dokąd się włamał (dopełniacz)',ph:'piwnicy w budynku przy ul. Długiej 5'},
+  wlam:{l:'Jak pokonał zabezpieczenie („po uprzednim …”)',ph:'wyważeniu drzwi wejściowych'}},
+ gen(v){const P=vic(v);const co=has(v.przedmiot)?v.przedmiot.trim():'…';
+  const op=v.usil?`${V(v,'usiłował','usiłowała')} dokonać kradzieży z włamaniem do ${has(v.obiekt)?v.obiekt.trim():'…'} w ten sposób, że po uprzednim ${has(v.wlam)?v.wlam.trim():'…'} ${V(v,'usiłował','usiłowała')} zabrać w celu przywłaszczenia ${co} na szkodę ${P.G}, lecz zamierzonego celu nie ${V(v,'osiągnął','osiągnęła')}${has(v.powod)?', ponieważ '+v.powod.trim():''}`
+   :`${V(v,'dokonał','dokonała')} kradzieży z włamaniem do ${has(v.obiekt)?v.obiekt.trim():'…'} w ten sposób, że po uprzednim ${has(v.wlam)?v.wlam.trim():'…'} ${V(v,'dostał','dostała')} się do wnętrza, skąd ${V(v,'zabrał','zabrała')} w celu przywłaszczenia ${co} o łącznej wartości ${zl(v.kwota)} na szkodę ${P.G}`;
+  const base=Q('279 § 1');
+  return{opis:`${head(v)}${op}`,q:join([v.usil?Q('13 § 1'):'',base,w294(base,v.kwota)]),typ:'przestępstwo',tryb:v.najbl?'na wniosek pokrzywdzonego (art. 279 § 2 k.k.)':'z urzędu',
+   n:['Kradzież z włamaniem jest przestępstwem bez względu na wartość skradzionego mienia.','Przy zniszczeniu zabezpieczeń o znacznej wartości rozważ dodatkowo art. 288 § 1 k.k. w zw. z art. 11 § 2 k.k.']}}});
+add({id:'roz',t:'Rozbój',s:'kradzież z przemocą, groźbą natychmiastowego jej użycia, z nożem',g:'Mienie',art:[['kk','280'],['kk','294']],
+ kw:'rozboj napad napadl przemoc pobil i zabral bil grozil nozem noz pistolet bron sila wyrwal i uderzyl uderzyl i zabral zabral przemoca obezwladnil gaz',
+ f:[...BASE,'srod','opisP','narz','przedmiot','kwota','usil','powod'],
+ x:{srod:{l:'Czym zmusił',t:'sel',o:[['przem','przemoc wobec pokrzywdzonego'],['groz','groźba natychmiastowego użycia przemocy'],['bezbr','doprowadzenie do bezbronności']],d:'przem'},
+  opisP:{l:'Na czym polegała przemoc / groźba („w postaci …”, „poprzez …”)',ph:'uderzenia pięścią w twarz i przewrócenia na ziemię',opt:1},
+  narz:{l:'Niebezpieczne narzędzie (puste = brak)',ph:'nożem',opt:1}},
+ gen(v){const P=vic(v);const co=has(v.przedmiot)?v.przedmiot.trim():'…';
+  const d={przem:`używając przemocy wobec ${P.G}${has(v.opisP)?' w postaci '+v.opisP.trim():''}`,groz:`grożąc natychmiastowym użyciem przemocy wobec ${P.G}${has(v.opisP)?' '+v.opisP.trim():''}`,bezbr:`doprowadzając ${P.A} do stanu bezbronności${has(v.opisP)?' poprzez '+v.opisP.trim():''}`}[v.srod];
+  const nz=has(v.narz)?`posługując się ${v.narz.trim()}, `:'';
+  const op=v.usil?`${nz}${d}, ${V(v,'usiłował','usiłowała')} zabrać w celu przywłaszczenia ${co} na szkodę ${P.G}, lecz zamierzonego celu nie ${V(v,'osiągnął','osiągnęła')}${has(v.powod)?', ponieważ '+v.powod.trim():''}`:`${nz}${d}, ${V(v,'zabrał','zabrała')} w celu przywłaszczenia ${co} o łącznej wartości ${zl(v.kwota)} na szkodę ${P.G}`;
+  const base=has(v.narz)?Q('280 § 2'):Q('280 § 1');const x=num(v.kwota)||0;
+  const k294=x>10000000?Q('294 § 4'):(x>5000000&&!has(v.narz))?Q('294 § 3'):'';
+  return{opis:`${headP(v)}${op}`,q:join([v.usil?Q('13 § 1'):'',base,k294]),typ:'przestępstwo',tryb:'z urzędu',
+   n:['Rozbój jest przestępstwem bez względu na wartość zabranego mienia.','Nóż, broń palna, inny niebezpieczny przedmiot, środek obezwładniający lub działanie wspólnie z osobą, która się nimi posługuje – art. 280 § 2 k.k.','Przemoc użyta dopiero po kradzieży, żeby utrzymać się w posiadaniu rzeczy – wzór „Kradzież rozbójnicza” (art. 281 k.k.).','Gdy pokrzywdzony doznał obrażeń ponad 7 dni – rozważ art. 157 § 1 k.k. w zw. z art. 11 § 2 k.k.']}}});
+add({id:'krr',t:'Kradzież rozbójnicza',s:'przemoc bezpośrednio po kradzieży, żeby utrzymać rzecz (np. w sklepie)',g:'Mienie',art:[['kk','281']],
+ kw:'ochroniarz ochrona sklepu odepchnal popchnal pracownika sklepu po kradziezy uciekajac szarpal zatrzymywal uderzyl ochroniarza',
+ f:[...BASE,'przedmiot','kwota','opisP'],
+ x:{opisP:{l:'Przemoc lub groźba wobec kogo i jaka',ph:'odepchnął pracownika ochrony Jana Nowaka, który próbował go zatrzymać'}},
+ gen(v){const P=vic(v);
+  return{opis:`${headP(v)}po dokonaniu kradzieży ${has(v.przedmiot)?v.przedmiot.trim():'…'} o wartości ${zl(v.kwota)} na szkodę ${P.G}, w celu utrzymania się w posiadaniu zabranej rzeczy, bezpośrednio po dokonaniu kradzieży ${V(v,'użył','użyła')} przemocy w ten sposób, że ${has(v.opisP)?v.opisP.trim():'…'}`,q:Q('281'),typ:'przestępstwo',tryb:'z urzędu',
+   n:['Art. 281 k.k. obejmuje także kradzież rzeczy o wartości do 800 zł – liczy się użycie przemocy lub groźby bezpośrednio po kradzieży, w celu utrzymania rzeczy.','Przemoc użyta przed zaborem lub w trakcie – rozbój (art. 280 k.k.).']}}});
+add({id:'prz',t:'Przywłaszczenie',s:'cudza, powierzona lub znaleziona rzecz – do 800 zł wykroczenie',g:'Mienie',art:[['kk','284'],['kw','119'],['kk','294']],
+ kw:'przywlaszczyl przywlaszczenie nie oddal nie zwrocil powierzon pozyczyl wypozyczon znalazl znaleziony zatrzymal dla siebie sprzeniewierz',
+ f:[...BASE,'przedmiot','kwota','rodz','mw','najbl'],
+ x:{rodz:{l:'Rodzaj',t:'sel',o:[['c','cudza rzecz ruchoma'],['pow','rzecz powierzona'],['zn','rzecz znaleziona']],d:'pow'}},
+ gen(v){const P=vic(v),x=num(v.kwota);const co=has(v.przedmiot)?v.przedmiot.trim():'…';
+  const pre=v.rodz==='pow'?`powierzone ${V(v,'mu','jej')} przez ${P.G} mienie w postaci: ${co}`:v.rodz==='zn'?`znalezione mienie w postaci: ${co}`:co;
+  const op=`${V(v,'przywłaszczył','przywłaszczyła')} sobie ${pre} o wartości ${zl(v.kwota)}${v.rodz==='pow'?'':' na szkodę '+P.G}${v.rodz==='pow'?', czym '+V(v,'działał','działała')+' na szkodę '+P.G:''}`;
+  if(x!=null&&x<=800)return{opis:`${head(v)}${op}`,q:'art. 119 § 1 k.w.',typ:'wykroczenie',tryb:v.najbl?'na żądanie pokrzywdzonego (art. 119 § 3 k.w.)':'z urzędu (wniosek o ukaranie)',n:['Przywłaszczenie rzeczy o wartości do 800 zł – wykroczenie z art. 119 § 1 k.w.']};
+  const base=v.rodz==='zn'||v.mw?Q('284 § 3'):v.rodz==='pow'?Q('284 § 2'):Q('284 § 1');
+  return{opis:`${head(v)}${op}`,q:join([base,base.includes('§ 3')?'':w294(base,v.kwota)]),typ:'przestępstwo',tryb:v.najbl?'na wniosek pokrzywdzonego (art. 284 § 4 k.k.)':'z urzędu',
+   n:['Rzecz powierzona – art. 284 § 2 k.k.; znaleziona lub wypadek mniejszej wagi – art. 284 § 3 k.k.','Niezawiadomienie o znalezieniu rzeczy w ciągu 2 tygodni – wykroczenie z art. 125 k.w.']}}});
+add({id:'zni',t:'Zniszczenie lub uszkodzenie mienia',s:'samochód, szyba, drzwi, elewacja – do 800 zł wykroczenie',g:'Mienie',art:[['kk','288'],['kw','124'],['kk','294']],
+ kw:'zniszczyl uszkodzil porysowal porysowany wybil szybe przebil opony pomalowal sprayem graffiti kopnal w drzwi rozbil zniszczenie uszkodzenie lusterko',
+ f:[...BASE,'czyn','przedmiot','sposobZ','kwota','mw'],
+ x:{czyn:{l:'Co zrobił',t:'sel',o:[['usz','uszkodził'],['zni','zniszczył'],['niez','uczynił niezdatnym do użytku']],d:'usz'},
+  przedmiot:{l:'Co? (biernik)',ph:'samochód osobowy marki Skoda Octavia o nr rej. KR 12345'},
+  sposobZ:{l:'W jaki sposób (opcjonalnie, „poprzez …”)',ph:'porysowanie powłoki lakierniczej drzwi',opt:1},
+  kwota:{l:'Wysokość szkody (zł)',t:'num',ph:'np. 2500'}},
+ gen(v){const P=vic(v),x=num(v.kwota);
+  const vb={usz:V(v,'uszkodził','uszkodziła'),zni:V(v,'zniszczył','zniszczyła'),niez:V(v,'uczynił niezdatnym do użytku','uczyniła niezdatnym do użytku')}[v.czyn];
+  const op=`${vb} ${has(v.przedmiot)?v.przedmiot.trim():'…'}${has(v.sposobZ)?' poprzez '+v.sposobZ.trim():''}, czym ${V(v,'spowodował','spowodowała')} straty w wysokości ${zl(v.kwota)} na szkodę ${P.G}`;
+  if(x!=null&&x<=800)return{opis:`${head(v)}${op}`,q:'art. 124 § 1 k.w.',typ:'wykroczenie',tryb:'na żądanie pokrzywdzonego (art. 124 § 3 k.w.)',n:['Szkoda do 800 zł – wykroczenie z art. 124 § 1 k.w.','Rzecz o wartości niemajątkowej – art. 126 k.w.']};
+  const base=v.mw?Q('288 § 2'):Q('288 § 1');
+  return{opis:`${head(v)}${op}`,q:join([base,v.mw?'':w294(base,v.kwota)]),typ:'przestępstwo',tryb:'na wniosek pokrzywdzonego (art. 288 § 4 k.k.)',n:['Szkoda ponad 800 zł – przestępstwo z art. 288 § 1 k.k.; ściganie na wniosek pokrzywdzonego.']}}});
+add({id:'pas',t:'Paserstwo',s:'kupno lub ukrycie rzeczy z kradzieży – do 800 zł wykroczenie',g:'Mienie',art:[['kk','291'],['kw','122']],
+ kw:'paser paserstwo kupil kradzion pochodzi z kradziezy ukrywal kradzione przechowywal sprzedawal kradzione',
+ f:[...BASE,'czyn','przedmiot','kwota','mw'],
+ x:{czyn:{l:'Co zrobił',t:'sel',o:[['nab','nabył'],['pom','pomógł w zbyciu'],['prz','przyjął'],['ukr','pomógł w ukryciu']],d:'nab'}},
+ gen(v){const x=num(v.kwota);const vb={nab:V(v,'nabył','nabyła'),pom:V(v,'pomógł w zbyciu','pomogła w zbyciu'),prz:V(v,'przyjął','przyjęła'),ukr:V(v,'pomógł w ukryciu','pomogła w ukryciu')}[v.czyn];
+  const co=has(v.przedmiot)?v.przedmiot.trim():'…';
+  if(x!=null&&x<=800)return{opis:`${head(v)}${vb}, wiedząc o tym, że pochodzi z kradzieży, mienie w postaci: ${co} o wartości ${zl(v.kwota)}`,q:'art. 122 § 1 k.w.',typ:'wykroczenie',tryb:'z urzędu (wniosek o ukaranie)',n:['Wartość do 800 zł – wykroczenie z art. 122 § 1 k.w.; gdy sprawca powinien i mógł przypuszczać – art. 122 § 2 k.w.']};
+  const base=v.mw?Q('291 § 2'):Q('291 § 1');
+  return{opis:`${head(v)}${vb} ${co} o wartości ${zl(v.kwota)}, uzyskany za pomocą czynu zabronionego`,q:join([base,v.mw?'':w294(base,v.kwota)]),typ:'przestępstwo',tryb:'z urzędu',n:['Paserstwo umyślne – art. 291 k.k.; nieumyślne (powinien i mógł przypuszczać) – art. 292 k.k.']}}});
+/* ===== ŻYCIE I ZDROWIE ===== */
+add({id:'usz',t:'Uszkodzenie ciała',s:'obrażenia powyżej 7 dni (§ 1) albo do 7 dni (§ 2)',g:'Życie i zdrowie',art:[['kk','157'],['kk','156']],
+ kw:'pobil uderzyl obrazenia obrazen zlamani zlamal nos rozbil glowe sinia krwiak uszkodzenie ciala rana noz dzgnal kopnal szpital obdukcja dni',
+ f:[...BASE,'sposobU','obr','dni','najbl','wsp'],
+ x:{sposobU:{l:'Jak („w ten sposób, że …”)',ph:'uderzył go kilkakrotnie pięścią w twarz'},
+  obr:{l:'Obrażenia („w postaci …”)',ph:'złamania kości nosa i stłuczenia twarzy'},
+  dni:{l:'Naruszenie czynności narządu ciała',t:'sel',o:[['p7','powyżej 7 dni'],['d7','nie dłużej niż 7 dni']],d:'p7'},
+  wsp:{l:'Osoba najbliższa zamieszkuje wspólnie ze sprawcą',t:'chk',opt:1,show:v=>v.najbl}},
+ gen(v){const P=vic(v);const p7=v.dni==='p7';
+  const op=`${V(v,'spowodował','spowodowała')} u ${P.G} obrażenia ciała w postaci ${has(v.obr)?v.obr.trim():'…'}, które naruszyły czynności narządu ciała na okres ${p7?'powyżej 7 dni':'nie dłuższy niż 7 dni'}, w ten sposób, że ${has(v.sposobU)?v.sposobU.trim():'…'}`;
+  return{opis:`${head(v)}${op}`,q:Q(p7?'157 § 1':'157 § 2'),typ:'przestępstwo',
+   tryb:p7?'z urzędu':(v.najbl&&v.wsp?'z urzędu (osoba najbliższa zamieszkująca wspólnie – art. 157 § 4 k.k.)':'z oskarżenia prywatnego (art. 157 § 4 k.k.)'),
+   n:['Długość naruszenia czynności narządu ciała ustala biegły lub lekarz (obdukcja).','Ciężki uszczerbek (np. utrata wzroku, ciężka choroba, trwałe zeszpecenie) – art. 156 § 1 k.k.','Kilku sprawców bijących pokrzywdzonego – wzór „Udział w pobiciu” (art. 158 k.k.).']}}});
+add({id:'pob',t:'Udział w pobiciu',s:'co najmniej dwóch napastników wobec pokrzywdzonego',g:'Życie i zdrowie',art:[['kk','158'],['kk','157']],
+ kw:'pobicie pobili kilku sprawcow wspolnie z innymi grupa napastnikow kopali bili we dwoch we trzech bojka',
+ f:[...BASE,'wspT','sposobU','zagr','obr','dni'],
+ x:{wspT:{l:'Z kim',ph:'wspólnie z dwoma nieustalonymi mężczyznami',opt:1},
+  sposobU:{l:'Jak („w ten sposób, że …”)',ph:'zadawali mu uderzenia pięściami i kopnięcia po całym ciele'},
+  zagr:{l:'Na co naraził',t:'sel',o:[['157','skutek z art. 157 § 1 k.k.'],['156','skutek z art. 156 § 1 k.k. (ciężki uszczerbek)'],['zycie','utrata życia']],d:'157'},
+  obr:{l:'Obrażenia (opcjonalnie)',ph:'złamania żeber',opt:1},
+  dni:{l:'Obrażenia',t:'sel',o:[['brak','nie opisuję'],['p7','powyżej 7 dni'],['d7','nie dłużej niż 7 dni']],d:'brak'}},
+ gen(v){const P=vic(v);const z={'157':'nastąpienia skutku określonego w art. 157 § 1 k.k.','156':'nastąpienia skutku określonego w art. 156 § 1 k.k.','zycie':'utraty życia'}[v.zagr];
+  let op=`${has(v.wspT)?v.wspT.trim()+', ':''}${V(v,'wziął','wzięła')} udział w pobiciu ${P.G} w ten sposób, że ${has(v.sposobU)?v.sposobU.trim():'…'}, czym ${V(v,'naraził','naraziła')} ${P.A} na bezpośrednie niebezpieczeństwo ${z}`;
+  let q=Q('158 § 1');
+  if(v.dni==='p7'){op+=`, w wyniku czego pokrzywdzon${v.psx==='k'?'a doznała':'y doznał'} obrażeń ciała w postaci ${has(v.obr)?v.obr.trim():'…'}, które naruszyły czynności narządu ciała na okres powyżej 7 dni`;q=`art. 158 § 1 k.k. i art. 157 § 1 k.k. w zw. z art. 11 § 2 k.k.`}
+  if(v.dni==='d7'){op+=`, w wyniku czego pokrzywdzon${v.psx==='k'?'a doznała':'y doznał'} obrażeń ciała w postaci ${has(v.obr)?v.obr.trim():'…'}, które naruszyły czynności narządu ciała na okres nie dłuższy niż 7 dni`;q=`art. 158 § 1 k.k. i art. 157 § 2 k.k. w zw. z art. 11 § 2 k.k.`}
+  return{opis:`${has(v.wspT)?headP(v):head(v)}${op}`,q,typ:'przestępstwo',tryb:'z urzędu',n:['Pobicie wymaga co najmniej dwóch napastników przeciwko pokrzywdzonemu (bójka – co najmniej trzy osoby atakujące się nawzajem).','Ciężki uszczerbek w następstwie pobicia – art. 158 § 2 k.k.; śmierć – art. 158 § 3 k.k.']}}});
+add({id:'nie',t:'Naruszenie nietykalności cielesnej',s:'uderzenie, popchnięcie, spoliczkowanie – bez obrażeń',g:'Życie i zdrowie',art:[['kk','217']],
+ kw:'spoliczkowal popchnal szarpal uderzyl w twarz splunal oplul naruszyl nietykalnosc bez obrazen chwycil za ubranie',
+ f:[...BASE,'sposobU'],
+ x:{sposobU:{l:'Jak („w ten sposób, że …”)',ph:'uderzył go otwartą dłonią w twarz'}},
+ gen(v){const P=vic(v);return{opis:`${head(v)}${V(v,'naruszył','naruszyła')} nietykalność cielesną ${P.G} w ten sposób, że ${has(v.sposobU)?v.sposobU.trim():'…'}`,q:Q('217 § 1'),typ:'przestępstwo',tryb:'z oskarżenia prywatnego (art. 217 § 3 k.k.)',n:['Gdy pokrzywdzony to funkcjonariusz publiczny podczas lub w związku z obowiązkami – wzór „Naruszenie nietykalności funkcjonariusza” (art. 222 k.k.).','Obrażenia – wzór „Uszkodzenie ciała” (art. 157 k.k.).']}}});
+/* ===== WOLNOŚĆ, CZEŚĆ, RODZINA ===== */
+add({id:'gro',t:'Groźby karalne',s:'groźba pozbawienia życia, pobicia, podpalenia…',g:'Wolność i cześć',art:[['kk','190']],
+ kw:'grozil grozba grozby zabije zabic zabiję pozbawienia zycia podpale pobije obawa przestraszyl wystraszona',
+ f:[...BASE,'zakr','tresc'],
+ x:{zakr:{l:'Czym groził',t:'sel',o:[['zyc','pozbawieniem życia'],['zdr','pozbawieniem życia i uszkodzeniem ciała'],['usz','uszkodzeniem ciała'],['pod','podpaleniem'],['mien','zniszczeniem mienia'],['inne','popełnieniem innego przestępstwa']],d:'zyc'},
+  tresc:{l:'Słowa groźby (opcjonalnie)',ph:'zabiję cię',opt:1}},
+ gen(v){const P=vic(v);const z={zyc:'pozbawienia życia',zdr:'pozbawienia życia i uszkodzenia ciała',usz:'uszkodzenia ciała',pod:'podpalenia',mien:'zniszczenia mienia',inne:'popełnienia przestępstwa'}[v.zakr];
+  return{opis:`${head(v)}${V(v,'kierował','kierowała')} wobec ${P.G} groźby ${z}${has(v.tresc)?' słowami: „'+v.tresc.trim()+'”':''}, które wzbudziły u ${P.G} uzasadnioną obawę, że zostaną spełnione`,q:Q('190 § 1'),typ:'przestępstwo',tryb:'na wniosek pokrzywdzonego (art. 190 § 2 k.k.)',n:['Konieczna jest uzasadniona obawa pokrzywdzonego, że groźba zostanie spełniona – zapisz to w protokole przesłuchania.','Groźby w celu zmuszenia do określonego zachowania – art. 191 § 1 k.k.; wobec funkcjonariusza – art. 224 § 2 k.k.']}}});
+add({id:'nek',t:'Uporczywe nękanie (stalking)',s:'telefony, wiadomości, śledzenie, nachodzenie',g:'Wolność i cześć',art:[['kk','190a']],
+ kw:'nekal nekanie nachodzil sledzil wydzwanial wiadomosci smsy sms codziennie uporczywie stalking obserwowal czekal pod domem',
+ f:[...BASE,'formy','skut'],
+ x:{formy:{l:'Formy nękania („w ten sposób, że …”)',ph:'wielokrotnie dzwonił, wysyłał wiadomości SMS i nachodził ją w miejscu zamieszkania'},
+  skut:{l:'Skutek',t:'sel',o:[['zag','poczucie zagrożenia'],['zagudr','poczucie zagrożenia i udręczenia'],['pon','poczucie poniżenia'],['pryw','istotne naruszenie prywatności']],d:'zag'}},
+ gen(v){const P=vic(v);const s={zag:`${V(v,'wzbudził','wzbudziła')} u ${P.G} uzasadnione okolicznościami poczucie zagrożenia`,zagudr:`${V(v,'wzbudził','wzbudziła')} u ${P.G} uzasadnione okolicznościami poczucie zagrożenia i udręczenia`,pon:`${V(v,'wzbudził','wzbudziła')} u ${P.G} uzasadnione okolicznościami poczucie poniżenia`,pryw:`istotnie ${V(v,'naruszył','naruszyła')} ${P.jej} prywatność`}[v.skut];
+  return{opis:`${head(v)}${V(v,'nękał','nękała')} uporczywie ${P.A} w ten sposób, że ${has(v.formy)?v.formy.trim():'…'}, czym ${s}`,q:Q('190a § 1'),typ:'przestępstwo',tryb:'na wniosek pokrzywdzonego (art. 190a § 4 k.k.)',n:['Podaj okres nękania (pola dat od–do) – uporczywość to powtarzalność i dłuższy czas.','Podszywanie się pod inną osobę z użyciem jej wizerunku lub danych – art. 190a § 2 k.k.']}}});
+add({id:'zne',t:'Znęcanie się',s:'nad osobą najbliższą, zależną lub nieporadną',g:'Wolność i cześć',art:[['kk','207']],
+ kw:'znecal znecanie przemoc domowa niebieska karta maz zona konkubin partner awantury wyzywal bil zone bil meza ponizal psychicznie fizycznie regularnie od lat',
+ f:['data','data2','miejsce','sx','nad','fp','formy','rodz'],
+ x:{nad:{l:'Nad kim (narzędnik)',ph:'żoną Anną Kowalską'},
+  fp:{l:'Jak',t:'sel',o:[['fp','fizycznie i psychicznie'],['f','fizycznie'],['p','psychicznie']],d:'fp'},
+  formy:{l:'Na czym polegało („w ten sposób, że …”)',ph:'wszczynał awantury, wyzywał ją słowami powszechnie uznanymi za obelżywe, popychał i uderzał'},
+  rodz:{l:'Pokrzywdzony to',t:'sel',o:[['najbl','osoba najbliższa lub zależna od sprawcy (§ 1)'],['niep','osoba nieporadna ze względu na wiek lub stan (§ 1a)']],d:'najbl'}},
+ gen(v){const fp={fp:'fizycznie i psychicznie',f:'fizycznie',p:'psychicznie'}[v.fp];
+  return{opis:`${head(v)}${V(v,'znęcał się','znęcała się')} ${fp} nad ${has(v.nad)?v.nad.trim():'…'}${v.rodz==='niep'?', osobą nieporadną ze względu na wiek lub stan psychiczny lub fizyczny,':''} w ten sposób, że ${has(v.formy)?v.formy.trim():'…'}`,q:Q(v.rodz==='niep'?'207 § 1a':'207 § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Podaj okres (od–do) – znęcanie to zachowania powtarzające się.','Pamiętaj o procedurze „Niebieskie Karty” i ocenie ryzyka (art. 15a ustawy o Policji).','Szczególne okrucieństwo – art. 207 § 2 k.k.']}}});
+add({id:'zns',t:'Znieważenie',s:'obelżywe słowa wobec innej osoby',g:'Wolność i cześć',art:[['kk','216']],
+ kw:'zniewazyl wyzwal wyzywal obrazil obelzyw wulgarn slowami powszechnie uznanymi za obelzywe',
+ f:[...BASE,'pub'],
+ x:{pub:{l:'Okoliczności',t:'sel',o:[['obec','w obecności pokrzywdzonego'],['pub','publicznie'],['media','za pomocą środków masowego komunikowania (np. internet)']],d:'obec'}},
+ gen(v){const P=vic(v);const o={obec:'w jego obecności',pub:'publicznie',media:'za pomocą środków masowego komunikowania'}[v.pub].replace('jego',P.jej);
+  return{opis:`${head(v)}${V(v,'znieważył','znieważyła')} ${P.A} ${o} słowami powszechnie uznanymi za obelżywe`,q:Q(v.pub==='media'?'216 § 2':'216 § 1'),typ:'przestępstwo',tryb:'z oskarżenia prywatnego (art. 216 § 5 k.k.)',n:['Znieważenie funkcjonariusza – wzór „Znieważenie funkcjonariusza” (art. 226 § 1 k.k., z urzędu).']}}});
+/* ===== FUNKCJONARIUSZ ===== */
+const FUN={fun:{l:'Funkcjonariusz – kogo? (dopełniacz)',ph:'sierż. Jana Nowaka – funkcjonariusza Policji z KPP w …'},fsx:{l:'Funkcjonariusz to',t:'sel',o:[['m','mężczyzna'],['k','kobieta']],d:'m'}};
+const fA=v=>{const g=has(v.fun)?v.fun.trim():'funkcjonariusza Policji';return v.fsx==='k'?accF(g):g};
+const przezN=v=>v.fsx==='k'?'przez nią':'przez niego';
+add({id:'zfn',t:'Znieważenie funkcjonariusza',s:'podczas i w związku z wykonywaniem obowiązków',g:'Funkcjonariusz',art:[['kk','226']],
+ kw:'zniewazyl policjanta zniewazyl funkcjonariusza wyzywal policjant wyzywal funkcjonariuszy wulgarnie do policjantow podczas interwencji',
+ f:['data','godz','miejsce','sx','fun','fsx','slowa'],x:{...FUN,slowa:{l:'Słowa (opcjonalnie)',ph:'',opt:1}},
+ gen(v){return{opis:`${head(v)}${V(v,'znieważył','znieważyła')} ${fA(v)}, podczas i w związku z pełnieniem ${przezN(v)} obowiązków służbowych, słowami powszechnie uznanymi za obelżywe${has(v.slowa)?': „'+v.slowa.trim()+'”':''}`,q:Q('226 § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Znieważenie musi nastąpić podczas i w związku z pełnieniem obowiązków służbowych.','Kilku funkcjonariuszy – wymień wszystkich w opisie.']}}});
+add({id:'nnf',t:'Naruszenie nietykalności funkcjonariusza',s:'uderzenie, kopnięcie, popchnięcie policjanta',g:'Funkcjonariusz',art:[['kk','222']],
+ kw:'uderzyl policjanta kopnal policjanta popchnal policjanta szarpal policjanta naruszyl nietykalnosc funkcjonariusza oplul policjanta',
+ f:['data','godz','miejsce','sx','fun','fsx','sposobU','zagr'],x:{...FUN,sposobU:{l:'Jak („w ten sposób, że …”)',ph:'kopnął go w nogę'},zagr:{l:'Naraził na bezpośrednie niebezpieczeństwo utraty życia lub ciężkiego uszczerbku (§ 1a)',t:'chk',opt:1}},
+ gen(v){return{opis:`${head(v)}${V(v,'naruszył','naruszyła')} nietykalność cielesną ${has(v.fun)?v.fun.trim():'funkcjonariusza Policji'}, podczas i w związku z pełnieniem ${przezN(v)} obowiązków służbowych, w ten sposób, że ${has(v.sposobU)?v.sposobU.trim():'…'}${v.zagr?', czym '+V(v,'naraził','naraziła')+' '+(v.fsx==='k'?'ją':'go')+' na bezpośrednie niebezpieczeństwo utraty życia albo ciężkiego uszczerbku na zdrowiu':''}`,q:Q(v.zagr?'222 § 1a':'222 § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Czynna napaść (wspólnie z inną osobą albo z bronią, nożem, środkiem obezwładniającym) – wzór „Czynna napaść na funkcjonariusza” (art. 223 k.k.).','Często w zbiegu z art. 226 § 1 k.k. – wtedy kwalifikacja „art. 222 § 1 k.k. i art. 226 § 1 k.k. w zw. z art. 11 § 2 k.k.”.']}}});
+add({id:'cnf',t:'Czynna napaść na funkcjonariusza',s:'wspólnie z inną osobą albo z bronią, nożem, gazem',g:'Funkcjonariusz',art:[['kk','223']],
+ kw:'czynna napasc rzucil sie na policjanta z nozem na policjanta wspolnie zaatakowali policjantow gazem w policjanta',
+ f:['data','godz','miejsce','sx','fun','fsx','jak','opisN'],x:{...FUN,jak:{l:'Okoliczność',t:'sel',o:[['wsp','działając wspólnie i w porozumieniu z inną osobą'],['nz','używając noża'],['bron','używając broni palnej'],['obez','używając środka obezwładniającego'],['przed','używając innego niebezpiecznego przedmiotu']],d:'wsp'},opisN:{l:'Na czym polegała napaść („w ten sposób, że …”)',ph:'zadał mu uderzenia pięściami w głowę'}},
+ gen(v){const j={wsp:'działając wspólnie i w porozumieniu z inną osobą',nz:'używając noża',bron:'używając broni palnej',obez:'używając środka obezwładniającego',przed:'używając niebezpiecznego przedmiotu'}[v.jak];
+  return{opis:`${headP(v)}${j}, ${V(v,'dopuścił','dopuściła')} się czynnej napaści na ${fA(v)}, podczas i w związku z pełnieniem ${przezN(v)} obowiązków służbowych, w ten sposób, że ${has(v.opisN)?v.opisN.trim():'…'}`,q:Q('223 § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Ciężki uszczerbek na zdrowiu funkcjonariusza – art. 223 § 2 k.k.']}}});
+/* ===== RUCH DROGOWY ===== */
+add({id:'alk',t:'Jazda po alkoholu lub narkotykach',s:'nietrzeźwość – przestępstwo; stan po użyciu – wykroczenie; rower',g:'Ruch drogowy',art:[['kk','178a'],['kw','87']],
+ kw:'pijany nietrzezw alkomat promil promile mg dm3 dm alkohol kierowal po alkoholu jechal pod wplywem narkotyk amfetamin marihuan stan po uzyciu drager',
+ f:['data','godz','miejsce','sx','poj','pojazd','stan','wynik','jedn','rec'],
+ x:{poj:{l:'Pojazd',t:'sel',o:[['mech','mechaniczny (samochód, motocykl, motorower, hulajnoga elektryczna…)'],['inny','inny niż mechaniczny (rower)']],d:'mech'},
+  pojazd:{l:'Jaki pojazd (biernik)',ph:'samochód osobowy marki Opel Astra o nr rej. KR 12345'},
+  stan:{l:'Stan',t:'sel',o:[['alk','alkohol – według wyniku badania'],['odurz','pod wpływem środka odurzającego']],d:'alk'},
+  wynik:{l:'Wynik badania',t:'num',ph:'np. 0,62',show:v=>v.stan==='alk'},
+  jedn:{l:'Jednostka',t:'sel',o:[['mg','mg/dm³ (wydychane powietrze)'],['pr','‰ (krew)']],d:'mg',show:v=>v.stan==='alk'},
+  rec:{l:'Wcześniej prawomocnie skazany za jazdę w nietrzeźwości albo jazda w okresie zakazu orzeczonego za przestępstwo (art. 178a § 4)',t:'chk',opt:1}},
+ gen(v){const w=num(v.wynik),mg=v.jedn==='mg';const odur=v.stan==='odurz';
+  const nietrz=odur||(w!=null&&(mg?w>0.25:w>0.5));const poUz=!nietrz&&w!=null&&(mg?w>=0.1:w>=0.2);
+  const wynT=odur?'':w!=null?` (wynik badania: ${String(v.wynik).replace('.',',')} ${mg?'mg/dm³ alkoholu w wydychanym powietrzu':'‰ alkoholu we krwi'})`:'';
+  const pj=has(v.pojazd)?v.pojazd.trim():'…';const mech=v.poj==='mech';
+  const stanT=odur?'pod wpływem środka odurzającego':nietrz?'w stanie nietrzeźwości':'w stanie po użyciu alkoholu';
+  const opis=`${DT(v)}${ML(v)} ${V(v,'prowadził','prowadziła')} ${mech?'w ruchu lądowym':'na drodze publicznej'} ${pj}, znajdując się ${stanT}${wynT}`;
+  if(!odur&&w!=null&&!nietrz&&!poUz)return{opis:'Wynik poniżej 0,1 mg/dm³ (0,2 ‰) – brak stanu po użyciu alkoholu w rozumieniu art. 46 ust. 2 ustawy o wychowaniu w trzeźwości.',q:'—',typ:'brak czynu zabronionego',tryb:'—',n:['Kierowca w okresie próbnym lub 17-latek – obowiązuje 0,0 (art. 91 ust. 4 i 5 ustawy o kierujących pojazdami) – to podstawa zatrzymania prawa jazdy, nie wykroczenie z art. 87 k.w.']};
+  if(mech&&nietrz)return{opis,q:Q(v.rec?'178a § 4':'178a § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Nietrzeźwość: ponad 0,5 ‰ we krwi albo ponad 0,25 mg/dm³ w wydychanym powietrzu (art. 115 § 16 k.k.).','Obligatoryjny zakaz prowadzenia pojazdów (art. 42 § 2 k.k.) i świadczenie pieniężne (art. 43a § 2 k.k.); zatrzymanie prawa jazdy (art. 135 ust. 1 pkt 1 lit. a p.r.d.).','Rozważ zabezpieczenie pojazdu – przepadek (art. 44b k.k.) przy wysokich wynikach.']};
+  if(mech&&poUz)return{opis,q:'art. 87 § 1 k.w.',typ:'wykroczenie',tryb:'wniosek o ukaranie do sądu (mandat niedopuszczalny – obligatoryjny zakaz prowadzenia pojazdów, art. 87 § 3 k.w.)',n:['Stan po użyciu: 0,2–0,5 ‰ albo 0,1–0,25 mg/dm³ (art. 46 ust. 2 ustawy o wychowaniu w trzeźwości).']};
+  if(!mech&&nietrz)return{opis,q:'art. 87 § 1a k.w.',typ:'wykroczenie',tryb:'wniosek o ukaranie albo mandat 2500 zł (taryfikator)',n:['Rower lub inny pojazd niemechaniczny w stanie nietrzeźwości – wykroczenie z art. 87 § 1a k.w.']};
+  if(!mech&&poUz)return{opis,q:'art. 87 § 2 k.w.',typ:'wykroczenie',tryb:'wniosek o ukaranie albo mandat 1000 zł (taryfikator)',n:['Rower w stanie po użyciu alkoholu – art. 87 § 2 k.w.']};
+  return{opis,q:'… (wpisz wynik badania)',typ:'—',tryb:'—',n:[]}}});
+add({id:'zak',t:'Jazda mimo zakazu lub cofniętych uprawnień',s:'zakaz sądowy (art. 244), cofnięte uprawnienia (art. 180a)',g:'Ruch drogowy',art:[['kk','244'],['kk','180a']],
+ kw:'zakaz prowadzenia pojazdow sadowy zakaz mimo zakazu cofniete uprawnienia cofnieto prawo jazdy decyzja starosty jechal mimo',
+ f:['data','godz','miejsce','sx','pods','pojazd','orz'],
+ x:{pods:{l:'Podstawa',t:'sel',o:[['244','zakaz prowadzenia pojazdów orzeczony przez sąd'],['180a','decyzja o cofnięciu uprawnień do kierowania']],d:'244'},
+  pojazd:{l:'Jaki pojazd (biernik)',ph:'samochód osobowy marki VW Golf o nr rej. KR 12345'},
+  orz:{l:'Orzeczenie / decyzja (opcjonalnie)',ph:'wyrokiem Sądu Rejonowego w … z dnia … sygn. akt …',opt:1}},
+ gen(v){const pj=has(v.pojazd)?v.pojazd.trim():'…';
+  if(v.pods==='180a')return{opis:`${DT(v)}${ML(v)} na drodze publicznej ${V(v,'prowadził','prowadziła')} pojazd mechaniczny – ${pj}, nie stosując się do decyzji właściwego organu o cofnięciu uprawnienia do kierowania pojazdami${has(v.orz)?' ('+v.orz.trim()+')':''}`,q:Q('180a'),typ:'przestępstwo',tryb:'z urzędu',n:['Brak uprawnień, bez decyzji o cofnięciu – wykroczenie z art. 94 § 1 k.w.']};
+  return{opis:`${DT(v)}${ML(v)} ${V(v,'prowadził','prowadziła')} ${pj}, nie stosując się do orzeczonego ${has(v.orz)?v.orz.trim()+' ':''}zakazu prowadzenia pojazdów`,q:Q('244'),typ:'przestępstwo',tryb:'z urzędu',n:['Sprawdź w KRK i CEPiK okres i zakres zakazu (rodzaj pojazdów).','Jazda w nietrzeźwości w okresie zakazu – dodatkowo art. 178a § 4 k.k.']}}});
+/* ===== NARKOTYKI, DOKUMENTY ===== */
+const NAR={mar:['marihuana (ziele konopi innych niż włókniste)','odurz','marihuany (ziela konopi innych niż włókniste)'],has:['haszysz (żywica konopi)','odurz','haszyszu (żywicy konopi)'],kok:['kokaina','odurz','kokainy'],her:['heroina','odurz','heroiny'],amf:['amfetamina','psych','amfetaminy'],mef:['mefedron','psych','mefedronu'],mdma:['MDMA (ecstasy)','psych','MDMA (ecstasy)'],lsd:['LSD','psych','LSD'],met:['metamfetamina','psych','metamfetaminy']};
+add({id:'nar',t:'Posiadanie narkotyków',s:'art. 62 ustawy o przeciwdziałaniu narkomanii',g:'Narkotyki',art:[],
+ kw:'narkotyk marihuan susz amfetamin mefedron kokain heroin ecstasy mdma lsd haszysz posiadal woreczek strunowy gram tester narkotest skret dilowal',
+ f:['data','godz','miejsce','sx','sub','subx','masa','ilosc'],
+ x:{sub:{l:'Substancja',t:'sel',o:[...Object.entries(NAR).map(([k,v])=>[k,v[0]]),['inne','inna – wpiszę sam']],d:'mar'},
+  subx:{l:'Nazwa i rodzaj (np. „substancje psychotropowe w postaci …”)',ph:'środki odurzające w postaci …',opt:1,show:v=>v.sub==='inne'},
+  masa:{l:'Masa netto (g)',t:'num',ph:'np. 2,5'},
+  ilosc:{l:'Ilość',t:'sel',o:[['zw','zwykła (ust. 1)'],['mw','wypadek mniejszej wagi (ust. 3)'],['zn','znaczna ilość (ust. 2)']],d:'zw'}},
+ gen(v){const s=v.sub==='inne'?(has(v.subx)?v.subx.trim():'…'):(NAR[v.sub][1]==='odurz'?'środki odurzające':'substancje psychotropowe')+' w postaci '+NAR[v.sub][2];
+  const ust={zw:'1',mw:'3',zn:'2'}[v.ilosc];
+  return{opis:`${DT(v)}${ML(v)} ${V(v,'posiadał','posiadała')} wbrew przepisom ustawy ${s} o łącznej masie ${has(v.masa)?String(v.masa).replace('.',','):'…'} g netto${v.ilosc==='zn'?', stanowiące znaczną ilość':''}`,q:`art. 62 ust. ${ust} ${UPN}`,typ:'przestępstwo',tryb:'z urzędu',
+   n:['Zakwalifikowanie substancji (środek odurzający / substancja psychotropowa) potwierdź w załącznikach do ustawy i opinią biegłego.','Nieznaczna ilość na własny użytek – możliwość umorzenia (art. 62a u.p.n.).','Udzielanie lub sprzedaż – art. 58–59 u.p.n.']}}});
+add({id:'dok',t:'Cudzy dokument tożsamości',s:'posługiwanie się, kradzież lub przywłaszczenie dowodu, paszportu',g:'Dokumenty',art:[['kk','275']],
+ kw:'cudzy dowod osobisty cudzym dowodem paszport cudzy dokument posluzyl sie dokumentem innej osoby ukradl dowod przywlaszczyl dowod',
+ f:[...BASE,'czynD','dokT'],
+ x:{czynD:{l:'Co zrobił',t:'sel',o:[['pos','posłużył się'],['kra','ukradł'],['prz','przywłaszczył']],d:'pos'},dokT:{l:'Jaki dokument (narzędnik przy „posłużył się”, inaczej biernik)',ph:'dowodem osobistym seria … nr … wydanym na nazwisko …'}},
+ gen(v){const P=vic(v);const d=has(v.dokT)?v.dokT.trim():'…';
+  const op=v.czynD==='pos'?`${V(v,'posłużył','posłużyła')} się ${d}, stwierdzającym tożsamość innej osoby – ${P.G}`:`${v.czynD==='kra'?V(v,'ukradł','ukradła'):V(v,'przywłaszczył','przywłaszczyła')+' sobie'} ${d}, stwierdzający tożsamość ${P.G}`;
+  return{opis:`${head(v)}${op}`,q:Q('275 § 1'),typ:'przestępstwo',tryb:'z urzędu',n:['Kradzież portfela z dokumentem i pieniędzmi – kumulatywnie: art. 275 § 1 k.k. i art. 278 § 1 k.k. w zw. z art. 11 § 2 k.k. (albo art. 119 § 1 k.w. co do pieniędzy do 800 zł – zbieg z art. 10 k.w.).']}}});
+window.OCZ_T=T;
+
+/* ---------- analiza opisu offline ---------- */
+const MONN=['stycz','lut','mar','kwie','maj','czerw','lip','sierp','wrze','pazdz','listop','grud'];
+const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+function parse(txt){const t=String(txt||''),n=N(t),v={};const now=new Date();
+ let m=/(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4}|\d{2})\b/.exec(t);
+ const ds=[];const reD=/(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4}|\d{2})\b/g;let mm;while((mm=reD.exec(t)))ds.push(iso(mm[3].length===2?'20'+mm[3]:mm[3],+mm[2],+mm[1]));
+ const reW=/(\d{1,2})\s+(stycz\w*|lut\w*|mar\w*|kwie\w*|maj\w*|czerw\w*|lip\w*|sierp\w*|wrze\w*|pa[zź]dz\w*|listop\w*|grud\w*)(?:\s+(\d{4}))?/gi;
+ while((mm=reW.exec(t))){const mi=MONN.findIndex(p=>N(mm[2]).startsWith(p));if(mi>=0)ds.push(iso(mm[3]||now.getFullYear(),mi+1,+mm[1]))}
+ if(/\bwczoraj/.test(n)){const d=new Date(now-864e5);ds.push(iso(d.getFullYear(),d.getMonth()+1,d.getDate()))}
+ if(/\bdzis|\bdzisiaj/.test(n))ds.push(iso(now.getFullYear(),now.getMonth()+1,now.getDate()));
+ if(ds.length){v.data=ds[0];if(ds.length>1&&/\bod\b.*\bdo\b|okres/.test(n))v.data2=ds[ds.length-1]}
+ m=/(?:godz\.?|o godzinie|okolo|około|ok\.)\s*(\d{1,2})[:.](\d{2})/i.exec(t)||/\b(\d{1,2}):(\d{2})\b/.exec(t);if(m)v.godz=String(m[1]).padStart(2,'0')+':'+m[2];
+ m=/(\d[\d\s]*(?:[.,]\d+)?)\s*(tys\.?|tysi[eę]c\w*)?\s*(?:złotych|zlotych|zł|zl|pln)(?![\wąćęłńóśźż])/i.exec(t);if(m){let x=parseFloat(m[1].replace(/\s/g,'').replace(',','.'));if(m[2])x*=1000;v.kwota=String(x)}
+ m=/\b(w|we)\s+((?:[A-ZŁŚŻŹĆŃÓĘĄ][\wąćęłńóśźż-]+)(?:\s+[A-ZŁŚŻŹĆŃÓĘĄ][\wąćęłńóśźż-]+)?)((?:\s*,?\s*(?:przy|na)\s+(?:ul\.|ulicy|al\.|alei|pl\.|placu|os\.)\s*[\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ.\- ]+?\d+[a-z]?(?:\/\d+)?))?/.exec(t);
+ if(m&&!/^(Polsce|Internecie|Sklepie)$/i.test(m[2]))v.miejsce=(m[1]+' '+m[2]+(m[3]||'')).replace(/\s+/g,' ').trim();
+ {const f=/\b(pani|kobieta|kobiecie|emerytka|emerytce|babcia|babci|pokrzywdzona|pokrzywdzonej|zglaszajaca|seniorka|seniorce|zona|zonie|matka|matce|corka|corce|sasiadka|sasiadce|dziewczyna|dziewczynie|partnerka|partnerce|konkubina|konkubinie)\b/.exec(n),mm2=/\b(pan|mezczyzna|emeryt|dziadek|pokrzywdzony|pokrzywdzonego|zglaszajacy|senior|maz|mezowi|ojciec|ojcu|syn|synowi|sasiad|sasiadowi|chlopak|partner|konkubent)\b/.exec(n);if(f&&(!mm2||f.index<mm2.index))v.psx='k';else if(mm2)v.psx='m'}
+ if(/\b(sprawczyni|podejrzana)\b/.test(n)||/\b(ukradla|zabrala|wyrwala|uderzyla|kopnela|grozila|kierowala|prowadzila|jechala|posiadala|zniewazyla|oszukala|zniszczyla|uszkodzila|porysowala|przywlaszczyla|znecala)\b/.test(n))v.sx='k';
+ const port=/(olx|allegro|vinted|marketplace|facebook|instagram|whatsapp|messenger|telegram|otomoto|sprzedajemy|gumtree|tiktok)/i.exec(t);if(port){v.portal=port[1].replace(/^./,c=>c.toUpperCase()).replace('Olx','OLX');v.kanal=/whatsapp|messenger|telegram|facebook|instagram|tiktok/i.test(port[1])?'kom':'portal'}
+ if(!port){if(/telefon|zadzwonil|dzwonil|rozmow\w* telefoniczn/.test(n))v.kanal='tel';else if(/gotowk|przekazal\w* (pieniadze|kwote|\d)|osobisc|odebral\w* pieniadze|kurier/.test(n))v.kanal='os'}
+ if(/blik/.test(n))v.rozp='blik';else if(/gotowk|gotowce|w gotówce|przekazal\w* pieniadze|wydal\w* pieniadze/.test(n))v.rozp='gotowka';else if(/przelew|przelal|przelala/.test(n))v.rozp='przelew';else if(/kryptowalut|bitcoin/.test(n))v.rozp='krypto';
+ if(/wnucz|corka potrzeb|syn potrzeb|wypadek.*(syn|corka|wnuk)/.test(n))v.blad='wnuczek';else if(/policjant|funkcjonariusz|cba|komisarz/.test(n)&&/oszu|pieniadz|zabezpiecz/.test(n))v.blad='policja';else if(/bank|konsultant|bezpieczne konto|doradc/.test(n))v.blad='bank';else if(/inwest|kryptowalut|gield|zysk/.test(n))v.blad='inwest';else if(/pozycz/.test(n))v.blad='pozyczka';else if(/nie (wyslal|przyslal|dostal|otrzymal)|paczk|towar|kupil|zamowil/.test(n))v.blad='towar';
+ m=/(\d+(?:[.,]\d+)?)\s*(mg\/?dm|mg\b|promil|‰)/i.exec(t);if(m){v.wynik=m[1].replace(',','.');v.jedn=/promil|‰/i.test(m[2])?'pr':'mg';v.stan='alk'}
+ if(/rower/.test(n)&&/(alkohol|pijan|nietrzez|promil|mg)/.test(n))v.poj='inny';
+ if(/narkotyk|amfetamin|marihuan|pod wplywem srodk/.test(n)&&/(kierow|jechal|prowadzil)/.test(n)&&!m)v.stan='odurz';
+ m=/(\d+(?:[.,]\d+)?)\s*(g|gram\w*)\b/i.exec(t);if(m)v.masa=m[1].replace(',','.');
+ for(const [k,re] of [['mar',/marihuan|susz|konopi|zielon/],['has',/haszysz/],['kok',/kokain/],['her',/heroin/],['amf',/amfetamin/],['mef',/mefedron|kryszta/],['mdma',/mdma|ecstasy|extasy/],['lsd',/\blsd\b/],['met',/metamfetamin/]])if(re.test(n)){v.sub=k;break}
+ if(/powyzej (7|siedmiu) dni|ponad (7|siedem) dni|zlaman|wstrzas|szpital/.test(n))v.dni='p7';else if(/do (7|siedmiu) dni|ponizej (7|siedmiu) dni|siniak|zadrapan/.test(n))v.dni='d7';
+ if(/\bnozem|\bnoz\b|maczet|siekier|pistolet|bron/.test(n)){const z=/(nożem|nozem|maczetą|siekierą|pistoletem|bronią palną)/i.exec(t);v.narz=z?z[1]:'niebezpiecznym przedmiotem'}
+ if(/zuchwal|wyrwal\w* z rek|wyrwal\w* torebk|z kieszeni|z reki/.test(n))v.rodz='zuch';
+ if(/karte bankomat|karta bankomat|karte platnic/.test(n)&&/ukradl|zabral|kradziez/.test(n))v.rodz='karta';
+ if(/usilowal|probowal|próbował|nie zdazyl|zostal zatrzymany na goracym|nie udalo/.test(n))v.usil=true;
+ if(/\b(zona|maz|matka|ojciec|corka|syn|brat|siostra|konkubin|partner|partnerka|babcia|dziadek|wnuk|wnuczka|tesciow|ziec|synowa)\b/.test(n))v.najbl=/kradz|ukradl|oszuk|przywlaszcz|zniszcz|uszkodz/.test(n)?true:v.najbl;
+ const m2=/(ukradł\w*|zabrał\w*|wyrwał\w*|skradziono|skradzion\w*|przywłaszczył\w*|zniszczył\w*|uszkodził\w*|porysował\w*|kupił\w*|nabył\w*)\s+([^,.;]+?)(?=\s+(?:o wartości|wartości|warty|wart|za kwotę|za\s+\d|na kwotę|na szkodę|i\s)|[,.;]|$)/i.exec(t);
+ if(m2){let w=m2[2].trim();if(v.miejsce)w=w.replace(v.miejsce,'').trim();
+  w=w.replace(/\s+(?:z\s+(?:ręki|reki|kieszeni|torby|samochodu|plecaka)|na ulicy|spod\s+\S+|sprzed\s+\S+|w\s+[A-ZŁŚŻŹĆŃÓĘĄ]\S*).*$/,'');
+  for(let i=0;i<4;i++)w=w.replace(/^(?:(?:w|we|z|ze|na|spod|sprzed|przy|ze\s+sklepu)\s+\S+|mu|jej|im|starszej|starszemu|starszej\s+kobiecie|kobiecie|mężczyźnie|pokrzywdzonemu|pokrzywdzonej|sąsiadowi|sąsiadce)\s+/i,'');
+  w=w.replace(/\s+z\s+(\d[\d\s]*?)\s*(?:zł|złotych)/i,' z pieniędzmi w kwocie $1 zł');
+  if(w&&w.split(/\s+/).length<=7)v.przedmiot=w;
+  if(/zniszczył/i.test(m2[1]))v.czyn='zni';else if(/uszkodził|porysował/i.test(m2[1]))v.czyn='usz'}
+ {const ob=/do\s+(piwnicy|mieszkania|garażu|garazu|altany|sklepu|samochodu|domu|komórki lokatorskiej|komorki|biura|kiosku|pomieszczenia gospodarczego|domku letniskowego)/i.exec(t);if(ob)v.obiekt=ob[1];
+  const wl=[[/wyważ[\wąćęłńóśźż]*\s+(drzwi(?:\s+wejściowe|\s+piwniczne|\s+balkonowe)?|okno|okna)/i,m=>'wyważeniu '+(m[1].startsWith('okn')?'okna':m[1].replace('wejściowe','wejściowych').replace('piwniczne','piwnicznych').replace('balkonowe','balkonowych'))],[/wybi\w*\s+szyb/i,()=>'wybiciu szyby'],[/wyłama\w*\s+(kłódk|zam)/i,m=>/kłódk/i.test(m[1])?'wyłamaniu kłódki':'wyłamaniu zamka'],[/przeci\w*\s+kłódk/i,()=>'przecięciu kłódki'],[/(otworzył|sforsował)\w*\s+(zamek|drzwi)/i,()=>'sforsowaniu zamka']];
+  for(const [re,f] of wl){const x=re.exec(t);if(x){v.wlam=f(x);break}}}
+ {const u=/((?:uderzył|kopnął|popchnął|szarpał|opluł|spoliczkował|dusił|pchnął|ugryzł|zadał)\w*\s+[^,.;]+)/i.exec(t);if(u){let x=u[1].trim().replace(/\s+(policjanta|funkcjonariusza|sąsiada|go)\b/i,' go').replace(/\s+(policjantkę|funkcjonariuszkę|sąsiadkę)\b/i,' ją');v.sposobU=x}}
+{const nd=/nad\s+((?:swoją\s+|swoim\s+)?[\wąćęłńóśźż]+(?:\s+[A-ZŁŚŻŹĆŃÓĘĄ][\wąćęłńóśźż]+){0,2})/.exec(t);if(nd)v.nad=nd[1].replace(/^(swoją|swoim)\s+/,'')}
+ {const z=/(złamani\w*|stłuczeni\w*|wstrząśnieni\w*)\s+([\wąćęłńóśźż]+(?:\s+[\wąćęłńóśźż]+)?)/i.exec(t);if(z)v.obr=z[1].replace(/złamanie|złamaniem/i,'złamania').replace(/stłuczenie/i,'stłuczenia').replace(/wstrząśnienie/i,'wstrząśnienia')+' '+z[2]}
+ {const pj=/(samochodem|samochód|autem|motocyklem|motorowerem|rowerem|hulajnogą|ciągnikiem)(?:\s+(?:osobowym|ciężarowym))?(?:\s+(?:marki\s+)?([A-Z][\w-]+(?:\s+[A-Z0-9][\w-]*)?))?/.exec(t);
+  if(pj){const base={samochodem:'samochód osobowy',samochód:'samochód osobowy',autem:'samochód osobowy',motocyklem:'motocykl',motorowerem:'motorower',rowerem:'rower',hulajnogą:'hulajnogę elektryczną',ciągnikiem:'ciągnik rolniczy'}[pj[1]]||pj[1];v.pojazd=base+(pj[2]?' marki '+pj[2]:'');if(/rowerem/.test(pj[1]))v.poj='inny'}}
+ return v}
+function rank(txt){const n=' '+N(txt).replace(/[^a-z0-9 ]+/g,' ')+' ';const S=T.map(o=>{let s=0;o.kw.split(/\s+/).forEach(k=>{if(k&&n.includes(' '+k))s+=k.length>5?2:1});return{o,s}});
+ const p=parse(txt),x=num(p.kwota);
+ S.forEach(r=>{const id=r.o.id;
+  if(id==='alk'&&(p.wynik||p.stan))r.s+=6;
+  if(id==='nar'&&p.sub&&!/(kierow|jechal|prowadzil)/.test(n))r.s+=4;
+  if(id==='oszk'&&/(zalogowal|przelew bez|nie zlecal|nie wykonywal|bez mojej wiedzy|bez jego wiedzy|bez jej wiedzy|anydesk|pulpit)/.test(n))r.s+=5;
+  if(id==='osz'&&p.blad)r.s+=4;
+  if(id==='osz'&&/podal\w* sie za|podajac\w* sie za/.test(n))r.s+=4;
+  if(id==='roz'&&p.narz&&/(zabral|ukradl|wyrwal|zazadal)/.test(n))r.s+=4;
+  if(id==='wla'&&/(wlam|wywaz|wybil|wylamal)/.test(n))r.s+=4;
+  if(id==='kra'&&/(wlam|wywaz)/.test(n))r.s-=2;
+  if((id==='nnf'||id==='zfn'||id==='cnf')&&(!/(policj|funkcjonariusz|straznik|ratownik|sierz|asp|post\.)/.test(n)||/podal\w* sie za|podajac\w* sie za|udawal|oszu|pieniadz|zabezpiecz/.test(n)))r.s=0;
+  if(id==='nnf'&&!/(uderzyl|kopnal|popchnal|szarpal|oplul|naruszyl|dusil|ugryzl|pchnal)/.test(n))r.s=Math.min(r.s,1);
+  if(id==='zfn'&&!/(zniewaz|wyzyw|wyzwal|obraz|wulgar|przeklin)/.test(n))r.s=Math.min(r.s,1);
+  if(id==='cnf'&&!/(napas|zaatakow|rzucil sie|nozem|noz\b|gazem|wspolnie)/.test(n))r.s=Math.min(r.s,1);
+  if(id==='zni'&&/(porysow|zniszcz|uszkodz|wybil szyb|przebil|pomalow|graffiti|rozbil)/.test(n))r.s+=4;
+  if(id==='prz'&&/(porysow|zniszcz|uszkodz)/.test(n))r.s-=2;
+  if(id==='zne'&&/(od lat|od miesiecy|regularnie|ciagle|codziennie|wielokrotnie|niebieska karta)/.test(n))r.s+=3;
+  if(id==='usz'&&p.dni)r.s+=2;
+ });
+ return{list:S.filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,4),p}}
+window.OCZ_parse=parse;window.OCZ_rank=rank;
+
+/* ---------- AI (opcjonalnie) ---------- */
+let AI=LS.get('tf-ai',null);
+async function aiCfg(){for(const b of [(window.GHraw||'https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/')+'ai.json?t='+Date.now(),'ai.json']){try{const r=await fetch(b,{cache:'no-store'});if(r.ok){const j=await r.json();AI=j;LS.set('tf-ai',j);return j}}catch(e){}}return AI}
+const mask=t=>String(t).replace(/\b\d{11}\b/g,'[PESEL]').replace(/\b[A-Z]{3}\s?\d{6}\b/g,'[nr dokumentu]').replace(/(\+48[\s-]?)?\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b/g,'[telefon]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[e-mail]');
+async function aiAsk(txt){if(!AI||!AI.wlaczone||!AI.url)return null;
+ const sch=T.map(o=>({id:o.id,nazwa:o.t,opis:o.s,pola:o.f.filter(k=>!['data','data2','godz','miejsce','sx','pg','psx'].includes(k)).map(k=>{const d=(o.x&&o.x[k])||F[k];return{k,opis:d.l,opcje:d.o?d.o.map(x=>x[0]):undefined}})}));
+ const c=new AbortController();const to=setTimeout(()=>c.abort(),25000);
+ try{const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({opis:mask(txt),wzory:sch,dzis:new Date().toISOString().slice(0,10)}),signal:c.signal});clearTimeout(to);
+  if(!r.ok)return{err:'Serwer AI odpowiedział błędem ('+r.status+').'};const j=await r.json();return j}catch(e){clearTimeout(to);return{err:'Brak połączenia z AI – użyto analizy w telefonie.'}}}
+function aiApply(j){/* walidacja: tylko znane wzory i pola */
+ const out=[];for(const c of (j&&Array.isArray(j.czyny)?j.czyny:[]).slice(0,4)){const o=T.find(x=>x.id===c.id);if(!o)continue;const v={};
+  for(const [k,val] of Object.entries(c.pola||{})){if(!o.f.includes(k))continue;const d=(o.x&&o.x[k])||F[k];if(!d)continue;
+   if(d.t==='chk')v[k]=!!val;else if(d.t==='sel'){if(d.o.some(x=>x[0]===String(val)))v[k]=String(val)}else if(d.t==='date'){if(/^\d{4}-\d{2}-\d{2}$/.test(val))v[k]=val}else if(d.t==='num'){const x=num(val);if(x!=null)v[k]=String(x)}else if(d.t==='time'){if(/^\d{1,2}:\d{2}$/.test(val))v[k]=val}else if(typeof val==='string')v[k]=val.slice(0,300)}
+  out.push({o,v,uw:typeof c.uwagi==='string'?c.uwagi.slice(0,500):''})}
+ return out}
+
+/* ---------- UI ---------- */
+let ST=LS.get('tf-ocz',{txt:'',sel:null,v:{},cands:[]});
+const save=()=>LS.set('tf-ocz',ST);
+const KNOWN=['zne','alk','zak','nar','zfn','nnf','cnf','zns','gro','nek','usz','pob','nie','dok','pas','prz'];
+const defs=o=>{const v={};o.f.forEach(k=>{const d=(o.x&&o.x[k])||F[k];if(d&&d.d!=null)v[k]=d.d});if(o.f.includes('sx')&&KNOWN.includes(o.id))v.sx='m';return v};
+function field(o,k,v){const d=(o.x&&o.x[k])||F[k];if(!d)return'';if(d.show&&!d.show(v))return'';const val=v[k];const id='oz_'+k;
+ if(d.t==='chk')return`<label class="krchk"><input type="checkbox" data-oz="${k}"${val?' checked':''}> ${E(d.l)}</label>`;
+ if(d.t==='sel')return`<label class="ozf"><span>${E(d.l)}</span><select data-oz="${k}">${d.o.map(([a,b])=>`<option value="${E(a)}"${String(val)===a?' selected':''}>${E(b)}</option>`).join('')}</select></label>`;
+ const ty=d.t==='date'?'date':d.t==='time'?'time':d.t==='num'?'text':'text';
+ return`<label class="ozf${d.opt?' opt':''}"><span>${E(d.l)}</span><input type="${ty}"${d.t==='num'?' inputmode="decimal"':''} data-oz="${k}" value="${E(val==null?'':val)}" placeholder="${E(d.ph||'')}"></label>`}
+function result(){const o=T.find(x=>x.id===ST.sel);if(!o)return'';let r;try{r=o.gen(ST.v)}catch(e){r={opis:'Uzupełnij pola.',q:'…',typ:'',tryb:'',n:[]}}
+ const full=`${r.opis}${r.q&&r.q!=='—'&&!/^…/.test(r.q)?`, tj. o ${r.typ==='wykroczenie'?'wykroczenie':'przestępstwo'} z ${r.q}`:''}`;
+ const hd=LS.get('tf-ozh','brak'),fem=ST.v.sx==='k';const H={brak:'',pod:(fem?'jest podejrzana':'jest podejrzany')+' o to, że ',osk:(fem?'oskarżona':'oskarżony')+' o to, że ',obw:(fem?'obwiniona':'obwiniony')+' o to, że '}[hd]||'';
+ const fullH=H+full;ST.out=fullH;
+ return`<div class="ozr"><div class="ozt"><span class="ozb ${r.typ==='wykroczenie'?'w':r.typ==='przestępstwo'?'p':''}">${E(r.typ||'')}</span><b>${E(o.t)}</b></div>
+ <label class="ozf"><span>Nagłówek</span><select id="ozH"><option value="brak"${hd==='brak'?' selected':''}>bez nagłówka</option><option value="pod"${hd==='pod'?' selected':''}>„jest podejrzany o to, że”</option><option value="osk"${hd==='osk'?' selected':''}>„oskarżony o to, że”</option><option value="obw"${hd==='obw'?' selected':''}>„obwiniony o to, że” (wykroczenie)</option></select></label>
+ <label class="ozf"><span>Opis czynu z kwalifikacją (możesz poprawić)</span><textarea id="ozOut" rows="7">${E(fullH)}</textarea></label>
+ <div class="kqv" style="margin-top:8px"><b>Kwalifikacja:</b> ${E(r.q)}</div>
+ <p class="ozm"><b>Tryb ścigania:</b> ${E(r.tryb||'—')}</p>
+ ${r.n&&r.n.length?`<ul class="ozn">${r.n.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}
+ <div class="btns"><button class="pri" id="ozCopy">Kopiuj opis czynu</button><button data-gotoart="${o.art.length?o.art[0][0]+':'+o.art[0][1]:'kk:'}">Inny paragraf / artykuł ›</button><button id="ozCopyQ">Kopiuj samą kwalifikację</button>${o.art.length?o.art.map(([c,a])=>`<button data-ozart="${c}:${a}">Art. ${a} ${c==='kk'?'k.k.':'k.w.'} ›</button>`).join(''):''}</div>
+ <p class="note" style="padding:8px 0 0">Propozycja przygotowana na podstawie Twojego opisu i aktualnych przepisów (stan prawny 20.12.2026). Sprawdź z materiałem dowodowym – ostateczna kwalifikacja należy do prowadzącego postępowanie i prokuratora.</p>${AI&&AI.zgloszenia?`<a class="kl" href="mailto:${E(AI.zgloszenia)}?subject=${encodeURIComponent('Taryfikator – opis czynu – zgłoszenie')}&body=${encodeURIComponent('Wzór: '+o.t+'\n\nWynik:\n'+full)}">Zgłoś błędny wynik ›</a>`:''}</div>`}
+let MODE=LS.get('tf-ozmode','opis');
+function artSug(txt){const n=' '+N(txt).replace(/[^a-z0-9 ]+/g,' ')+' ';const ws=n.trim().split(/\s+/).filter(w=>w.length>4&&!/^(ktory|ktora|ktore|przez|bardzo|zeby|jego|jej|sprawca|pokrzywdzon|dniu|godz)/.test(w)).map(w=>w.slice(0,Math.max(4,w.length-3)));
+ const L=[];const K=(window.OGEN&&window.__KJ)||null;(window.TFX&&TFX.KWA||[]).forEach(a=>L.push(['kw',a[0],a[2]+' '+(a[3]||'')]));if(window.__KJ)window.__KJ.kk.filter(a=>parseInt(a[0])>=117).forEach(a=>L.push(['kk',a[0],a[2]]));
+ const R=L.map(([c,a,t])=>{const m=' '+N(t).replace(/[^a-z0-9]+/g,' ')+' ';let s=0;ws.forEach(w=>{if(m.includes(' '+w))s++});return{c,a,t,s}}).filter(r=>r.s>=2).sort((a,b)=>b.s-a.s).slice(0,6);
+ return R.length?'<h3 class="krq">Mogą pasować</h3><div class="ozc">'+R.map(r=>`<button data-gotoart="${r.c}:${E(r.a)}"><b>art. ${E(r.a)} ${r.c==='kk'?'k.k.':'k.w.'}</b><small>${E(r.t.replace(/^Art\.\s*\S+\s*/,'').slice(0,130))}…</small></button>`).join('')+'</div>':''}
+function render(){const B=$('ozB');if(!B)return;
+ const tabs=`<div class="seg ozmode" role="tablist"><button data-ozmode="opis" aria-pressed="${MODE==='opis'}">Opis sytuacji</button><button data-ozmode="art" aria-pressed="${MODE==='art'}">Dowolny artykuł k.k. / k.w.</button></div>`;
+ if(MODE==='art'){B.innerHTML=tabs+'<div id="ogB"></div>';window.ogenShow&&ogenShow();return}
+ const o=T.find(x=>x.id===ST.sel);
+ const cands=ST.cands||[];
+ B.innerHTML=tabs+`<label class="ozf"><span>Opisz sytuację swoimi słowami</span><textarea id="ozTxt" rows="5" placeholder="np. 12.12.2026 w Krakowie mężczyzna kupił telefon na OLX za 1500 zł, zapłacił BLIKIEM, telefonu nie dostał, sprzedawca nie odpowiada">${E(ST.txt||'')}</textarea></label>
+ <p class="ozw">Nie wpisuj PESEL-i, numerów dokumentów ani telefonów. Nazwiska możesz dodać później w polach.</p>
+ <div class="btns"><button class="pri" id="ozGo">Przeanalizuj</button>${AI&&AI.wlaczone&&AI.url?'<button id="ozAI">Przeanalizuj z AI</button>':''}<button id="ozClr">Wyczyść</button></div>
+ <div id="ozMsg"></div>
+ ${cands.length?`<h3 class="krq">Pasujące czyny</h3><div class="ozc">${cands.map(c=>{const t=T.find(x=>x.id===c);return t?`<button data-ozsel="${c}" aria-pressed="${ST.sel===c}"><b>${E(t.t)}</b><small>${E(t.s)}</small></button>`:''}).join('')}</div>`:''}
+ <details class="krd"${cands.length?'':' open'}><summary>Wszystkie wzory (${T.length})</summary><div class="ozall">${[...new Set(T.map(t=>t.g))].map(g=>`<h4>${E(g)}</h4>`+T.filter(t=>t.g===g).map(t=>`<button data-ozsel="${t.id}" aria-pressed="${ST.sel===t.id}">${E(t.t)}</button>`).join('')).join('')}</div></details>
+ ${o?`<div id="ozR">${result()}</div><h3 class="krq">Uzupełnij lub popraw dane – ${E(o.t)}</h3><div class="ozform">${o.f.map(k=>field(o,k,ST.v)).join('')}</div>`:''}`;
+ save()}
+function pick(id,v){const o=T.find(x=>x.id===id);if(!o)return;ST.sel=id;const p=v||parse(ST.txt);ST.v={...defs(o)};o.f.forEach(k=>{if(p[k]!=null)ST.v[k]=p[k]});
+ // pokrzywdzona – domyślny opis
+ render();const f=document.getElementById('ozR');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
+function upd(){const R=$('ozR');if(R)R.innerHTML=result();save()}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.closest('#v-ocz')||t.closest('#ogB'))return;let b;
+ if(b=t.closest('[data-ozmode]')){MODE=b.dataset.ozmode;LS.set('tf-ozmode',MODE);render();return}
+ if(b=t.closest('[data-gotoart]')){const [c,a]=b.dataset.gotoart.split(':');MODE='art';LS.set('tf-ozmode',MODE);window.ogenSet&&ogenSet({code:c,art:a,data:ST.v.data||'',data2:ST.v.data2||'',godz:ST.v.godz||'',miejsce:ST.v.miejsce||'',sx:ST.v.sx||'m'});render();return}
+ if(t.closest('#ozGo')){ST.txt=$('ozTxt').value;const r=rank(ST.txt);ST.cands=r.list.map(x=>x.o.id);ST.ai=null;
+  if(!r.list.length){ST.sel=null;render();$('ozMsg').innerHTML='<p class="hint">Nie ma gotowego wzoru dla tego opisu. Wybierz wzór z listy albo przejdź do zakładki „Dowolny artykuł k.k. / k.w.” – zbudujesz zarzut z każdego przepisu.</p>'+artSug(ST.txt);return}
+  pick(r.list[0].o.id,r.p);if(r.list[0].s<4){window.OGEN&&OGEN.load().then(()=>{const M=$('ozMsg');if(M)M.innerHTML='<p class="hint">Dopasowanie jest słabe – sprawdź też artykuły poniżej albo zakładkę „Dowolny artykuł”.</p>'+artSug(ST.txt)})}return}
+ if(t.closest('#ozAI')){ST.txt=$('ozTxt').value;$('ozMsg').innerHTML='<p class="hint">Analizuję z AI…</p>';const j=await aiAsk(ST.txt);
+  if(!j||j.err){const r=rank(ST.txt);ST.cands=r.list.map(x=>x.o.id);if(r.list.length)pick(r.list[0].o.id,r.p);else render();$('ozMsg').innerHTML=`<p class="hint">${E((j&&j.err)||'AI niedostępna')} Użyto analizy w telefonie.</p>`;return}
+  const L=aiApply(j);if(!L.length){$('ozMsg').innerHTML='<p class="hint">AI nie dopasowała żadnego wzoru – wybierz z listy.</p>';return}
+  ST.cands=L.map(x=>x.o.id);const p=parse(ST.txt);pick(L[0].o.id,{...p,...L[0].v});ST.aiv=L;$('ozMsg').innerHTML=L[0].uw?`<p class="hint"><b>Uwagi AI:</b> ${E(L[0].uw)}</p>`:'';return}
+ if(t.closest('#ozClr')){ST={txt:'',sel:null,v:{},cands:[]};render();return}
+ if(b=t.closest('[data-ozsel]')){const id=b.dataset.ozsel;const a=(ST.aiv||[]).find(x=>x.o.id===id);pick(id,a?{...parse(ST.txt),...a.v}:null);return}
+ if(t.closest('#ozCopy')||t.closest('#ozCopyQ')){const o=T.find(x=>x.id===ST.sel);const r=o.gen(ST.v);const txt=t.closest('#ozCopy')?$('ozOut').value:r.q;const bt=t.closest('button');try{await navigator.clipboard.writeText(txt);bt.textContent='Skopiowano ✓'}catch(_){$('ozOut').select();bt.textContent='Zaznaczono – skopiuj'}return}
+ if(b=t.closest('[data-ozart]')){const [c,a]=b.dataset.ozart.split(':');if(c==='kw'){location.hash='kw';setTimeout(()=>{const q=$('kwQ');if(q){q.value='art. '+a;q.dispatchEvent(new Event('input',{bubbles:true}))}},150)}else{location.hash='kk';setTimeout(()=>{const k=document.querySelector('#dcKS button[data-k="kk"]');if(k)k.click();const q=$('dcKQ');if(q){q.value='art. '+a;q.dispatchEvent(new Event('input',{bubbles:true}))}},150)}return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#v-ocz')||t.closest('#ogB'))return;
+ if(t.id==='ozH'){LS.set('tf-ozh',t.value);upd();return}
+ if(t.id==='ozTxt'){ST.txt=t.value;save();return}
+ if(t.dataset&&t.dataset.oz){const k=t.dataset.oz;ST.v[k]=t.type==='checkbox'?t.checked:t.value;
+  const o=T.find(x=>x.id===ST.sel);const d=(o.x&&o.x[k])||F[k];
+  const dep=o.f.some(f=>{const dd=(o.x&&o.x[f])||F[f];return dd&&dd.show});
+  if((d.t==='sel'||d.t==='chk')&&dep){const y=scrollY;render();scrollTo(0,y)}else upd()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.closest&&t.closest('#v-ocz')&&!t.closest('#ogB')&&t.id!=='ozH'&&t.dataset&&t.dataset.oz&&(t.type==='checkbox'||t.tagName==='SELECT')){t.dispatchEvent(new Event('input',{bubbles:true}))}});
+window.oczShow=()=>{window.OGEN&&OGEN.load();render();aiCfg().then(()=>{if(document.querySelector('#v-ocz.on'))render()})};
+aiCfg();
+if(document.querySelector('#v-ocz.on'))window.oczShow();
+})();
+
+</script>
+<script>
+/* ===== Zarzut z dowolnego artykułu k.k. / k.w. ===== */
+(function(){
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+/* czas teraźniejszy z ustawy → czas przeszły w zarzucie (forma dokonana tam, gdzie tak się pisze w zarzutach i wyrokach) */
+const VB={zeznaje:'zeznał',darowuje:'darował',obciąża:'obciążył',odstępuje:'odstąpił',orze:'zaorał',poddaje:'poddał',poświadcza:'poświadczył',rozkopuje:'rozkopał',styka:'stykał',wypasa:'wypasał',wyprzedza:'wyprzedził',wyłącza:'wyłączył',wzbrania:'wzbraniał',włóczy:'włóczył',zbiera:'zebrał',zawiadomi:'zawiadomił',powróci:'powrócił',wskaże:'wskazał',kopie:'kopał',zabiera:'zabrał',kradnie:'ukradł',niszczy:'zniszczył',uszkadza:'uszkodził',narusza:'naruszył',znieważa:'znieważył',doprowadza:'doprowadził',przywłaszcza:'przywłaszczył',powoduje:'spowodował',grozi:'groził',posiada:'posiadał',prowadzi:'prowadził',znęca:'znęcał',udziela:'udzielił',nabywa:'nabył',przyjmuje:'przyjął',zabija:'zabił',uderza:'uderzył',wdziera:'wdarł',zmusza:'zmusił',porzuca:'porzucił',pozbawia:'pozbawił',używa:'użył',usuwa:'usunął',umieszcza:'umieścił',wprowadza:'wprowadził',wyłudza:'wyłudził',zbywa:'zbył',podrabia:'podrobił',przerabia:'przerobił',rozpowszechnia:'rozpowszechnił',ujawnia:'ujawnił',utrudnia:'utrudnił',udaremnia:'udaremnił',zataja:'zataił',zawiadamia:'zawiadomił',składa:'złożył',sporządza:'sporządził',wystawia:'wystawił',nakłania:'nakłonił',naraża:'naraził',ogranicza:'ograniczył',obraża:'obraził',poniża:'poniżył',pomawia:'pomówił',sprowadza:'sprowadził',stwarza:'stworzył',czyni:'uczynił',odmawia:'odmówił',wywołuje:'wywołał',zakłóca:'zakłócił',zanieczyszcza:'zanieczyścił',zaśmieca:'zaśmiecił',rzuca:'rzucił',dopuszcza:'dopuścił',stosuje:'zastosował',uchyla:'uchylił',zachowuje:'zachował',przestrzega:'przestrzegał',dopełnia:'dopełnił',przekracza:'przekroczył',posługuje:'posłużył',dokonuje:'dokonał',organizuje:'zorganizował',bierze:'wziął',wykonuje:'wykonał',produkuje:'wyprodukował',wytwarza:'wytworzył',przechowuje:'przechowywał',utrwala:'utrwalił',żąda:'zażądał',wyraża:'wyraził',zatrudnia:'zatrudnił',tamuje:'tamował',opuszcza:'opuścił',przeszkadza:'przeszkadzał',obcuje:'obcował',zaniechał:'zaniechał',działa:'działał',przejeżdża:'przejechał',sprawuje:'sprawował',wszczyna:'wszczął',zgłasza:'zgłosił',nie:'nie',oddaje:'oddał',gromadzi:'zgromadził',udostępnia:'udostępnił',uzbraja:'uzbroił',czerpie:'czerpał',zawiera:'zawarł',rozpija:'rozpijał',uwalnia:'uwolnił',ograbia:'ograbił',wypełnia:'wypełnił',przerywa:'przerwał',wyrządza:'wyrządził',zmienia:'zmienił',zleca:'zlecił',puszcza:'puścił',zużywa:'zużył',wykracza:'wykroczył',kąpie:'kąpał',żebrze:'żebrał',ustanawia:'ustanowił',porucza:'poruczył',wypala:'wypalił',zostawia:'zostawił',uniemożliwia:'uniemożliwił',szczuje:'szczuł',dostarcza:'dostarczył',przeznacza:'przeznaczył',podaje:'podał',wybiera:'wybrał',pasie:'pasł',zaorywa:'zaorał',skłania:'skłonił',zdziera:'zdarł',wywozi:'wywiózł',wywiesza:'wywiesił',wyrzuca:'wyrzucił',wyrabia:'wyrobił',wykorzystuje:'wykorzystał',ułatwia:'ułatwił',użycza:'użyczył',użytkuje:'użytkował',uzyskuje:'uzyskał',uzależnia:'uzależnił',utrzymuje:'utrzymywał',ustępuje:'ustąpił',ustawia:'ustawił',usiłuje:'usiłował',uszczupla:'uszczuplił',zabezpiecza:'zabezpieczył',zasadza:'zasadził',zatrzymuje:'zatrzymał',zmierza:'zmierzał',świadczy:'świadczył',ściga:'ścigał',trudni:'trudnił',tłumaczy:'przetłumaczył',spełnia:'spełnił',rozgłasza:'rozgłosił',przysposabia:'przysposobił',przewodniczy:'przewodniczył',przetrzymuje:'przetrzymywał',przesyła:'przesłał',przepędza:'przepędził',przeprowadza:'przeprowadził',przenosi:'przeniósł',przemilcza:'przemilczał',przekazuje:'przekazał',przegania:'przegonił',przedstawia:'przedstawił',prezentuje:'zaprezentował',pozyskuje:'pozyskał',pozostawia:'pozostawił',powstrzymuje:'powstrzymał',powiększa:'powiększył',powiadamia:'powiadomił',poszukuje:'poszukiwał',porusza:'poruszał',popełnia:'popełnił',pomaga:'pomógł',pochwala:'pochwalał',podporządkowuje:'podporządkował',podejmuje:'podjął',pobiera:'pobrał',pali:'palił',oznacza:'oznaczył',osadza:'osadził',orzeka:'orzekł',oferuje:'zaoferował',odbywa:'odbywał',obiecuje:'obiecał',nosi:'nosił',nawołuje:'nawoływał',następuje:'nastąpił',karczuje:'wykarczował',kontynuuje:'kontynuował',ingeruje:'ingerował',handluje:'handlował',bronuje:'bronował',wchodzi:'wszedł',ma:'miał',uczestniczy:'uczestniczył',wpływa:'wpłynął',kupuje:'kupił',sprzedaje:'sprzedał',przywozi:'przywiózł',wwozi:'wwiózł',przewozi:'przewiózł',przemyca:'przemycił',wyrabia:'wyrobił',pędzi:'pędził',jedzie:'jechał',kieruje:'kierował',przebywa:'przebywał',wjeżdża:'wjechał',parkuje:'zaparkował',zatrzymuje:'zatrzymał',uprawia:'uprawiał',hoduje:'hodował',werbuje:'zwerbował',ukrywa:'ukrył',pomija:'pominął',fałszuje:'sfałszował',podpala:'podpalił',zakłada:'założył',dręczy:'dręczył',nęka:'nękał',śledzi:'śledził',dzwoni:'dzwonił',pisze:'napisał',fotografuje:'sfotografował',nagrywa:'nagrał',podsłuchuje:'podsłuchiwał',otwiera:'otworzył',przełamuje:'przełamał',omija:'ominął',chwyta:'chwycił',łowi:'łowił',poluje:'polował',strzela:'strzelił',sprzedaje:'sprzedał',reklamuje:'reklamował',nabija:'nabił',wypuszcza:'wypuścił',wysyła:'wysłał',dowozi:'dowiózł',sprawia:'sprawił',zakopuje:'zakopał',wylewa:'wylał',spala:'spalił',przyłącza:'przyłączył',pobudza:'pobudził',wyznacza:'wyznaczył',zaniedbuje:'zaniedbał',zabrania:'zabronił',uprowadza:'uprowadził',zatrzymał:'zatrzymał',zatrzymuje:'zatrzymał',kontaktuje:'kontaktował',zbliża:'zbliżał',przekupuje:'przekupił',wręcza:'wręczył',obejmuje:'objął',ucieka:'uciekł',oddala:'oddalił',przeszukuje:'przeszukał',ćwiczy:'ćwiczył',wiezie:'wiózł',skupuje:'skupował',podżega:'podżegał',namawia:'namówił',wzywa:'wezwał',zapewnia:'zapewnił',demoralizuje:'demoralizował',odbiera:'odebrał',zawłaszcza:'zawłaszczył'};
+const feminine=w=>/ął$/.test(w)?w.replace(/ął$/,'ęła'):/ł$/.test(w)?w+'a':w;
+function past(txt,fem){let first=true;return txt.replace(/[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+/g,w=>{const lw=w.toLowerCase();if(lw==='nie')return w;const p=VB[lw];if(!p)return w;const r=fem?feminine(p):p;return w[0]===w[0].toUpperCase()&&w[0]!==w[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r})}
+/* nie stosuje się → nie zastosował się (forma dokonana z przeczeniem) – zostawiamy niedokonaną dla przeczeń */
+const NEGF={zastosował:'stosował',zachował:'zachował',dopełnił:'dopełnił'};
+function pastNeg(s){return s.replace(/\bnie (zastosował|zastosowała)/g,(m,x)=>'nie '+(x.endsWith('a')?'stosowała':'stosował'))}
+const unknownVerbs=s=>(s.match(/\b[a-ząćęłńóśźż]+(?:uje|a|i|y)\b(?=\s|,|$)/g)||[]).filter(w=>VB[w]&&true).length;
+/* --- teksty kodeksów --- */
+let KJ=null,KP=null;
+const GHB=()=>(window.GHraw||'https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/');
+const loadKK=()=>KP||(KP=(async()=>{for(const b of ['',GHB()]){try{const r=await fetch(b+'kodeksy.json',{cache:'no-cache'});if(r.ok){KJ=await r.json();window.__KJ=KJ;break}}catch(e){}}return KJ})());
+const KWA=()=>(window.TFX&&TFX.KWA)||[];
+function artText(code,a){if(code==='kk'){if(!KJ)return null;const x=KJ.kk.find(r=>r[0]===a);return x?x[2].replace(/^Art\.\s*\S+?\.\s*/,''):null}const x=KWA().find(r=>r[0]===a);return x?x[2]:null}
+function units(t){/* zwraca [{id:'§ 1', pkt:[...]?, t:'…'}] */
+ if(!t)return[];const L=t.split('\n').map(s=>s.trim()).filter(Boolean);const U=[];let cur=null;
+ for(const l of L){const m=/^§\s*(\d+[a-z]*)\.\s*(.*)$/.exec(l);if(m){cur={id:'§ '+m[1],t:m[2],pk:[]};U.push(cur);continue}
+  const p=/^(\d+[a-z]*)\)\s*(.*)$/.exec(l);if(p&&cur){cur.pk.push({id:p[1],t:p[2]});continue}
+  if(p&&!cur){cur={id:'',t:'',pk:[{id:p[1],t:p[2]}]};U.push(cur);continue}
+  if(!cur){cur={id:'',t:l,pk:[]};U.push(cur)}else if(cur.pk.length){cur.pk[cur.pk.length-1].t+=' '+l}else cur.t+=' '+l}
+ return U}
+/* znamiona z jednostki: „Kto … , podlega”, „…, kto …”, „…, który …, podlega” */
+function disp(u,pk,all){let t=u.t;const cut=s=>s.replace(/,?\s*podleg(a|ają)\b[\s\S]*$/,'').replace(/[.;,:\s]+$/,'').trim();
+ let intro=null,m;
+ if((m=/^(?:Kto|kto)\b\s*,?\s*([\s\S]*)$/.exec(t)))intro=m[1];
+ else if((m=/,\s*kto\s+([\s\S]*)$/.exec(t)))intro=m[1];
+ else if((m=/,\s*któr[yaz]\w*\s+([\s\S]*)$/.exec(t)))intro=m[1];
+ if(intro!=null){let d=cut(intro);if(u.pk.length&&pk!=null){const p=u.pk.find(x=>x.id===pk);d=d.replace(/:\s*$/,'').trim();d=(d?d+' ':'')+cut(p?p.t:'')}else if(u.pk.length)d=d.replace(/:\s*$/,'')+' '+u.pk.map(x=>cut(x.t)).join(' lub ');return{d:d.replace(/\s+/g,' ').trim(),own:true}}
+ /* typ kwalifikowany/uprzywilejowany odsyłający do innego § */
+ const ref=/określon\w+ w (§\s*\d+[a-z]*)/.exec(t);const base=ref&&all.find(x=>x.id===ref[1].replace(/\s+/,' '));
+ if(base){const b=disp(base,null,all);return{d:b.d,own:false,extra:cut(t)}}
+ return{d:'',own:false,extra:cut(t)}}
+/* --- UI: tryb „Dowolny artykuł” --- */
+let G={code:'kk',art:'',unit:'',pk:'',sx:'m',data:'',data2:'',godz:'',miejsce:'',okol:'',pg:'',wzw:'',usil:false,ciag:'',kumul:'',naglowek:'brak'};
+try{G={...G,...JSON.parse(localStorage.getItem('tf-ogen')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('tf-ogen',JSON.stringify(G))}catch(e){}};
+const MON=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const fd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} ${MON[+m[2]-1]} ${m[1]} r.`:''};
+const has=v=>v!=null&&String(v).trim()!=='';
+function build(){const t=artText(G.code,G.art);if(!t)return null;const U=units(t);if(!U.length)return null;
+ let u=U.find(x=>x.id===G.unit)||U[0];const D=disp(u,G.pk||null,U);
+ const fem=G.sx==='k';let core=past(D.d,fem);
+ const DT=has(G.data2)&&has(G.data)?`w okresie od ${fd(G.data)} do ${fd(G.data2)}`:has(G.data)?`w dniu ${fd(G.data)}${has(G.godz)?' około godz. '+G.godz:''}`:'w dniu …';
+ const ML=has(G.miejsce)?' '+G.miejsce.trim():' w …';
+ let opis;
+ if(G.usil){opis=`${DT}${ML}${G.ciag==='1'?', działając w krótkich odstępach czasu w wykonaniu z góry powziętego zamiaru,':''} ${fem?'usiłowała':'usiłował'} dokonać czynu polegającego na tym, że ${core||'…'}${has(G.okol)?' '+G.okol.trim():''}${has(G.pg)?' na szkodę '+G.pg.trim():''}, lecz zamierzonego celu nie ${fem?'osiągnęła':'osiągnął'}`}
+ else opis=`${DT}${ML}${G.ciag==='1'?', działając w krótkich odstępach czasu w wykonaniu z góry powziętego zamiaru,':''} ${core||'…'}${has(G.okol)?' '+G.okol.trim():''}${has(G.pg)?(/szkod/.test(G.okol||'')?'':' na szkodę '+G.pg.trim()):''}`;
+ const c=G.code==='kk'?'k.k.':'k.w.';const unitS=(u.id?' '+u.id:'')+(G.pk?' pkt '+G.pk:'');
+ const main=`art. ${G.art}${unitS} ${c}`;
+ const parts=[G.usil?(G.code==='kk'?'art. 13 § 1 k.k.':'art. 11 § 1 k.w.'):'',main];
+ if(has(G.wzw))parts.push(G.wzw.trim().replace(/^w zw\. z\s*/i,''));
+ if(G.ciag==='1'&&G.code==='kk')parts.push('art. 12 § 1 k.k.');if(G.ciag==='2')parts.push('art. 12 § 2 k.k.');
+ let q=parts.filter(Boolean).join(' w zw. z ');if(has(G.kumul))q=q+' i '+G.kumul.trim().replace(/^i\s+/,'')+' w zw. z art. 11 § 2 k.k.';
+ const typ=G.code==='kk'?'przestępstwo':'wykroczenie';
+ const head={brak:'',pod:(fem?'jest podejrzana':'jest podejrzany')+' o to, że ',obw:(fem?'obwiniona':'obwiniony')+' o to, że ',osk:(fem?'oskarżona':'oskarżony')+' o to, że '}[G.naglowek]||'';
+ return{opis,q,typ,full:`${head}${opis}, tj. o ${typ} z ${q}`,U,u,D,unk:/\b(?:[a-ząćęłńóśźż]+(?:uje|a|i|y))\b/.test(core)}}
+function unitLabel(u,U){const D=disp(u,null,U);const s=(u.t||'').slice(0,110);return`${u.id||'cały artykuł'} – ${s}${(u.t||'').length>110?'…':''}`}
+function renderG(){const B=$('ogB');if(!B)return;const t=artText(G.code,G.art);const U=units(t);
+ if(U.length&&!U.find(x=>x.id===G.unit))G.unit=(U.find(x=>/(^|,\s*)kto\b|^Kto\b|któr/.test(x.t))||U[0]).id;
+ const u=U.find(x=>x.id===G.unit);const r=t?build():null;
+ B.innerHTML=`<div class="ozform">
+ <label class="ozf"><span>Kodeks</span><select data-og="code"><option value="kk"${G.code==='kk'?' selected':''}>Kodeks karny – przestępstwo</option><option value="kw"${G.code==='kw'?' selected':''}>Kodeks wykroczeń – wykroczenie</option></select></label>
+ <label class="ozf"><span>Numer artykułu albo słowo</span><input data-og="art" value="${E(G.art)}" placeholder="${G.code==='kk'?'np. 278, 157, 244':'np. 119, 51, 145'}" autocomplete="off"></label>
+ <div id="ogHint" style="grid-column:1/-1"></div>
+ ${U.length?`<label class="ozf" style="grid-column:1/-1"><span>Paragraf / jednostka</span><select data-og="unit">${U.map(x=>`<option value="${E(x.id)}"${x.id===G.unit?' selected':''}>${E(unitLabel(x,U))}</option>`).join('')}</select></label>`:''}
+ ${u&&u.pk.length?`<label class="ozf" style="grid-column:1/-1"><span>Punkt</span><select data-og="pk"><option value="">wszystkie punkty</option>${u.pk.map(p=>`<option value="${E(p.id)}"${p.id===G.pk?' selected':''}>pkt ${E(p.id)} – ${E(p.t.slice(0,90))}</option>`).join('')}</select></label>`:''}
+ <label class="ozf"><span>Data (albo początek okresu)</span><input type="date" data-og="data" value="${E(G.data)}"></label>
+ <label class="ozf opt"><span>Koniec okresu (opcjonalnie)</span><input type="date" data-og="data2" value="${E(G.data2)}"></label>
+ <label class="ozf opt"><span>Godzina (opcjonalnie)</span><input type="time" data-og="godz" value="${E(G.godz)}"></label>
+ <label class="ozf"><span>Miejsce – z przyimkiem</span><input data-og="miejsce" value="${E(G.miejsce)}" placeholder="w Krakowie przy ul. Długiej 5"></label>
+ <label class="ozf"><span>Sprawca (forma czasownika)</span><select data-og="sx"><option value="m"${G.sx==='m'?' selected':''}>mężczyzna</option><option value="k"${G.sx==='k'?' selected':''}>kobieta</option></select></label>
+ <label class="ozf" style="grid-column:1/-1"><span>Okoliczności – dopisz konkrety po znamionach (np. „w postaci telefonu … o wartości 1200 zł”, „w ten sposób, że …”)</span><textarea data-og="okol" rows="3">${E(G.okol)}</textarea></label>
+ <label class="ozf opt"><span>Na szkodę (dopełniacz, opcjonalnie)</span><input data-og="pg" value="${E(G.pg)}" placeholder="Jana Kowalskiego"></label>
+ <label class="ozf opt"><span>W związku z (opcjonalnie)</span><input data-og="wzw" value="${E(G.wzw)}" placeholder="${G.code==='kw'?'art. 45 ust. 1 pkt 1 p.r.d.':'art. 294 § 1 k.k.'}"></label>
+ <label class="ozf opt"><span>Kumulatywnie z (art. 11 § 2 k.k., opcjonalnie)</span><input data-og="kumul" value="${E(G.kumul)}" placeholder="art. 157 § 1 k.k."></label>
+ <label class="ozf"><span>Kilka zachowań</span><select data-og="ciag"><option value=""${!G.ciag?' selected':''}>jeden czyn</option>${G.code==='kk'?`<option value="1"${G.ciag==='1'?' selected':''}>art. 12 § 1 – z góry powzięty zamiar</option><option value="2"${G.ciag==='2'?' selected':''}>art. 12 § 2 – seria wykroczeń przeciwko mieniu</option>`:''}</select></label>
+ <label class="ozf"><span>Nagłówek</span><select data-og="naglowek"><option value="brak"${G.naglowek==='brak'?' selected':''}>bez nagłówka</option><option value="pod"${G.naglowek==='pod'?' selected':''}>„jest podejrzany o to, że”</option><option value="osk"${G.naglowek==='osk'?' selected':''}>„oskarżony o to, że”</option><option value="obw"${G.naglowek==='obw'?' selected':''}>„obwiniony o to, że” (wykroczenie)</option></select></label>
+ <label class="krchk"><input type="checkbox" data-og="usil"${G.usil?' checked':''}> Usiłowanie</label></div>
+ <div id="ogR">${resG(r,t)}</div>`;save()}
+function resG(r,t){if(!G.art)return'<p class="hint">Wpisz numer artykułu, np. 278 – albo słowo, np. „podpalenie”, „łapówka”, „pies”.</p>';
+ if(G.code==='kk'&&!KJ)return'<p class="hint">Wczytuję Kodeks karny…</p>';
+ if(!t)return'<p class="hint">Nie ma takiego artykułu w części szczególnej '+(G.code==='kk'?'k.k.':'k.w.')+' – wybierz z podpowiedzi powyżej.</p>';
+ if(!r)return'';
+ return`<div class="ozr"><div class="ozt"><span class="ozb ${r.typ==='wykroczenie'?'w':'p'}">${r.typ}</span><b>art. ${E(G.art)}${r.u.id?' '+E(r.u.id):''} ${G.code==='kk'?'k.k.':'k.w.'}</b></div>
+ ${r.D.own?'':`<p class="hint" style="margin-bottom:8px">Ta jednostka nie opisuje samodzielnie czynu${r.D.extra?' – dopisz w „Okolicznościach” znamię: „'+E(r.D.extra.slice(0,220))+'”':''}.</p>`}
+ <label class="ozf"><span>Opis czynu z kwalifikacją (możesz poprawić)</span><textarea id="ogOut" rows="7">${E(r.full)}</textarea></label>
+ <div class="kqv"><b>Kwalifikacja:</b> ${E(r.q)}</div>
+ ${r.unk?'<p class="ozm" style="font-size:13.5px;color:var(--mut)">Znamiona przepisano z ustawy i zamieniono na czas przeszły. Sprawdź formę czasowników i dopasuj do stanu faktycznego.</p>':''}
+ <details class="krd"><summary>Treść przepisu</summary><p style="white-space:pre-line;font-size:14.5px;line-height:1.5">${E(t)}</p></details>
+ <div class="btns"><button class="pri" id="ogCopy">Kopiuj opis czynu</button><button id="ogCopyQ">Kopiuj kwalifikację</button></div></div>`}
+function hint(){const H=$('ogHint');if(!H)return;const q=N(G.art).trim();if(!q||/^\d+[a-z]*$/.test(q)){H.innerHTML='';return}
+ const ws=q.split(/\s+/).filter(w=>w.length>2);let L=[];
+ if(G.code==='kk'&&KJ)L=KJ.kk.filter(a=>parseInt(a[0])>=117).map(a=>({a:a[0],t:a[2],h:a[1]}));else if(G.code==='kw')L=KWA().map(a=>({a:a[0],t:a[2],h:a[3]||''}));
+ const R=L.map(x=>{const n=' '+N(x.t+' '+x.h).replace(/[^a-z0-9]+/g,' ')+' ';let s=0;ws.forEach(w=>{const st=w.length>6?w.slice(0,w.length-2):w;if(n.includes(' '+st))s+=2;else if(n.includes(st))s+=1});return{x,s}}).filter(r=>r.s>=ws.length).sort((a,b)=>b.s-a.s).slice(0,8);
+ H.innerHTML=R.length?`<div class="ozc">${R.map(r=>`<button data-ogart="${E(r.x.a)}"><b>art. ${E(r.x.a)} ${G.code==='kk'?'k.k.':'k.w.'}</b><small>${E(r.x.t.replace(/^Art\.\s*\S+\s*/,'').slice(0,140))}…</small></button>`).join('')}</div>`:'<p class="hint">Brak trafień – spróbuj innego słowa.</p>'}
+function upd(){const r=build();const R=$('ogR');if(R)R.innerHTML=resG(r,artText(G.code,G.art));save()}
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#ogB'))return;const k=t.dataset.og;if(!k)return;
+ G[k]=t.type==='checkbox'?t.checked:t.value;
+ if(k==='art'){G.unit='';G.pk='';G.okol='';G.wzw='';G.kumul='';const y=scrollY;renderG();hint();scrollTo(0,y);const i=document.querySelector('[data-og=art]');i.focus();i.setSelectionRange(i.value.length,i.value.length);return}
+ if(['code','unit','pk','ciag'].includes(k)){if(k==='code'){G.unit='';G.pk='';G.ciag=''}if(k==='unit')G.pk='';const y=scrollY;renderG();hint();scrollTo(0,y);return}
+ upd()});
+document.addEventListener('change',e=>{const t=e.target;if(t.closest&&t.closest('#ogB')&&(t.type==='checkbox'||t.tagName==='SELECT')&&t.dataset.og)t.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.closest('#ogB'))return;let b;
+ if(b=t.closest('[data-ogart]')){G.art=b.dataset.ogart;G.unit='';G.pk='';G.okol='';G.wzw='';G.kumul='';renderG();return}
+ if(t.closest('#ogCopy')||t.closest('#ogCopyQ')){const r=build();const txt=t.closest('#ogCopy')?$('ogOut').value:r.q;const bt=t.closest('button');try{await navigator.clipboard.writeText(txt);bt.textContent='Skopiowano ✓'}catch(_){$('ogOut').select();bt.textContent='Zaznaczono – skopiuj'}}});
+window.ogenShow=(pre)=>{if(pre)Object.assign(G,pre);renderG();hint();loadKK().then(()=>{if(document.querySelector('#ogB')){renderG();hint()}})};
+window.ogenSet=(pre)=>{Object.assign(G,{unit:'',pk:''},pre);save()};
+window.OGEN={past,units,disp,build:()=>build(),G:()=>G,load:loadKK};
+})();
+
+</script>
+<script>
+/* Paski systemowe Androida: aplikacja nie może zasłaniać paska stanu ani przycisków nawigacji */
+(function(){
+ var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='android'))return;
+ var R=document.documentElement;
+ function px(v){var d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:'+v;document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();return h}
+ function check(){
+  if(!document.body)return;
+  var t=px('max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))'),b=px('max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px))');
+  // WebView rysuje pod paskami (pełna wysokość ekranu), a nie podaje ich wysokości – zapas awaryjny
+  var full=window.innerHeight>=screen.height-4;
+  if(t<1&&b<1&&full){R.style.setProperty('--sat-fb','28px');R.style.setProperty('--sab-fb','44px')}
+  else{R.style.removeProperty('--sat-fb');R.style.removeProperty('--sab-fb')}
+ }
+ function bars(){try{var SB=C.Plugins&&C.Plugins.SystemBars;if(!SB)return;
+  SB.setStyle({style:'DARK',bar:'StatusBar'});
+  var n=document.querySelector('nav'),bg=n?getComputedStyle(n).backgroundColor:'',m=/(\d+)\D+(\d+)\D+(\d+)/.exec(bg),l=m?(0.299*m[1]+0.587*m[2]+0.114*m[3]):255;
+  SB.setStyle({style:l>140?'LIGHT':'DARK',bar:'NavigationBar'})}catch(e){}}
+ function run(){check();bars()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ setTimeout(run,600);setTimeout(run,2000);
+ window.addEventListener('resize',function(){setTimeout(check,150)});
+ new MutationObserver(function(){setTimeout(bars,50)}).observe(R,{attributes:true,attributeFilter:['class','data-theme','style']});
+})();
 </script>
 </body>
 </html>
