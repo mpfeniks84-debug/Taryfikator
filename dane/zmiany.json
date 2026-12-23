@@ -1,16 +1,25 @@
 {
- "nazwa": "1.5.5",
+ "nazwa": "1.5.7",
  "data": "2026-12-23",
  "wymuszona": false,
  "zmiany": [
-  "Aplikacja dopasowuje się do ekranu telefonu – nie zasłania już paska stanu ani przycisków nawigacji Androida (Wstecz, Ekran główny), np. na Motoroli",
-  "Kliknięcie w logo lub nazwę „Taryfikator” w nagłówku wraca do ekranu głównego",
-  "Nowy ekran powitalny z logo Taryfikatora przy uruchomieniu aplikacji (ok. 2,5 s)",
-  "Nowy druk: Załącznik do protokołu przesłuchania – dane adresowe świadka i pokrzywdzonego po zmianie art. 148a i 191 k.p.k. od 18.12.2026 (wzór pomocniczy)",
-  "Zmiany w przepisach: pojazdy Agencji Frontex (p.r.d. od 23.12.2026) i zapowiedź nowych pouczeń k.p.k. od 1.03.2027",
-  "Kody testerów: wpisany w Ustawieniach → Kod dostępu daje wersję PRO za darmo przez rok"
+  "Nowość: Jazda za granicą (Menu) – 46 państw Europy: obowiązkowe wyposażenie auta, limity prędkości, alkohol, opony zimowe, światła, winiety i opłaty, ubezpieczenie OC (Zielona Karta) i numery alarmowe, ze źródłami (Komisja Europejska, MSZ)",
+  "Jazda za granicą: oznaczone państwa, w których kamizelkę odblaskową musi mieć każda osoba w aucie (m.in. Francja, Włochy, Hiszpania, Słowacja, Słowenia, Węgry) – osobny filtr „Kamizelki dla wszystkich”",
+  "Szybsze sprawdzanie, czy w Sklepie Play jest nowsza wersja – aplikacja sama proponuje aktualizację"
  ],
  "historia": [
+  {
+   "nazwa": "1.5.5",
+   "data": "2026-12-23",
+   "zmiany": [
+    "Aplikacja dopasowuje się do ekranu telefonu – nie zasłania już paska stanu ani przycisków nawigacji Androida (Wstecz, Ekran główny), np. na Motoroli",
+    "Kliknięcie w logo lub nazwę „Taryfikator” w nagłówku wraca do ekranu głównego",
+    "Nowy ekran powitalny z logo Taryfikatora przy uruchomieniu aplikacji (ok. 2,5 s)",
+    "Nowy druk: Załącznik do protokołu przesłuchania – dane adresowe świadka i pokrzywdzonego po zmianie art. 148a i 191 k.p.k. od 18.12.2026 (wzór pomocniczy)",
+    "Zmiany w przepisach: pojazdy Agencji Frontex (p.r.d. od 23.12.2026) i zapowiedź nowych pouczeń k.p.k. od 1.03.2027",
+    "Kody testerów: wpisany w Ustawieniach → Kod dostępu daje wersję PRO za darmo przez rok"
+   ]
+  },
   {
    "nazwa": "1.5.2",
    "data": "2026-12-20",
