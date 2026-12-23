@@ -1,23 +1,35 @@
 {
- "nazwa": "1.5.2",
- "data": "2026-12-20",
+ "nazwa": "1.5.5",
+ "data": "2026-12-23",
  "wymuszona": false,
  "zmiany": [
-  "Nowość: przycisk Wstecz w nagłówku – wraca do poprzedniego miejsca w aplikacji (także krok w kreatorze); działa też systemowy przycisk wstecz",
-  "Nowość: gotowa kwalifikacja prawna na mandat przy każdym wykroczeniu, np. „art. 92a § 1 k.w. w zw. z art. 20 ust. 1 p.r.d.” – wybór sytuacji, skróty lub pełne nazwy, przycisk Kopiuj",
-  "Poprawione kwalifikacje: przejazd kolejowy (art. 97a pkt 1 i 2 k.w.), postój bez świateł (art. 88 k.w.), palenie tytoniu (art. 13 ust. 2 ustawy tytoniowej), rowerzysta a pieszy na drodze dla pieszych i rowerów (art. 86a k.w., 300 zł), dokumenty przy sobie (art. 38 ust. 1 p.r.d.)",
-  "Nowość: Kreator kwalifikacji – odpowiadasz na kilka pytań i dostajesz przepis, mandat, punkty, zatrzymanie prawa jazdy oraz informację, czy sprawa nadaje się na mandat (art. 96 k.p.w.); kilka wykroczeń w jednej sprawie",
-  "Nowość: Szukaj wszędzie – jedno pole szuka w mandatach, znakach, k.w., k.k., k.p.k., poradnikach Służb, drukach i pomocach",
-  "Nowość: Ulubione (gwiazdka) i Ostatnio otwierane na stronie głównej",
-  "Nowość: Liczniki czasu – zatrzymanie (k.p.k. 48 h, wykroczenie 24/48 h), do dyspozycji sądu 24 h, wytrzeźwienie 24 h, pokwitowanie prawa jazdy",
-  "Poprawione przewożenie zbyt wielu osób: punkty 6–15 zależnie od liczby osób oraz zasady zatrzymania prawa jazdy (art. 135 ust. 2 p.r.d.)",
-  "Zmiany w przepisach: oprócz ruchu drogowego także k.k., k.p.k., ŚPB i zapowiedzi zmian (np. imprezy masowe od 1.01.2027) – lista uzupełnia się bez aktualizacji aplikacji",
-  "Podgląd druków i ustaw w PDF działa na większej liczbie telefonów, także starszych – koniec z białymi stronami",
-  "Poprawione wyświetlanie skanów i pieczątek w drukach (np. notatka z pomiaru prędkości)",
-  "Gdy telefon nie radzi sobie z dokumentem, aplikacja sama przełącza się w tryb zgodności, a w ostateczności podpowiada, jak otworzyć plik w innej aplikacji",
-  "„Co nowego” pokazuje teraz zmiany ze wszystkich pominiętych wersji, gdy ktoś zaktualizuje aplikację po dłuższym czasie"
+  "Aplikacja dopasowuje się do ekranu telefonu – nie zasłania już paska stanu ani przycisków nawigacji Androida (Wstecz, Ekran główny), np. na Motoroli",
+  "Kliknięcie w logo lub nazwę „Taryfikator” w nagłówku wraca do ekranu głównego",
+  "Nowy ekran powitalny z logo Taryfikatora przy uruchomieniu aplikacji (ok. 2,5 s)",
+  "Nowy druk: Załącznik do protokołu przesłuchania – dane adresowe świadka i pokrzywdzonego po zmianie art. 148a i 191 k.p.k. od 18.12.2026 (wzór pomocniczy)",
+  "Zmiany w przepisach: pojazdy Agencji Frontex (p.r.d. od 23.12.2026) i zapowiedź nowych pouczeń k.p.k. od 1.03.2027",
+  "Kody testerów: wpisany w Ustawieniach → Kod dostępu daje wersję PRO za darmo przez rok"
  ],
  "historia": [
+  {
+   "nazwa": "1.5.2",
+   "data": "2026-12-20",
+   "zmiany": [
+    "Nowość: przycisk Wstecz w nagłówku – wraca do poprzedniego miejsca w aplikacji (także krok w kreatorze); działa też systemowy przycisk wstecz",
+    "Nowość: gotowa kwalifikacja prawna na mandat przy każdym wykroczeniu, np. „art. 92a § 1 k.w. w zw. z art. 20 ust. 1 p.r.d.” – wybór sytuacji, skróty lub pełne nazwy, przycisk Kopiuj",
+    "Poprawione kwalifikacje: przejazd kolejowy (art. 97a pkt 1 i 2 k.w.), postój bez świateł (art. 88 k.w.), palenie tytoniu (art. 13 ust. 2 ustawy tytoniowej), rowerzysta a pieszy na drodze dla pieszych i rowerów (art. 86a k.w., 300 zł), dokumenty przy sobie (art. 38 ust. 1 p.r.d.)",
+    "Nowość: Kreator kwalifikacji – odpowiadasz na kilka pytań i dostajesz przepis, mandat, punkty, zatrzymanie prawa jazdy oraz informację, czy sprawa nadaje się na mandat (art. 96 k.p.w.); kilka wykroczeń w jednej sprawie",
+    "Nowość: Szukaj wszędzie – jedno pole szuka w mandatach, znakach, k.w., k.k., k.p.k., poradnikach Służb, drukach i pomocach",
+    "Nowość: Ulubione (gwiazdka) i Ostatnio otwierane na stronie głównej",
+    "Nowość: Liczniki czasu – zatrzymanie (k.p.k. 48 h, wykroczenie 24/48 h), do dyspozycji sądu 24 h, wytrzeźwienie 24 h, pokwitowanie prawa jazdy",
+    "Poprawione przewożenie zbyt wielu osób: punkty 6–15 zależnie od liczby osób oraz zasady zatrzymania prawa jazdy (art. 135 ust. 2 p.r.d.)",
+    "Zmiany w przepisach: oprócz ruchu drogowego także k.k., k.p.k., ŚPB i zapowiedzi zmian (np. imprezy masowe od 1.01.2027) – lista uzupełnia się bez aktualizacji aplikacji",
+    "Podgląd druków i ustaw w PDF działa na większej liczbie telefonów, także starszych – koniec z białymi stronami",
+    "Poprawione wyświetlanie skanów i pieczątek w drukach (np. notatka z pomiaru prędkości)",
+    "Gdy telefon nie radzi sobie z dokumentem, aplikacja sama przełącza się w tryb zgodności, a w ostateczności podpowiada, jak otworzyć plik w innej aplikacji",
+    "„Co nowego” pokazuje teraz zmiany ze wszystkich pominiętych wersji, gdy ktoś zaktualizuje aplikację po dłuższym czasie"
+   ]
+  },
   {
    "nazwa": "1.5.1",
    "data": "2026-12-20",

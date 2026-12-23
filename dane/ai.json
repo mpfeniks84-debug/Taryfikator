@@ -1,0 +1,6 @@
+{
+ "_instrukcja": "Włączenie AI w „Opis czynu”: wpisz adres swojego serwera (Cloudflare Worker) w pole url i ustaw wlaczone na true. zgloszenia – adres e-mail do zgłaszania błędnych wyników (opcjonalnie). Bez AI funkcja działa w telefonie, offline.",
+ "wlaczone": false,
+ "url": "",
+ "zgloszenia": ""
+}

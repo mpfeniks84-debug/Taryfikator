@@ -1,0 +1,13 @@
+{
+ "_instrukcja": "Reklama sponsora na ekranie powitalnym. Aby włączyć: ustaw wlaczona na true, wgraj obrazek (np. dane/reklama/sponsor.png, poziomy, ok. 1200×400 px) i w polu obraz wpisz jego adres https://raw.githubusercontent.com/mpfeniks84-debug/Taryfikator/main/dane/reklama/sponsor.png. link – strona sponsora (https://…), tekst – krótki opis, czas – sekundy (2–5), od/do – daty RRRR-MM-DD, pro: false = nie pokazuj użytkownikom PRO. Aplikacja pobiera ten plik przy starcie, reklama pokaże się od następnego uruchomienia – bez aktualizacji aplikacji.",
+ "wlaczona": false,
+ "sponsor": "",
+ "etykieta": "Reklama · partner aplikacji",
+ "obraz": "",
+ "link": "",
+ "tekst": "",
+ "czas": 3,
+ "od": "",
+ "do": "",
+ "pro": false
+}

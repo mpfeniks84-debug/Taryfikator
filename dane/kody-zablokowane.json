@@ -1,0 +1,4 @@
+{
+ "_instrukcja": "Aby zablokować kod testera (np. gdy ktoś go udostępnił), wpisz go w liście zablokowane, np. [\"TST-XXXX-XXXX-XXXX\"], i zatwierdź zmianę. Aplikacja sprawdza listę przy starcie – bez aktualizacji.",
+ "zablokowane": []
+}
