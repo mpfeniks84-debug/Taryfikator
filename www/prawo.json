@@ -1,6 +1,6 @@
 {
  "_instrukcja": "Zmiany przepisów w zakładce Menu → Zmiany w przepisach. Edytuj na GitHubie plik dane/prawo.json – aplikacja pobiera go przy starcie, bez aktualizacji. Pola: data (RRRR-MM-DD, do sortowania), kiedy (tekst, opcjonalnie – np. 'styczeń'), tytul, tresc (linie zaczynające się od '- ' to punkty, **tekst** to pogrubienie), zrodlo (Dz.U.), link (opcjonalnie: #kk, #kw, #zn, #pkt, #sl/pol/pv/<temat> albo https://...), linkTekst. 'zapowiedzi' = zmiany, które jeszcze nie obowiązują – po dacie wejścia w życie same przechodzą do listy zmian.",
- "stan": "2026-12-20",
+ "stan": "2026-12-23",
  "zapowiedzi": [
   {
    "data": "2027-01-01",
@@ -9,6 +9,14 @@
    "zrodlo": "Dz.U. 2026 poz. 875, art. 11 – od 1.01.2027",
    "link": "#sl/pol/pv/imz",
    "linkTekst": "Imprezy masowe w Prewencji"
+  },
+  {
+   "data": "2027-03-01",
+   "tytul": "k.p.k. – nowe pouczenia zatrzymanego, podejrzanego, pokrzywdzonego i świadka",
+   "tresc": "- Zatrzymanego poucza się także o prawie i terminie dochodzenia odszkodowania i zadośćuczynienia za niewątpliwie niesłuszne zatrzymanie (art. 244 § 2); podobnie przy tymczasowym aresztowaniu (art. 263 § 8)\n- Rozszerzone pouczenia podejrzanego i pokrzywdzonego (art. 300 § 1 i 2) oraz nowe pouczenie świadka przed pierwszym przesłuchaniem – na piśmie, za potwierdzeniem podpisem (art. 300 § 3)\n- Dotychczasowe rozporządzenia MS z wzorami pouczeń (wydane na podstawie art. 244 § 5, 263 § 8, 300 § 4 i 607l § 4) **tracą moc** – obowiązywać będą nowe wzory\n- Wzory pouczeń z tłumaczeniami MS ma publikować na swojej stronie (nowy art. 16 § 4)",
+   "zrodlo": "Dz.U. 2026 poz. 1657 – od 1.03.2027",
+   "link": "#dr",
+   "linkTekst": "Druki"
   },
   {
    "data": "2027-06-01",
@@ -27,12 +35,18 @@
  ],
  "zmiany": [
   {
+   "data": "2026-12-23",
+   "tytul": "Pojazdy Agencji Frontex – uprzywilejowane i rejestrowane jak pojazdy służb",
+   "tresc": "- Pojazd Europejskiej Agencji Straży Granicznej i Przybrzeżnej (Frontex) może być pojazdem uprzywilejowanym (**art. 53 ust. 1 pkt 10h p.r.d.**)\n- Ograniczenia przewozu osób z art. 63 ust. 1–3 p.r.d. nie dotyczą też pojazdów Agencji Frontex (art. 63 ust. 4)\n- Rejestracja pojazdów Agencji Frontex i ich tablice – nowy art. 73 ust. 3b p.r.d. (przez 18 miesięcy rejestruje starosta)\n- Zmiany w ustawie o Straży Granicznej, cudzoziemcach i broni związane ze współpracą z Frontexem",
+   "zrodlo": "Dz.U. 2026 poz. 1646 – od 23.12.2026"
+  },
+  {
    "data": "2026-12-18",
    "tytul": "k.p.k. – dane świadka i pokrzywdzonego w protokole",
-   "tresc": "- W protokole nie wpisuje się już numeru PESEL ani danych dokumentu tożsamości świadka i pokrzywdzonego\n- Nowe zasady ustalania danych świadka (**art. 148a i 191 k.p.k.**)\n- Do protokołów sporządzonych wcześniej stosuje się dotychczasowe brzmienie",
+   "tresc": "- W protokole przesłuchania świadka i pokrzywdzonego nie wpisuje się już miejsca zamieszkania, miejsca pracy, numeru telefonu, e-maila, numeru PESEL ani danych dokumentu tożsamości – te dane trafiają do **załącznika do protokołu**, przechowywanego w załączniku adresowym do akt (**art. 148a § 1 k.p.k.**)\n- PESEL ustala się z dokumentu tożsamości albo powiadomienia o nadaniu PESEL; miejsce zamieszkania, telefon i e-mail – na podstawie **pisemnego oświadczenia świadka** (**art. 191 § 1a k.p.k.**)\n- Odstąpienie od tych zasad – zarządzenie z uzasadnieniem (art. 148a § 4 i 4a)\n- Do protokołów sporządzonych wcześniej stosuje się dotychczasowe brzmienie",
    "zrodlo": "Dz.U. 2026 poz. 1600",
-   "link": "#kk",
-   "linkTekst": "Wyszukiwarka k.p.k."
+   "link": "#dr/kpk-zalacznik-adresowy",
+   "linkTekst": "Wzór załącznika do protokołu"
   },
   {
    "data": "2026-11-21",
