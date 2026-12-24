@@ -1,13 +1,24 @@
 {
- "nazwa": "1.5.7",
+ "nazwa": "1.5.8",
  "data": "2026-12-23",
  "wymuszona": false,
  "zmiany": [
-  "Nowość: Jazda za granicą (Menu) – 46 państw Europy: obowiązkowe wyposażenie auta, limity prędkości, alkohol, opony zimowe, światła, winiety i opłaty, ubezpieczenie OC (Zielona Karta) i numery alarmowe, ze źródłami (Komisja Europejska, MSZ)",
-  "Jazda za granicą: oznaczone państwa, w których kamizelkę odblaskową musi mieć każda osoba w aucie (m.in. Francja, Włochy, Hiszpania, Słowacja, Słowenia, Węgry) – osobny filtr „Kamizelki dla wszystkich”",
-  "Szybsze sprawdzanie, czy w Sklepie Play jest nowsza wersja – aplikacja sama proponuje aktualizację"
+  "Nowość: po pierwszej instalacji wersja PRO jest za darmo przez 3 dni – na ekranie głównym widać, ile zostało do końca okresu próbnego",
+  "Nowość: abonament roczny PRO za 49,99 zł (2 miesiące gratis w porównaniu z miesięcznym za 4,99 zł)",
+  "Okres próbny jest przypisany do telefonu, więc ponowna instalacja go nie odnawia (aplikacja wysyła tylko zaszyfrowany skrót identyfikatora urządzenia – szczegóły w polityce prywatności)",
+  "Za darmo, bez wersji PRO: umowa kupna-sprzedaży pojazdu i oświadczenie sprawcy kolizji",
+  "Działy PRO (Służby, Pomoce, Znaki, Jazda za granicą, Druki i inne) można przejrzeć bez PRO – widać, co w nich jest, a otwarcie treści wymaga wersji PRO",
+  "Nowy wygląd podpowiedzi i filtrów – z ikonami, większe i wygodniejsze do kliknięcia"
  ],
  "historia": [
+  {
+   "nazwa": "1.5.7",
+   "zmiany": [
+    "Nowość: Jazda za granicą (Menu) – 46 państw Europy: obowiązkowe wyposażenie auta, limity prędkości, alkohol, opony zimowe, światła, winiety i opłaty, ubezpieczenie OC (Zielona Karta) i numery alarmowe, ze źródłami (Komisja Europejska, MSZ)",
+    "Jazda za granicą: oznaczone państwa, w których kamizelkę odblaskową musi mieć każda osoba w aucie (m.in. Francja, Włochy, Hiszpania, Słowacja, Słowenia, Węgry) – osobny filtr „Kamizelki dla wszystkich”",
+    "Szybsze sprawdzanie, czy w Sklepie Play jest nowsza wersja – aplikacja sama proponuje aktualizację"
+   ]
+  },
   {
    "nazwa": "1.5.5",
    "data": "2026-12-23",
