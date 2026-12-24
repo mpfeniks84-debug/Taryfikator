@@ -47,8 +47,9 @@ button{cursor:pointer}
 <style>
 #v-eur .eus{margin:4px 0 0}#v-eur .eus svg{fill:none;stroke:var(--mut);stroke-width:2}
 .euch{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}.euch::-webkit-scrollbar{display:none}
-.euch button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Barlow,sans-serif}
-.euch button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.euch button{flex:none;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 14px 0 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Barlow,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.euch button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.euch button[aria-pressed=true] .ci{background:rgba(255,255,255,.18)}.euch button[aria-pressed=true] .ci svg{stroke:#fff}
+.ci{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--soft)}.ci svg{width:18px;height:18px;fill:none;stroke:var(--redt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .eupw{margin:8px 0 4px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px}
 .eupw summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-direction:column}.eupw summary::-webkit-details-marker{display:none}
 .eupw summary span{font-size:13.5px;color:var(--mut)}.eupw summary b::after{content:' ›';color:var(--mut)}.eupw[open] summary b::after{content:' ⌄'}
@@ -58,7 +59,7 @@ button{cursor:pointer}
 .eut{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;min-height:56px}
 .eut:active{transform:scale(.99)}
 .euf{font-size:30px;line-height:1;flex:none;width:38px;text-align:center}
-.eun{flex:1;min-width:0;display:flex;flex-direction:column}.eun b{font-size:16.5px}.eun small{color:var(--mut);font-size:13.5px}
+.eun{flex:1 1 170px;min-width:0;display:flex;flex-direction:column}.eun b{font-size:16.5px}.eun small{color:var(--mut);font-size:13.5px}
 .eut i{font-style:normal;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:48px}
 .eut i+i{margin-left:0}
 .euw{background:#fff1c2;color:#6b4e00}.eub{background:#e6eefc;color:#1d4a9a}.eufr{background:#e9f6ec;color:#1f6b33}.eul{background:#fde3e6;color:#9a1024}.eukm{background:#ffe9cc;color:#7a3d00}.eukam{display:flex;gap:10px;padding:12px;border-radius:14px;background:#ffe9cc;color:#4a2500;margin:0 0 10px;border:1.5px solid #f0a040}.eukam svg{width:26px;height:26px;flex:none;stroke:#c25e00;fill:none;stroke-width:2}.eukam p{margin:2px 0 0}
@@ -87,6 +88,8 @@ ul.euok li::before{content:'✓';position:absolute;left:4px;color:#1f8a3b;font-w
 @media (max-width:360px){.eust{grid-template-columns:repeat(2,1fr)}}
 </style>
 
+<script>window.TFIC={"kradzież": "<path d=\"M6 8h12l-1.2 12H7.2z\"/><path d=\"M9 8V7a3 3 0 0 1 6 0v1\"/>", "zniszczenie mienia": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M12 4l-2 5 4 3-3 4 1 4\"/>", "alkohol": "<path d=\"M8 3h8l-1 7a3 3 0 0 1-6 0z\"/><path d=\"M12 13v7M9 21h6\"/>", "prędkość": "<path d=\"M4 17a8 8 0 1 1 16 0\"/><path d=\"M12 17l4-5\"/><path d=\"M7 17h.01M17 17h.01\"/>", "hałas w nocy": "<path d=\"M14 4a7 7 0 1 0 6 10.5A6 6 0 0 1 14 4z\"/><path d=\"M18 3v3M16.5 4.5h3\"/>", "pies bez smyczy": "<circle cx=\"6.5\" cy=\"10\" r=\"1.7\"/><circle cx=\"10\" cy=\"6.5\" r=\"1.7\"/><circle cx=\"14\" cy=\"6.5\" r=\"1.7\"/><circle cx=\"17.5\" cy=\"10\" r=\"1.7\"/><path d=\"M8 17.5c0-3 1.8-5 4-5s4 2 4 5c0 1.8-1.8 2-4 2s-4-.2-4-2z\"/>", "wulgaryzmy": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M12 8v3.5M12 13.5v.01\"/>", "śmiecenie": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/><path d=\"M10 11v5M14 11v5\"/>", "graffiti": "<rect x=\"7\" y=\"9\" width=\"8\" height=\"12\" rx=\"2\"/><path d=\"M9 9V6h4v3M18 5h.01M20 3h.01M20 7h.01M18 9h.01\"/>", "fałszywy alarm": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5\"/><path d=\"M4 16h16M10 20h4M12 2v1M4.5 5l.8.8M19.5 5l-.8.8\"/>", "dane osobowe": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><path d=\"M5.8 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14 10h4M14 13h3\"/>", "przekroczenie granicy": "<path d=\"M5 21V4\"/><path d=\"M5 4h12l-2 4 2 4H5\"/>", "": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/>", "sas": "<path d=\"M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z\"/><circle cx=\"12\" cy=\"11\" r=\"2\"/>", "UE": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M12 4v.01M12 20v.01M4 12h.01M20 12h.01M6.3 6.3h.01M17.7 17.7h.01M6.3 17.7h.01M17.7 6.3h.01\"/>", "EOG/EFTA": "<path d=\"M3 20l6-10 4 6 3-4 5 8z\"/><path d=\"M14 7.5a1.5 1.5 0 1 0 0-.01\"/>", "poza UE": "<path d=\"M4 12h12M12 8l4 4-4 4\"/><path d=\"M20 4v16\"/>", "kam": "<path d=\"M8 3l4 3 4-3 3 3v15H5V6z\"/><path d=\"M5 12h14M5 16h14\"/>"};window.tfIc=k=>'<span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24">'+(TFIC[k]||'<path d="M9 6l6 6-6 6"/>')+'</svg></span>';
+</script>
 </head>
 <body>
 <div id="tfSplash" hidden aria-hidden="true"><div class="spm"><div class="sps">PL</div><h2>Taryfikator</h2><p>mandaty · znaki · przepisy</p><div class="spbar"><i></i></div></div><div class="spad" hidden></div></div>
@@ -244,6 +247,7 @@ mark{background:var(--yel);color:#141414;border-radius:3px;padding:0 1px}
 .note{font-size:13px;color:var(--mut);padding-bottom:24px}
 </style>
 <main id="v-tar" class="view on">
+ <div class="wrap"><div id="trialBar" class="trialbar" hidden><span>Wersja PRO za darmo – <b></b> okresu próbnego.</span><button type="button" id="trialBuy">Abonament</button></div></div>
  <div class="bar"><div class="wrap">
   <div class="search">
    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -668,12 +672,15 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
 .pw .badge{display:inline-block;background:var(--yel);color:#141414;font:700 14px "Barlow Condensed";letter-spacing:.06em;border-radius:8px;padding:3px 10px}
 .pw h3{font-size:30px;margin:10px 0 4px}
 .pw ul{text-align:left;margin:14px auto;max-width:440px;padding-left:22px}.pw li{margin:6px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}.plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:2px solid var(--line,#ddd);border-radius:14px;background:var(--card,#fff);color:inherit;padding:22px 12px 12px;font:inherit;cursor:pointer}.plan[aria-checked=true]{border-color:var(--red,#c8102e);box-shadow:0 0 0 3px rgba(200,16,46,.12)}.plan b{font:700 20px/1.1 "Barlow Condensed",sans-serif}.plan .pp{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--redt,#c8102e)}.plan small{font-size:12.5px;color:var(--mut)}.plan .ptag{position:absolute;top:-10px;left:10px;right:10px;font-style:normal;font-size:11px;font-weight:700;background:var(--yel,#ffd400);color:#141414;border-radius:7px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pw .price{font:700 44px/1 "Barlow Condensed";color:var(--redt);margin:8px 0 2px}
 .pw .sub{font-size:13px;color:var(--mut)}
 .btn{display:block;width:100%;max-width:440px;margin:12px auto 0;height:54px;border-radius:14px;border:0;background:var(--red);color:#fff;font:700 18px Barlow}
 .btn.ghost{background:none;color:var(--redt);border:2px solid var(--line);height:46px;font-size:15px}
 .btn:disabled{opacity:.6}
 .pmsg{font-size:14px;margin-top:10px;min-height:1em}
+#v-sl.slprev .dgrid>*,#v-sl.slprev .pvtiles>*,#v-sl.slprev #drL>*{opacity:.75}#v-sl.slprev .search{opacity:.6}
+.trialbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff4d6;color:#5a4300;border:1px solid #f0d78a;border-radius:12px;padding:8px 12px;margin:10px 0 0;font-size:14px}.trialbar[hidden]{display:none}.trialbar button{flex:none;border:0;border-radius:9px;background:#c8102e;color:#fff;font:600 13px/1 inherit;padding:8px 10px}
 .prev{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .srg{display:grid;gap:10px;margin-bottom:16px}
 .sr{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -754,21 +761,23 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
   <div id="slLock" class="pw">
    <span class="badge">WERSJA PRO</span>
    <h3 id="lkTitle">Odblokuj wersję PRO</h3>
-   <p style="margin:0;color:var(--mut)">Mandaty, punkty karne i pierwsza pomoc są za darmo. Pozostałe działy są w wersji PRO.</p>
+   <p style="margin:0;color:var(--mut)">Mandaty, punkty karne, pierwsza pomoc, umowa kupna-sprzedaży pojazdu i oświadczenie sprawcy kolizji są za darmo. Pozostałe działy są w wersji PRO.</p>
    <ul>
     <li><b>Znaki drogowe</b> – wszystkie polskie znaki z rysunkami i opisem oraz znaki z innych krajów UE</li>
     <li><b>Pomoce</b> – kalkulatory (prędkość, alkohol, mandat), prawo jazdy, zatrzymanie dokumentów, sprawdzenia online</li>
     <li><b>Czas pracy kierowców</b> i <b>zmiany w przepisach 2026</b></li>
-    <li><b>Umowa kupna-sprzedaży pojazdu</b> w PDF – do pobrania i wydruku</li>
     <li><b>Służby</b> – Policja, Straż Graniczna, PSP: ustawy w PDF, wyszukiwarka wykroczeń z Kodeksu wykroczeń, druki z pouczeniami do wydruku, użycie ŚPB, Dzielnicowy i Niebieska Karta</li>
    </ul>
-   <div class="price"><span id="slPrice">4,99 zł</span><small style="font-size:.45em;color:var(--mut)"> / miesiąc</small></div>
-   <div class="sub">abonament miesięczny · aktualizacje przepisów w cenie</div>
-   <button class="btn" id="slBuy">Wykup abonament PRO</button>
+   <div class="plans" id="slPlans" role="radiogroup" aria-label="Wybierz abonament">
+    <button type="button" class="plan" data-plan="roczny" role="radio" aria-checked="true"><i class="ptag">2 miesiące gratis</i><b>Roczny</b><span class="pp" id="slPriceY">49,99 zł</span><small>za rok · wychodzi ok. 4,17 zł/mies.</small></button>
+    <button type="button" class="plan" data-plan="miesieczny" role="radio" aria-checked="false"><b>Miesięczny</b><span class="pp" id="slPrice">4,99 zł</span><small>za miesiąc</small></button>
+   </div>
+   <div class="sub">aktualizacje przepisów w cenie · anulujesz w każdej chwili</div>
+   <button class="btn" id="slBuy">Wykup abonament roczny</button>
    <button class="btn ghost" id="slRestore">Przywróć zakup</button>
-   <button class="btn ghost" data-goto="set">Mam kod dostępu (np. kod testera)</button>
+   <button class="btn ghost" data-goto="set" id="slCode">Mam kod dostępu (np. kod testera)</button>
    <div class="pmsg" id="slMsg" aria-live="polite"></div>
-   <p class="note" style="text-align:left;margin:12px 0 4px">Abonament odnawia się automatycznie co miesiąc, a opłatę pobiera Google Play z metody płatności przypisanej do Twojego konta Google. Możesz go anulować w każdej chwili: Sklep Play → ikona profilu → Płatności i subskrypcje → Subskrypcje. Po anulowaniu wersja PRO działa do końca opłaconego miesiąca.</p>
+   <p class="note" id="slTerms" style="text-align:left;margin:12px 0 4px">Abonament odnawia się automatycznie co miesiąc albo co rok – zależnie od wybranego planu – a opłatę pobiera Google Play z metody płatności przypisanej do Twojego konta Google. Możesz go anulować w każdej chwili: Sklep Play → ikona profilu → Płatności i subskrypcje → Subskrypcje. Po anulowaniu wersja PRO działa do końca opłaconego okresu.</p>
    <button class="btn ghost" id="lkBack" style="margin-top:6px">‹ Wróć do mandatów</button>
   </div>
  </div>
@@ -1281,7 +1290,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
    <p class="st-lab">Wielkość tekstu</p>
    <div class="seg" id="setSize" style="margin-top:6px"><button data-z="1">Normalna</button><button data-z="1.12">Większa</button><button data-z="1.25">Duża</button></div>
   </div>
-  <div class="box st-box">
+  <div class="box st-box" id="setCodeBox">
    <h3>Kod dostępu</h3>
    <p class="st-lab" style="margin-top:0">Jeśli masz kod dostępu do wersji PRO (np. kod testera), wpisz go tutaj. Kod testera daje wersję PRO za darmo przez rok od wpisania.</p>
    <input id="revQ" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="np. TST-XXXX-XXXX-XXXX" aria-label="Kod dostępu" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin:6px 0 8px">
@@ -1349,7 +1358,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
 .links a{display:block;padding:10px 0;color:var(--redt);font-weight:600;border-bottom:1px solid var(--line)}
 .abbr{font-size:13px;color:var(--mut)}
 .kwtile{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#1b3a6b,#2a5596);color:#fff;border:0;border-radius:18px;padding:14px 16px;margin:12px 0 4px;font:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(27,58,107,.25)}.kwtile b{display:block;font-size:18px}.kwtile small{display:block;opacity:.9;font-size:14px;line-height:1.3;margin-top:2px}.kwtile i{font-style:normal;font-size:26px;opacity:.9}.kwti{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}.kwti svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kwm{margin:8px 0 2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kwm b.mp{background:#e7f3ea;color:#145a2a;border-radius:99px;padding:3px 10px;font-size:14px}.kwm b.mn{background:#fdecec;color:#8a1c1c;border-radius:99px;padding:3px 10px;font-size:14px}.kwm b.mk{background:var(--soft);color:var(--redt);border-radius:99px;padding:3px 10px;font-size:14px}.kwm b.ms{background:#fff4d6;color:#6b4b00;border-radius:99px;padding:3px 10px;font-size:14px}.kwt{margin:10px 14px 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.kwt h4{margin:0;padding:8px 12px;font-size:14px;background:var(--bg,rgba(0,0,0,.03))}.kwt a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}.kwt a span:last-child{text-align:right;white-space:nowrap;font-weight:700}.kwt a small{display:block;font-weight:400;color:var(--mut)}.kwt p{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.kwt button{width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--acc,#c8102e);font:inherit;font-weight:600;padding:9px;cursor:pointer}
-.kwch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.kwch button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}.kwn{margin:0 0 8px;color:var(--mut);font-size:14px}.kwr summary>span{display:flex;flex-direction:column;gap:3px;font-weight:400}.kwr summary small{color:var(--mut);font-size:13px}.kwr summary em{font-style:normal;font-size:15px}.kwr summary u{text-decoration:none;font-size:13px;color:var(--mut)}.kwr mark{background:#ffe58a;color:#000;border-radius:3px;padding:0 1px}.kwr summary i{font-style:normal;align-self:center}
+.kwch{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin:2px 0 14px}.kwch button{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 10px 7px 7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:600 14.5px/1.15 Barlow,sans-serif;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .12s,border-color .12s}.kwch button:hover{border-color:var(--red)}.kwch button:active{transform:scale(.97)}.kwn{margin:0 0 8px;color:var(--mut);font-size:14px}.kwr summary>span{display:flex;flex-direction:column;gap:3px;font-weight:400}.kwr summary small{color:var(--mut);font-size:13px}.kwr summary em{font-style:normal;font-size:15px}.kwr summary u{text-decoration:none;font-size:13px;color:var(--mut)}.kwr mark{background:#ffe58a;color:#000;border-radius:3px;padding:0 1px}.kwr summary i{font-style:normal;align-self:center}
 .law2{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
 .law2 summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .law2 summary::after{content:'›';transform:rotate(90deg);color:var(--redt);font-size:20px;line-height:1}
@@ -1385,7 +1394,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
 .pvtpl{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:12px;padding:12px;margin:6px 0 10px;overflow-x:auto}
 .pvcp{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--redt);color:var(--redt);background:var(--card);font-weight:600;margin-bottom:14px}
 .pvex{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}.pvex summary{cursor:pointer;padding:12px 40px 12px 14px;list-style:none;position:relative;display:flex;flex-direction:column;gap:2px}.pvex summary::-webkit-details-marker{display:none}.pvex summary::after{content:'›';position:absolute;right:14px;top:12px;color:var(--redt);font-size:20px;transform:rotate(90deg)}.pvex:not([open]) summary::after{transform:none}.pvex summary small{color:var(--mut);font-size:13.5px}.pvex .in{padding:0 14px 2px}.pvex .pvtpl{font-family:inherit;font-size:15px}
-.pvsee{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}.pvsee .chip{white-space:normal;height:auto;min-height:38px;padding:8px 14px;text-align:left}
+.pvsee{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}.pvsee .chip{display:inline-flex;align-items:center;gap:6px;white-space:normal;height:auto;min-height:42px;padding:8px 12px 8px 14px;text-align:left;border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--ink)}
 </style>
 <div id="det" role="dialog" aria-modal="true" aria-labelledby="dT">
  <div class="dtop"><div class="wrap"><button id="dBack">‹ Wróć do listy</button></div></div>
@@ -2291,9 +2300,16 @@ CQ.addEventListener('input',fc);fc();
 /*SL*/
 /* ===== Służby PRO ===== */
 {
-const SUB_ID='pro_abonament',PLAN_ID='miesieczny',PRO_ID='pro_sluzby'; // abonament miesięczny; pro_sluzby = dawny zakup jednorazowy (nadal honorowany)
+const IOS=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios');window.TF_IOS=IOS;
+// App Store: identyfikator subskrypcji utworzonej w App Store Connect
+const SUB_ID=IOS?'pl.taryfikator.mandaty.pro.miesieczny':'pro_abonament',PLAN_ID='miesieczny',PRO_ID='pro_sluzby';
+/* plany: Android – jeden abonament z dwoma planami podstawowymi; iPhone – dwa produkty w jednej grupie */
+const PLANS={miesieczny:{ios:'pl.taryfikator.mandaty.pro.miesieczny',nazwa:'miesięczny'},roczny:{ios:'pl.taryfikator.mandaty.pro.roczny',nazwa:'roczny'}};
+const SUB_IDS=IOS?Object.values(PLANS).map(x=>x.ios):[SUB_ID];let planSel='roczny'; // abonament miesięczny; pro_sluzby = dawny zakup jednorazowy (nadal honorowany)
 // działy płatne (Mandaty, Punkty, Licznik, Pierwsza pomoc, Ustawienia i O aplikacji są za darmo)
-const PRO_V=window.PRO_V=['ocz','kre','czas','eur','kw','kk','wd','zn','zue','pom','sl','dr','um','cp','new','osw','jed'];
+/* działy PRO, które bez PRO można przejrzeć (lista), a otwarcie treści pokazuje ekran PRO */
+const PREV_V=window.PREV_V=['sl','pom','eur','zn','dr','wd','kw','kk','jed','kre','czas'];
+const PRO_V=window.PRO_V=['ocz','kre','czas','eur','kw','kk','wd','zn','zue','pom','sl','dr','cp','new','jed'];
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
@@ -2311,32 +2327,64 @@ const tstOk=()=>!!(tst&&TST_H.includes(tst.h)&&Date.now()<Date.parse(tst.do+'T23
 window.tstInfo=()=>tst;
 const msg=t=>{$('slMsg').textContent=t};
 function setPro(v){pro=v;try{localStorage.setItem('tf-pro',v?'1':'0')}catch(e){}render()}
-window.proOpen=()=>pro||rev||tstOk()||PREVIEW||TEST_OPEN;
-function render(){const open=proOpen();$('slBody').hidden=!open;$('slPrev').hidden=!((PREVIEW||TEST_OPEN)&&!pro&&!rev&&!tstOk());if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';
+/* okres próbny 3 dni (tylko Android) – serwer Cloudflare pamięta urządzenie, więc ponowna instalacja nie daje nowego okresu */
+const TRIAL_API='https://taryfikator-api.mpfeniks84.workers.dev',TRIAL_LOC=864e5;
+let trial=null;try{trial=JSON.parse(localStorage.getItem('tf-trial')||'null')}catch(e){}
+const trialOk=()=>!!(NATIVE&&!IOS&&trial&&trial.end&&Date.now()<Date.parse(trial.end));
+const trialSave=()=>{try{localStorage.setItem('tf-trial',JSON.stringify(trial))}catch(e){}};
+window.trialInfo=()=>trial;
+window.proOpen=()=>pro||(!IOS&&(rev||tstOk()||trialOk()))||PREVIEW||TEST_OPEN;
+async function trialSha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function trialStart(){if(!NATIVE||IOS||!/^https:/.test(TRIAL_API))return;
+ if(!trial){trial={end:new Date(Date.now()+TRIAL_LOC).toISOString(),loc:1};trialSave()}
+ const was=trialOk();
+ try{let raw=null;try{const d=await nat('Device','getId');raw=d&&(d.identifier||d.uuid)}catch(e){}
+  if(!raw)return;const id=await trialSha('taryfikator|'+raw);
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+  const r=await fetch(TRIAL_API+'/v1/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'taryfikator',id,p:'android',v:localStorage.getItem('tf-zm-nazwa')||''}),signal:ac.signal});clearTimeout(to);
+  const j=await r.json();if(j&&j.ok&&j.trialEnd){trial={first:j.first,end:j.trialEnd,chk:Date.now()};trialSave()}
+ }catch(e){}finally{if(was!==trialOk())render();else trialBar()}}
+function trialBar(){const b=document.getElementById('trialBar');if(!b)return;const on=trialOk()&&!pro&&!rev&&!tstOk()&&!TEST_OPEN;b.hidden=!on;if(!on)return;
+ const ms=Date.parse(trial.end)-Date.now(),h=Math.ceil(ms/36e5),d=Math.ceil(ms/864e5);
+ b.querySelector('b').textContent=h<=24?('zostało '+h+' '+(h===1?'godzina':(h%10>=2&&h%10<=4&&(h%100<10||h%100>=20)?'godziny':'godzin'))):('zostały '+d+' dni');}
+window.trialBar=trialBar;
+function trialEndNote(open){if(open||!NATIVE||IOS||!trial||!trial.end||trial.loc)return;if(Date.now()<Date.parse(trial.end))return;
+ const t=document.getElementById('lkTitle');if(t)t.textContent='Okres próbny się skończył';
+ let shown=false;try{shown=localStorage.getItem('tf-trial-koniec')==='1';localStorage.setItem('tf-trial-koniec','1')}catch(e){}
+ if(!shown)setTimeout(()=>{try{location.hash='lock'}catch(e){}},400)}
+function render(){const open=proOpen();trialBar();trialEndNote(open);$('slBody').hidden=false;$('slPrev').hidden=!(!open||((PREVIEW||TEST_OPEN)&&!pro&&!rev&&!tstOk()));if(!open)$('slPrev').innerHTML='<b>Podgląd działu Służby</b> – możesz zobaczyć, co tu jest. Otwieranie przepisów, poradników, druków i wyszukiwarek wymaga wersji PRO.';else if(TEST_OPEN&&!PREVIEW)$('slPrev').textContent='Wersja testowa – wersja PRO jest tymczasowo odblokowana.';document.getElementById('v-sl').classList.toggle('slprev',!open);document.querySelectorAll('.pvnote').forEach(n=>n.hidden=open);
  document.querySelectorAll('nav button[data-v],#tabs button[data-v]').forEach(b=>b.classList.toggle('lk',!open&&PRO_V.includes(b.dataset.v)));
  {const sb=document.getElementById('setSub');if(sb)sb.hidden=!(NATIVE&&pro)}
  if(!open&&window.curV_&&PRO_V.includes(window.curV_))show(window.curV_);
  if(open&&window.curV_==='lock'){const w=window.proWant||'tar';window.proWant=null;if(/^z-/.test(w))show('zn');if(location.hash.slice(1)===w)show(w);else location.hash=w}}
-const owned=list=>(list||[]).some(p=>(p.productIdentifier===SUB_ID||p.productIdentifier===PRO_ID)&&(p.purchaseState==null||String(p.purchaseState)==='1'));
-async function getAll(){const [a,b]=await Promise.all([nat('NativePurchases','getPurchases',{productType:'subs'}).catch(()=>null),nat('NativePurchases','getPurchases',{productType:'inapp'}).catch(()=>null)]);
+const owned=list=>(list||[]).some(p=>(SUB_IDS.includes(p.productIdentifier)||p.productIdentifier===PRO_ID)&&(IOS?(p.isActive!==false&&(!p.expirationDate||Date.parse(p.expirationDate)>Date.now())):(p.purchaseState==null||String(p.purchaseState)==='1')));
+async function getAll(){const [a,b]=await Promise.all([nat('NativePurchases','getPurchases',{productType:'subs'}).catch(()=>null),IOS?Promise.resolve(null):nat('NativePurchases','getPurchases',{productType:'inapp'}).catch(()=>null)]);
  if(!a&&!b)throw new Error('brak');return[...((a&&a.purchases)||[]),...((b&&b.purchases)||[])]}
 async function check(){if(!NATIVE)return;try{setPro(owned(await getAll()))}catch(e){}}
 window.proIsSub=()=>NATIVE&&pro;
 // po powrocie do aplikacji sprawdzamy, czy abonament jest nadal aktywny
 let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastChk>3600e3){lastChk=Date.now();check()}});
 if(NATIVE){
- nat('NativePurchases','getProducts',{productIdentifiers:[SUB_ID],productType:'subs'}).then(r=>{const p=r&&r.products&&(r.products.find(x=>x.identifier===PLAN_ID)||r.products[0]);if(p&&p.priceString)$('slPrice').textContent=p.priceString}).catch(()=>{});
+ nat('NativePurchases','getProducts',{productIdentifiers:SUB_IDS,productType:'subs'}).then(r=>{const L=(r&&r.products)||[];const f=k=>L.find(x=>x.identifier===k||x.identifier===PLANS[k].ios||x.planIdentifier===k);const m=f('miesieczny'),y=f('roczny');if(m&&m.priceString)$('slPrice').textContent=m.priceString;if(y&&y.priceString)$('slPriceY').textContent=y.priceString}).catch(()=>{});
  check();
 }else{$('slBuy').textContent='Dostępne w aplikacji z Google Play';$('slBuy').disabled=true;$('slRestore').hidden=true;msg('Wersję PRO kupisz w aplikacji Taryfikator na Androida.')}
-$('slBuy').addEventListener('click',async()=>{if(!NATIVE)return;const b=$('slBuy');b.disabled=true;msg('Łączę ze Sklepem Google Play…');
- try{const t=await nat('NativePurchases','purchaseProduct',{productIdentifier:SUB_ID,planIdentifier:PLAN_ID,productType:'subs'});
+{const tb=document.getElementById('trialBuy');if(tb)tb.addEventListener('click',()=>{location.hash='lock'})}
+setTimeout(trialStart,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden){trialBar();if(trial&&!trialOk()&&!proOpen())render()}});
+$('slPlans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;planSel=b.dataset.plan;$('slPlans').querySelectorAll('[data-plan]').forEach(x=>x.setAttribute('aria-checked',x===b));if(NATIVE)$('slBuy').textContent='Wykup abonament '+PLANS[planSel].nazwa});
+$('slBuy').addEventListener('click',async()=>{if(!NATIVE)return;const b=$('slBuy');b.disabled=true;msg(IOS?'Łączę z App Store…':'Łączę ze Sklepem Google Play…');
+ try{const t=await nat('NativePurchases','purchaseProduct',IOS?{productIdentifier:PLANS[planSel].ios,productType:'subs',quantity:1}:{productIdentifier:SUB_ID,planIdentifier:planSel,productType:'subs'});
   if(t&&t.purchaseState!=null&&String(t.purchaseState)!=='1'){msg('Płatność oczekuje na potwierdzenie. Wersja PRO odblokuje się po jej zaksięgowaniu.')}
   else{msg('');setPro(true)}
  }catch(e){msg(/cancel/i.test(String(e&&e.message||e))?'Zakup anulowany.':'Nie udało się dokończyć zakupu. Spróbuj ponownie.')}
  b.disabled=false});
 $('lkBack').addEventListener('click',()=>{location.hash='';show('tar')});
 $('slRestore').addEventListener('click',async()=>{if(!NATIVE)return;msg('Sprawdzam zakupy…');try{await nat('NativePurchases','restorePurchases');}catch(e){}
- try{if(owned(await getAll())){msg('');setPro(true)}else msg('Na tym koncie Google nie ma aktywnego abonamentu PRO.')}catch(e){msg('Brak połączenia ze Sklepem Google Play.')}});
+ try{if(owned(await getAll())){msg('');setPro(true)}else msg(IOS?'Na tym Apple ID nie ma aktywnego abonamentu PRO.':'Na tym koncie Google nie ma aktywnego abonamentu PRO.')}catch(e){msg(IOS?'Brak połączenia z App Store.':'Brak połączenia ze Sklepem Google Play.')}});
+if(IOS){/* wersja na iPhone'a: App Store */
+ const tm=$('slTerms');if(tm)tm.innerHTML='Abonament <b>Taryfikator PRO</b> – miesięczny (1 miesiąc) albo roczny (12 miesięcy), odnawia się automatycznie. Opłatę pobiera App Store z Twojego Apple ID po potwierdzeniu zakupu, a kolejną – co miesiąc albo co rok, zależnie od planu, jeśli nie anulujesz abonamentu co najmniej 24 godziny przed końcem okresu. Anulujesz go w Ustawieniach iPhone’a → Twoje imię → Subskrypcje. <br><a href="https://mpfeniks84-debug.github.io/Taryfikator/privacy.html" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Warunki korzystania (EULA)</a>';
+ const sc=$('slCode');if(sc)sc.remove();const cb=$('setCodeBox');if(cb)cb.style.display='none';
+ 
+}
 render();
 
 /* kod dostępu (np. dla recenzentów Google Play) – przechowywany tylko jako skrót */
@@ -2514,7 +2562,8 @@ function run(){const q=$('kwQ').value,o=find(q),L=$('kwL');
  L.innerHTML=`<p class="kwn">${o.part?'Brak wyników ze wszystkimi słowami – pokazuję najbliższe.':'Znaleziono: '+o.res.length}</p>`+o.res.map(x=>card(x,o.st)).join('');
  if(o.res.length===1)L.querySelector('details').open=true}
 $('kwQ').addEventListener('input',run);
-$('kwChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('kwQ').value=b.textContent;run();$('kwQ').focus()});
+$('kwChips').querySelectorAll('button').forEach(b=>{const t=b.textContent.trim();b.dataset.q=t;b.innerHTML=tfIc(t)+'<span>'+t+'</span>'});
+$('kwChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('kwQ').value=b.dataset.q||b.textContent;run();$('kwQ').focus()});
 $('kwL').addEventListener('click',e=>{const b=e.target.closest('[data-kwt]');if(!b)return;e.preventDefault();location.hash='tar';setTimeout(()=>{const q=$('q');q.value='art. '+b.dataset.kwt+' k.w.';q.dispatchEvent(new Event('input',{bubbles:true}))},60)});
 window.kwHome=()=>{const b=$('kwBox');if(b.parentNode.id!=='kwHome')$('kwHome').appendChild(b);setTimeout(()=>$('kwQ').focus(),50)};
 window.kwBack=()=>{const b=$('kwBox');if(b.parentNode.id!=='slPw')$('slPw').appendChild(b)};
@@ -2531,6 +2580,15 @@ const SV={pol:['Policja','Poradniki: prewencja, drogówka i dochodzenia, przymus
  sg:['Straż Graniczna','Zadania i uprawnienia SG, zatrzymanie, przymus bezpośredni i broń palna, ustawy w PDF','Straż Graniczna!'],
  psp:['Państwowa Straż Pożarna','Uprawnienia kierującego działaniem ratowniczym, czynności kontrolno-rozpoznawcze, obowiązki właściciela obiektu, ustawy w PDF','']};
 $('slHubL').innerHTML=Object.entries(SV).map(([k,[n,d]])=>`<button class="svc" data-svc="${k}">${IC[k]}<div><b>${n}</b><span>${d}</span></div><i>›</i></button>`).join('');
+/* podgląd działów PRO bez PRO: nawigacja i listy działają, treść otwiera ekran PRO */
+{const toLock=()=>{window.proWant=location.hash.slice(1)||window.curV_||'tar';location.hash='lock'};
+ const nav=t=>t.closest('[data-svc],#slBack,#slSeg button,button.back,#drC button,#drAC button,.euch button,.zsw button,#zchips button,#dcKS button');
+ const act='button,a,input,select,textarea,label,summary,[data-id],[data-t],[data-f],[data-k],[data-goto],[role=button],.tile,.dcard,.kwr';
+ PREV_V.forEach(v=>{const box=v==='sl'?$('slBody'):document.getElementById('v-'+v);if(!box)return;
+  box.addEventListener('click',e=>{if(proOpen())return;const t=e.target;if(nav(t))return;{const g=t.closest('[data-goto]');if(g&&!PRO_V.includes(g.dataset.goto.split('/')[0]))return}if(t.closest(act)){e.preventDefault();e.stopPropagation();toLock()}},true);
+  box.addEventListener('pointerdown',e=>{if(proOpen())return;const a=e.target.closest('a[href]');if(!a||nav(a))return;{const g=a.closest('[data-goto]');if(g&&!PRO_V.includes(g.dataset.goto.split('/')[0]))return}const h=a.getAttribute('href');a.removeAttribute('href');setTimeout(()=>{if(!a.hasAttribute('href'))a.setAttribute('href',h)},800)},true);
+  box.addEventListener('focusin',e=>{if(proOpen())return;if(e.target.matches('input,textarea,select'))e.target.blur()},true);
+  if(v!=='sl'){const n=document.createElement('div');n.className='prev pvnote';n.hidden=proOpen();n.innerHTML='<b>Podgląd</b> – możesz zobaczyć, co jest w tym dziale. Otwarcie treści wymaga wersji PRO.';const w=box.querySelector('.wrap')||box;w.insertBefore(n,w.firstChild)}});}
 $('slHubL').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(b)location.hash='sl/'+b.dataset.svc});
 $('slBack').addEventListener('click',()=>{location.hash='sl'});
 let SVC=null;
@@ -3301,7 +3359,7 @@ $('setChk').addEventListener('click',async()=>{const b=$('setChk'),m=$('setMsg')
  stat()});
 addEventListener('tf-upd',stat);
 window.setShow=()=>{sync();$('setSub').hidden=!(window.proIsSub&&proIsSub())};
-$('setSub').addEventListener('click',()=>{const C=window.Capacitor;if(C&&C.nativePromise)C.nativePromise('NativePurchases','manageSubscriptions',{}).catch(()=>{location.href='https://play.google.com/store/account/subscriptions'})});
+$('setSub').addEventListener('click',()=>{const C=window.Capacitor;if(C&&C.nativePromise)C.nativePromise('NativePurchases','manageSubscriptions',{}).catch(()=>{location.href=window.TF_IOS?'https://apps.apple.com/account/subscriptions':'https://play.google.com/store/account/subscriptions'})});
 const CAP=window.Capacitor;
 (CAP&&CAP.nativePromise?CAP.nativePromise('App','getInfo',{}).then(i=>i.version+' ('+i.build+')').catch(()=>'1.0'):Promise.resolve('1.0')).then(v=>{$('setVer').textContent='Taryfikator – wersja '+v+'. Stan prawny: grudzień 2026.'});
 // automatyczne sprawdzenie po starcie (z opóźnieniem, żeby nie spowalniać uruchomienia)
@@ -3310,7 +3368,7 @@ if(ST.get('tf-auto','1')==='1')setTimeout(()=>tfCheck(),2500);
 const views=['kom','tar','ocz','kre','czas','eur','kw','kk','wd','pom','sl','dr','zue','fa','um','osw','jed','pkt','zn','cp','new','moj','info','set','lock'];
 if(window.Capacitor){const ib=document.querySelector('#tabs [data-v=inst]');if(ib)ib.remove()}
 let curV='tar';
-function show(v){if(v==='ocz'&&!window.OCZ_ON){v='tar';try{history.replaceState(null,'',location.pathname)}catch(e){}}menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let euId=null;{const me=/^eur\/([a-z]{2})$/.exec(v);if(me){euId=me[1];v='eur'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];if(window.PRO_V&&PRO_V.includes(base)&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='eur'&&window.eurShow)eurShow(euId);if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',ocz:'tar',kre:'tar',czas:'pom',eur:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
+function show(v){if(v==='ocz'&&!window.OCZ_ON){v='tar';try{history.replaceState(null,'',location.pathname)}catch(e){}}const v0=v;menuClose();window.tfNavIn&&tfNavIn(v);window.tfSeen&&tfSeen(v);{const md=/^dr\/([\w-]+)$/.exec(v);if(md){window.drWant=md[1];v='dr'}}let wdId=null;{const mw=/^wd\/([a-z]+)$/.exec(v);if(mw){wdId=mw[1];v='wd'}}let euId=null;{const me=/^eur\/([a-z]{2})$/.exec(v);if(me){euId=me[1];v='eur'}}let hubV=null,hubId=null;{const mh=/^(pom|cp)\/([a-z]+)$/.exec(v);if(mh){hubV=mh[1];hubId=mh[2];v=hubV}else if(v==='pom'||v==='cp'){hubV=v}}{const base=/^z-\d+$/.test(v)?'zn':v.split('/')[0];const slOk=base==='sl'?!/^sl\/pol\/(pv|dg|dc|dz)\/[a-z0-9-]+/.test(v0):(window.PREV_V||[]).includes(base)&&v0===base;if(window.PRO_V&&PRO_V.includes(base)&&!slOk&&window.proOpen&&!proOpen()){window.proWant=v;v='lock'}}let svc=null;const ms=/^sl\/(pol|sg|psp)(?:\/(pv|dg|dc|dz)(?:\/([a-z0-9-]+))?)?$/.exec(v);let pv=null,bp=null;if(ms){svc=ms[1];if(svc==='pol'&&ms[2]){bp={pv:'v',dg:'g',dc:'h',dz:'k'}[ms[2]];pv=ms[3]||''}v='sl'}if(v==='dr'){window.drR&&drR();const bk=document.getElementById('drBk');if(bk)bk.hidden=!!window.drMenu;window.drMenu=false}if(v==='sl'&&window.slSet){slSet(svc);if(bp&&window.bkShow){slPanel(bp,1);(bp==='k'?dzShow:bkShow)(bp,pv||null);if(pv)setTimeout(()=>{const e=document.getElementById({v:'pvT',g:'dgT',h:'dcT',k:'dzT'}[bp]);window.scrollTo(0,e.getBoundingClientRect().top+scrollY-12)},0)}}if(v==='set'&&window.setShow)setShow();if(v==='eur'&&window.eurShow)eurShow(euId);if(v==='jed'&&window.jedShow)jedShow();if(v==='kw'&&window.kwHome)kwHome();if(v==='kk'&&window.kkHome)kkHome();if(v==='wd'&&window.wdShow){wdShow(wdId);window.scrollTo(0,0)}if(hubV&&window.hubShow)hubShow(hubV,hubId);if(v==='sl'&&window.kkBack)kkBack();const m=/^w-(\d+)$/.exec(v);if(m){openDet(+m[1]);return}const mz=/^z-(\d+)$/.exec(v);if(mz){openSign(+mz[1]);return}if($('det').classList.contains('on')){closeDet();if(!views.includes(v)||v===curV)return}if(!views.includes(v))v='tar';curV=v;window.curV_=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));const nv={kom:'tar',ocz:'tar',kre:'tar',czas:'pom',eur:'pom',kw:'tar',kk:'tar',wd:'tar',zue:'zn',fa:'pom',um:'pom',cp:'pom',dr:'sl'}[v]||v;document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));document.querySelectorAll('nav button').forEach(b=>b.dataset.v===nv?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const tb=document.querySelector('#tabs [aria-current]');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(0,0);window.tfAfter&&tfAfter(v);window.tfBackUpd&&tfBackUpd()}
 const navGo=e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=b.dataset.v;history.pushState(null,'',v==='tar'?location.pathname:'#'+v);show(v)};
 document.querySelector('nav').addEventListener('click',navGo);document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)location.hash=b.dataset.goto});$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');window.drMenu=!!b&&b.dataset.v==='dr'},true);$('tabs').addEventListener('click',navGo);
 function menuClose(){const m=$('menu');if(!m||!m.classList.contains('on'))return;m.classList.remove('on');$('mBtn').setAttribute('aria-expanded','false');document.body.style.overflow=''}
@@ -3340,7 +3398,18 @@ async function whatsNew(){const z=await getJ('');if(!z||!z.nazwa)return;const wa
  ST.set(stK,z.nazwa);if(was===z.nazwa||(was===null&&!old))return;
  updShow(`<span class="updb">Nowa wersja ${esc(z.nazwa)}</span><h3>Co nowego</h3>${allNotes(z,was)}<div class="upda"><button data-u="x">Super, dzięki</button></div>`)}
 // 2) Aktualizacja ze Sklepu Play (In-App Updates)
-async function playCheck(){if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='android'))return;
+async function iosCheck(){/* iPhone: porównanie z wersją w App Store i przejście do App Store */
+ let AU=null;try{if(Capacitor.registerPlugin)AU=Capacitor.registerPlugin('AppUpdate')}catch(e){}
+ if(!AU)return;let info;try{info=await AU.getAppUpdateInfo()}catch(e){return}
+ if(!info||info.updateAvailability!==2)return;
+ const code=String(info.availableVersionName||'');const sk=ST.get(skipK,'');if(sk){const [c,t]=sk.split('|');if(c===code&&Date.now()-(+t)<20*3600e3)return}
+ const z=(navigator.onLine&&await getJ(GHU))||null;const id=z&&z.iosAppId;if(!id)return;
+ updShow(`<span class="updb">Dostępna aktualizacja${code?' '+esc(code):''}</span><h3>Nowa wersja aplikacji</h3>${z?'<p class="updm">Co nowego:</p>'+noteHtml(z):''}<div class="upda"><button data-u="go">Otwórz App Store</button><button data-u="later" class="g">Później</button></div>`);
+ const card=box.querySelector('.card');
+ card.querySelector('[data-u="later"]').onclick=()=>{ST.set(skipK,code+'|'+Date.now());updHide()};
+ card.querySelector('[data-u="go"]').onclick=async()=>{try{await AU.openAppStore({appId:String(id)})}catch(e){location.href='https://apps.apple.com/app/id'+id}updHide()}}
+async function playCheck(){if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='ios')return iosCheck();
+ if(!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.getPlatform()==='android'))return;
  let AU=null;try{if(Capacitor.registerPlugin)AU=Capacitor.registerPlugin('AppUpdate')}catch(e){}
  if(!AU&&Capacitor.nativePromise){const c=m=>o=>Capacitor.nativePromise('AppUpdate',m,o||{});AU={getAppUpdateInfo:c('getAppUpdateInfo'),startFlexibleUpdate:c('startFlexibleUpdate'),completeFlexibleUpdate:c('completeFlexibleUpdate'),performImmediateUpdate:c('performImmediateUpdate'),openAppStore:c('openAppStore'),addListener:async()=>{}}}
  if(!AU)return;
@@ -4393,17 +4462,17 @@ function load(){if(D)return Promise.resolve(D);
  return window.tfData('zagranica.json','kraje',j=>{D=j;window.EURD=j.kraje;window.tfIdxReset&&tfIdxReset();render()})}
 const OPL={winieta:['Winieta','euw'],bramki:['Płatne drogi','eub'],brak:['Bez winiety','eufr']};
 function list(){
- const K=(D.kraje||[]).filter(c=>{if(chip==='sas'&&!SAS.includes(c.id))return false;if(chip==='kam'&&!c.kam)return false;if(chip&&chip!=='sas'&&chip!=='kam'&&c.g!==chip)return false;
+ const K=(D.kraje||[]).filter(c=>{if(chip==='sas'&&!SAS.includes(c.id))return false;if(chip==='kam'&&!(c.kam&&c.kam.t==='wszyscy'))return false;if(chip&&chip!=='sas'&&chip!=='kam'&&c.g!==chip)return false;
   if(q){const n=N(c.n+' '+c.id+' '+(c.wyp||[]).join(' '));return N(q).split(/\s+/).every(w=>n.includes(w))}return true});
  const ch=[['','Wszystkie'],['sas','Sąsiedzi Polski'],['UE','Unia Europejska'],['EOG/EFTA','Szwajcaria, Norwegia…'],['poza UE','Poza UE'],['kam','Kamizelki dla wszystkich']];
  return `<div class="search eus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="euQ" type="search" placeholder="Szukaj państwa, np. Niemcy, Chorwacja" value="${E(q)}" autocomplete="off" aria-label="Szukaj państwa"></div>
- <div class="euch" role="group" aria-label="Filtr państw">${ch.map(([k,l])=>`<button type="button" data-euc="${k}" aria-pressed="${k===chip}">${l}</button>`).join('')}</div>
+ <div class="euch" role="group" aria-label="Filtr państw">${ch.map(([k,l])=>`<button type="button" data-euc="${k}" aria-pressed="${k===chip}">${tfIc(k)}<span>${l}</span></button>`).join('')}</div>
  <details class="eupw"><summary><b>Przed wyjazdem za granicę</b><span>dokumenty, zestaw do auta, mandaty z UE</span></summary>
   <h4>Dokumenty</h4><ul>${(D.ogolne.dok||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul>
   <h4>Zestaw, który warto mieć w każdym kraju</h4><ul class="euok">${(D.ogolne.zestaw||[]).map(x=>`<li>${E(x)}</li>`).join('')}</ul>
   ${D.ogolne.kam?`<h4>Kamizelki odblaskowe</h4><p>${E(D.ogolne.kam)}</p>`:''}<p class="eunote">${E(D.ogolne.eu||'')}</p></details>
  <p class="eucnt">${K.length} ${K.length===1?'państwo':(K.length%10>=2&&K.length%10<=4&&(K.length%100<10||K.length%100>=20))?'państwa':'państw'}</p>
- <div class="eugrid">${K.map(c=>{const o=c.opl&&OPL[c.opl.t];return`<a class="eut" href="#eur/${c.id}"><span class="euf" aria-hidden="true">${c.f}</span><span class="eun"><b>${E(c.n)}</b><small>${c.ostrz?'⚠ ostrzeżenie MSZ':c.pr&&c.pr.zab?`${short(c.pr.zab)}/${short(c.pr.poza)}/${short(c.pr.aut)} km/h · ${E(alk0(c))}`:'zobacz szczegóły'}</small></span>${c.kam?'<i class="eukm">kamizelki dla wszystkich</i>':''}${c.ruch==='L'?'<i class="eul">ruch lewostronny</i>':''}${o?`<i class="${o[1]}">${o[0]}</i>`:''}</a>`}).join('')||'<p class="empty">Brak takiego państwa.</p>'}</div>
+ <div class="eugrid">${K.map(c=>{const o=c.opl&&OPL[c.opl.t];return`<a class="eut" href="#eur/${c.id}"><span class="euf" aria-hidden="true">${c.f}</span><span class="eun"><b>${E(c.n)}</b><small>${c.ostrz?'⚠ ostrzeżenie MSZ':c.pr&&c.pr.zab?`${short(c.pr.zab)}/${short(c.pr.poza)}/${short(c.pr.aut)} km/h · ${E(alk0(c))}`:'zobacz szczegóły'}</small></span>${c.kam&&c.kam.t==='wszyscy'?'<i class="eukm">kamizelki dla wszystkich</i>':''}${c.ruch==='L'?'<i class="eul">ruch lewostronny</i>':''}${o?`<i class="${o[1]}">${o[0]}</i>`:''}</a>`}).join('')||'<p class="empty">Brak takiego państwa.</p>'}</div>
  <p class="note">Dane: Komisja Europejska – serwis Your Europe (informacje przekazane przez władze państw UE, EOG i Szwajcarii) oraz MSZ. Stan na ${E(fd(D.stan))}. Przepisy w innych krajach zmieniają się – przed wyjazdem sprawdź stronę źródłową przy danym państwie.</p>`}
 const fd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(s||'')};
 const box=(t,ic,body)=>body?`<section class="eubx"><h3>${ic}${E(t)}</h3>${body}</section>`:'';
@@ -4424,7 +4493,7 @@ function det(c){
  ${c.ostrz?`<div class="euw8">${IC.w}<div><b>Ostrzeżenie</b><p>${E(c.ostrz)}</p><a href="https://www.gov.pl/web/dyplomacja" target="_blank" rel="noopener">Komunikaty MSZ ›</a></div></div>`:''}
  ${c.pods?'<p class="eupods">Dane podstawowe – przed wyjazdem koniecznie sprawdź aktualne przepisy.</p>':''}
  ${st}
- ${c.kam?`<div class="eukam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 4-2 2v12H7V9L5 7z"/><path d="M7 13h10M7 17h10"/></svg><div><b>Kamizelki dla wszystkich osób w aucie</b><p>${E(c.kam.txt)}</p></div></div>`:''}
+ ${c.kam?`<div class="eukam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 4-2 2v12H7V9L5 7z"/><path d="M7 13h10M7 17h10"/></svg><div><b>${c.kam.t==='wszyscy'?'Kamizelki dla wszystkich osób w aucie':'Kamizelka odblaskowa – obowiązek kierowcy'}</b><p>${E(c.kam.txt)}</p></div></div>`:''}
  ${box('Obowiązkowe wyposażenie auta',IC.w,c.pr&&c.pr.zab||c.wyp.length||c.zal.length?wyp:'')}
  ${box('Ograniczenia prędkości',IC.s,prd)}
  ${box('Alkohol',IC.a,alk)}
