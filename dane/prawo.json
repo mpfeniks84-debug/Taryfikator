@@ -1,6 +1,6 @@
 {
  "_instrukcja": "Zmiany przepisów w zakładce Menu → Zmiany w przepisach. Edytuj na GitHubie plik dane/prawo.json – aplikacja pobiera go przy starcie, bez aktualizacji. Pola: data (RRRR-MM-DD, do sortowania), kiedy (tekst, opcjonalnie – np. 'styczeń'), tytul, tresc (linie zaczynające się od '- ' to punkty, **tekst** to pogrubienie), zrodlo (Dz.U.), link (opcjonalnie: #kk, #kw, #zn, #pkt, #sl/pol/pv/<temat> albo https://...), linkTekst. 'zapowiedzi' = zmiany, które jeszcze nie obowiązują – po dacie wejścia w życie same przechodzą do listy zmian.",
- "stan": "2026-12-23",
+ "stan": "2026-12-26",
  "zapowiedzi": [
   {
    "data": "2027-01-01",
@@ -9,6 +9,18 @@
    "zrodlo": "Dz.U. 2026 poz. 875, art. 11 – od 1.01.2027",
    "link": "#sl/pol/pv/imz",
    "linkTekst": "Imprezy masowe w Prewencji"
+  },
+  {
+   "data": "2027-01-01",
+   "tytul": "Usunięcie pojazdu z drogi i parking – maksymalne stawki na 2027 r.",
+   "tresc": "Najwyższe stawki, jakie może ustalić rada powiatu (usunięcie / każda doba przechowywania):\n- rower, motorower, hulajnoga elektryczna, UTO – **184 zł / 36 zł**\n- motocykl – **358 zł / 50 zł**\n- pojazd do 3,5 t – **770 zł / 67 zł**\n- powyżej 3,5 t do 7,5 t – **962 zł / 89 zł**\n- powyżej 7,5 t do 16 t – **1357 zł / 126 zł**\n- powyżej 16 t – **1999 zł / 221 zł**\n- pojazd z materiałami niebezpiecznymi – **2431 zł / 321 zł**\nOpłaty w danym powiecie mogą być niższe.",
+   "zrodlo": "M.P. 2026 poz. 727 (art. 130a ust. 6c p.r.d.) – stawki na 2027 r."
+  },
+  {
+   "data": "2027-01-18",
+   "tytul": "Rejestracja pojazdu – wniosek przez internet",
+   "tresc": "- Wniosek o rejestrację pojazdu składa się przez usługę internetową ministra do spraw informatyzacji albo w urzędzie na formularzu elektronicznym wypełnianym przez starostę (nowy art. 73 ust. 1ab p.r.d.)\n- Przy pierwszej rejestracji auta z innego państwa UE urząd porównuje dokumenty z danymi z zagranicznej bazy, jeśli są dostępne (nowy art. 72a p.r.d.)\n- Do spraw rozpoczętych wcześniej stosuje się dotychczasowe przepisy",
+   "zrodlo": "Dz.U. 2025 poz. 1734 i Dz.U. 2026 poz. 1582 – od 18.01.2027"
   },
   {
    "data": "2027-03-01",
@@ -23,6 +35,13 @@
    "tytul": "Alkohol – zakaz sprzedaży na wynos w nocy i obowiązek sprawdzania wieku",
    "tresc": "- Zakaz sprzedaży napojów alkoholowych przeznaczonych do spożycia poza miejscem sprzedaży między 22.00 a 6.00 w całym kraju (nowy art. 14 ust. 1b ustawy o wychowaniu w trzeźwości; wyjątki: wolne obszary celne i strefy zastrzeżone lotnisk)\n- Przy wątpliwości co do pełnoletności sprzedawca **musi** żądać dokumentu, a gdy go nie dostanie – odmówić sprzedaży (art. 15 ust. 2 i 3)\n- Zakaz sprzedaży alkoholu w postaci innej niż płyn, np. w proszku (art. 14¹, kara – art. 45⁴)\n- Zakaz sprzedaży i podawania alkoholu na terenie zakładów leczniczych (art. 14 ust. 1 pkt 1a)",
    "zrodlo": "Dz.U. 2026 poz. 1703 – od 1.06.2027 (część przepisów o opakowaniach i reklamie później)"
+  },
+  {
+   "data": "2027-12-31",
+   "kiedy": "dnia, który nie jest jeszcze znany – PROJEKT,",
+   "tytul": "PROJEKT: nowy taryfikator mandatów (jeszcze nie obowiązuje)",
+   "tresc": "MSWiA pracuje nad zmianą kwot mandatów. To **projekt** – do dnia ogłoszenia w Dzienniku Ustaw obowiązują dotychczasowe stawki pokazane w aplikacji. Nowe mają wejść w życie 14 dni po ogłoszeniu; według zapowiedzi – na początku 2027 r. Najważniejsze propozycje (według doniesień prasowych, kwoty mogą się zmienić):\n- niedozwolone zatrzymanie i postój – w wielu przypadkach 300 zł zamiast 100 zł\n- przejazd kolejowy (art. 97a k.w.) – 4000 zł, w recydywie 5000 zł\n- drift i jazda na jednym kole – 1500 zł, a przy spowodowaniu zagrożenia 2500 zł\n- nadmierny hałas lub spaliny – od 200 do 1000 zł\n- dopuszczenie do jazdy osoby bez uprawnień – 1000 zł\n- dziecko bez fotelika – 300 zł za każde dziecko",
+   "zrodlo": "Projekt nr 113 w wykazie prac legislacyjnych – stan na 26.12.2026"
   },
   {
    "data": "2029-10-01",
@@ -41,12 +60,24 @@
    "zrodlo": "Dz.U. 2026 poz. 1646 – od 23.12.2026"
   },
   {
+   "data": "2026-12-22",
+   "tytul": "Sprawy o wykroczenia w sądzie – wyższe koszty",
+   "tresc": "Zryczałtowane wydatki, którymi sąd może obciążyć ukaranego (np. po odmowie przyjęcia mandatu), wzrosły:\n- postępowanie zwyczajne lub przyspieszone – **300 zł** (było 100 zł), a przy skazaniu bez rozprawy **150 zł** (było 50 zł)\n- postępowanie nakazowe – **150 zł** (było 50 zł)\n- sąd drugiej instancji – **150 zł** (było 50 zł)\n- czynności wyjaśniające – **50 zł** (było 20 zł)\n- wniosek o wznowienie postępowania – **300 zł** (było 100 zł)",
+   "zrodlo": "Dz.U. 2026 poz. 1631 (zmiana Dz.U. 2017 poz. 2467)"
+  },
+  {
    "data": "2026-12-18",
    "tytul": "k.p.k. – dane świadka i pokrzywdzonego w protokole",
    "tresc": "- W protokole przesłuchania świadka i pokrzywdzonego nie wpisuje się już miejsca zamieszkania, miejsca pracy, numeru telefonu, e-maila, numeru PESEL ani danych dokumentu tożsamości – te dane trafiają do **załącznika do protokołu**, przechowywanego w załączniku adresowym do akt (**art. 148a § 1 k.p.k.**)\n- PESEL ustala się z dokumentu tożsamości albo powiadomienia o nadaniu PESEL; miejsce zamieszkania, telefon i e-mail – na podstawie **pisemnego oświadczenia świadka** (**art. 191 § 1a k.p.k.**)\n- Odstąpienie od tych zasad – zarządzenie z uzasadnieniem (art. 148a § 4 i 4a)\n- Do protokołów sporządzonych wcześniej stosuje się dotychczasowe brzmienie",
    "zrodlo": "Dz.U. 2026 poz. 1600",
    "link": "#dr/kpk-zalacznik-adresowy",
    "linkTekst": "Wzór załącznika do protokołu"
+  },
+  {
+   "data": "2026-12-18",
+   "tytul": "Kierowcy cystern z paliwem – czasowe odstępstwa od czasu jazdy",
+   "tresc": "Od 18.12.2026 do 16.01.2027, tylko dla kierowców z zaświadczeniem ADR na przewóz w cysternach, w krajowym przewozie paliw płynnych:\n- jazda do 11 godzin dziennie, 60 godzin tygodniowo i 96 godzin w dwóch kolejnych tygodniach\n- przerwa co najmniej 45 minut po 5,5 godziny jazdy\n- skorzystanie z odstępstwa kierowca wpisuje ręcznie na odwrocie wykresówki lub wydruku z tachografu",
+   "zrodlo": "M.P. 2026 poz. 1251"
   },
   {
    "data": "2026-11-21",
