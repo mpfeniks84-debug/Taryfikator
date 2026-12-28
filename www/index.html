@@ -796,7 +796,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
    <div id="slPd">
     <div class="search" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="slQ" type="search" placeholder="Wyszukaj plik" aria-label="Wyszukaj plik" autocomplete="off"></div>
     <div class="dgrid" id="slGrid"></div>
-    <p class="note" style="margin-top:12px">Oficjalne teksty z Dziennika Ustaw i Dziennika Urzędowego KGP, pobierane przy każdej wersji aplikacji. Formularzy wewnętrznych nieopublikowanych w dziennikach urzędowych nie ma w aplikacji. Wiążące są przepisy w wersji urzędowej.</p>
+    <p class="note" style="margin-top:12px">Oficjalne teksty z Dziennika Ustaw i Dziennika Urzędowego KGP, pobierane przy każdej wersji aplikacji. Protokoły w sprawach o wykroczenia (Mp-17, Mp-19), załącznik adresowy i pouczenie Mp-53 pochodzą ze strony Policji (policja.pl). Innych formularzy wewnętrznych nie ma w aplikacji. Wiążące są przepisy w wersji urzędowej.</p>
    </div>
    <div id="slPw" hidden><div id="kwBox">
     <div class="search" style="margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="kwQ" type="search" placeholder="Szukaj wykroczenia: słowo, fraza lub nr art." aria-label="Szukaj wykroczenia w Kodeksie wykroczeń" autocomplete="off"></div>
@@ -808,7 +808,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
     <div class="search" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="drQ" type="search" placeholder="Szukaj druku: protokół, pouczenie, NK-A…" aria-label="Szukaj druku" autocomplete="off"></div>
     <div class="chips drch ctbr" id="drC"></div>
     <div id="drL"></div>
-    <p class="note" style="margin-top:12px">Wzory z Dziennika Ustaw i Dziennika Urzędowego KGP – wycinane z urzędowych aktów. Formularzy wewnętrznych nieopublikowanych w dziennikach urzędowych nie ma w aplikacji. Wszystkie druki wszystkich służb znajdziesz też w Służby → Druki i wzory.</p>
+    <p class="note" style="margin-top:12px">Wzory z Dziennika Ustaw i Dziennika Urzędowego KGP – wycinane z urzędowych aktów. Protokoły w sprawach o wykroczenia (Mp-17, Mp-19), załącznik adresowy i pouczenie Mp-53 pochodzą ze strony Policji (policja.pl). Innych formularzy wewnętrznych nie ma w aplikacji. Wszystkie druki wszystkich służb znajdziesz też w Służby → Druki i wzory.</p>
    </div>
    <div id="slPv" hidden>
     <div id="pvHub">
@@ -1075,7 +1075,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
   <div class="search" style="margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="drAQ" type="search" placeholder="Szukaj: protokół, pouczenie, NK-A, pokwitowanie…" aria-label="Szukaj druku" autocomplete="off"></div>
   <div class="chips drch ctbr" id="drAC"></div>
   <div id="drAL"></div>
-  <p class="note" style="margin-top:12px">Wzory urzędowe pochodzą z Dziennika Ustaw i Dziennika Urzędowego KGP i są wycinane z aktów przy każdej wersji aplikacji. Druki „Dla kierowców” to wzory pomocnicze. Formularzy wewnętrznych nieopublikowanych w dziennikach urzędowych nie ma w aplikacji.</p>
+  <p class="note" style="margin-top:12px">Wzory urzędowe pochodzą z Dziennika Ustaw i Dziennika Urzędowego KGP i są wycinane z aktów przy każdej wersji aplikacji. Druki „Dla kierowców” to wzory pomocnicze. Protokoły w sprawach o wykroczenia (Mp-17, Mp-19), załącznik adresowy i pouczenie Mp-53 pochodzą ze strony Policji (policja.pl). Innych formularzy wewnętrznych nie ma w aplikacji.</p>
  </div>
 </div></section>
 <div id="dsh" role="dialog" aria-modal="true" aria-label="Dokument"><div class="card" id="dshC"></div></div>
@@ -3166,7 +3166,12 @@ const DR=[
   ['kpk-pouczenie-pokrzywdzony-18','pol sg','Pouczenie pokrzywdzonego poniżej 18 lat','zał. 4','2024/1658'],
   ['kpk-pouczenie-swiadek','pol sg','Pouczenie świadka','zał. 5','2024/1658'],
   ['kpk-pouczenie-swiadek-18','pol sg','Pouczenie świadka poniżej 18 lat','zał. 6','2024/1658'],
-  ['kpk-zalacznik-adresowy','pol sg','Załącznik do protokołu przesłuchania – dane adresowe świadka / pokrzywdzonego','wzór pomocniczy · art. 148a § 1 i art. 191 § 1a k.p.k. · od 18.12.2026 (Dz.U. 2026 poz. 1600)','',1]]],
+  ['kpk-zalacznik-adresowy','pol sg','Załącznik do protokołu przesłuchania w sprawie karnej – dane adresowe świadka / pokrzywdzonego','wzór pomocniczy, nieurzędowy · art. 148a § 1 i art. 191 § 1a k.p.k. · od 18.12.2026 (Dz.U. 2026 poz. 1600)','',1]]],
+ ['Wykroczenia – protokoły (wzory z 16.12.2026)','Wykroczenia',[
+  ['mp-19-protokol-przesluchania-swiadka','pol','Protokół przesłuchania świadka / biegłego (Mp-19)','wzór ze strony Policji (policja.pl) z 16.12.2026 · bez pól na PESEL i dokument tożsamości, te dane wpisuje się w załączniku adresowym','',1],
+  ['mp-17-protokol-zawiadomienia-o-wykroczeniu','pol','Protokół przyjęcia zawiadomienia o wykroczeniu / żądania ścigania (Mp-17)','wzór ze strony Policji (policja.pl) z 16.12.2026 · bez pól na PESEL i dokument tożsamości','',1],
+  ['mp-zalacznik-adresowy','pol','Załącznik nr … do protokołu – załącznik adresowy','wzór ze strony Policji (policja.pl) z 16.12.2026 · PESEL, dokument tożsamości, adres i dane kontaktowe świadka, pokrzywdzonego, zawiadamiającego, biegłego · art. 37 § 13 k.p.s.w. w zw. z art. 148a k.p.k.','',1],
+  ['mp-53-pouczenie-pokrzywdzonego','pol','Pouczenie pokrzywdzonego w sprawach o wykroczenia (Mp-53)','wzór ze strony Policji (policja.pl) z 16.12.2026','',1]]],
  ['Przemoc domowa – Niebieska Karta','Przemoc domowa',[
   ['nk-a','pol','Niebieska Karta – A','wszczęcie procedury · Dz.U. 2023 poz. 1870, zał. 1','2023/1870'],
   ['nk-b','pol','Niebieska Karta – B','informacja dla osoby doznającej przemocy · zał. 2','2023/1870'],
@@ -3199,7 +3204,7 @@ const fileOf=d=>{if(typeof d[5]==='string')return d[5];const j=DRJ&&DRJ.druki&&D
 const rowH=d=>{const f=fileOf(d),j=DRJ&&DRJ.druki&&DRJ.druki[d[0]];
  return`<div class="drr"><b>${esc(d[2])}</b><span>${esc(d[3])}${j&&j.strony?' · '+j.strony+' str.':''}</span><div class="acts">${f?`<button data-a="v" data-id="${d[0]}">Pokaż</button><button data-a="p" data-id="${d[0]}">Drukuj</button><button data-a="s" data-id="${d[0]}" class="g">Pobierz</button>`:`<a href="https://eli.gov.pl/eli/DU/${d[4]}/ogl" target="_blank" rel="noopener" class="g">Otwórz w Dzienniku Ustaw</a>`}</div></div>`};
 const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
-const drChip={sl:'',all:''};const DRI={"": "<path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/>", "Zatrzymanie": "<circle cx=\"8\" cy=\"12\" r=\"3.5\"/><circle cx=\"16\" cy=\"12\" r=\"3.5\"/><path d=\"M11.5 12h1\"/>", "Dochodzenia": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4\"/><circle cx=\"11\" cy=\"13\" r=\"3\"/><path d=\"m13.2 15.2 2.3 2.3\"/>", "Przemoc domowa": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z\"/>", "Drogówka": "<path d=\"M8 3 4 21M16 3l4 18M12 4v3M12 10v3M12 16v3\"/>", "Kierowcy": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M3.5 10.5H10M14 10.5h6.5M12 14v7\"/>", "_": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h6M9 16h4\"/>", "Imprezy i zgromadzenia": "<path d=\"M4 21v-8M4 13l6-9 2 3 4-3v9l-4 3-2-3z\"/><path d=\"M15 21v-4M19 21v-6\"/>"};
+const drChip={sl:'',all:''};const DRI={"": "<path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/>", "Zatrzymanie": "<circle cx=\"8\" cy=\"12\" r=\"3.5\"/><circle cx=\"16\" cy=\"12\" r=\"3.5\"/><path d=\"M11.5 12h1\"/>", "Dochodzenia": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4\"/><circle cx=\"11\" cy=\"13\" r=\"3\"/><path d=\"m13.2 15.2 2.3 2.3\"/>", "Przemoc domowa": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M12 17.5s-3-1.8-3-3.7a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.9-3 3.7-3 3.7z\"/>", "Drogówka": "<path d=\"M8 3 4 21M16 3l4 18M12 4v3M12 10v3M12 16v3\"/>", "Kierowcy": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M3.5 10.5H10M14 10.5h6.5M12 14v7\"/>", "_": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h6M9 16h4\"/>", "Wykroczenia": "<path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h6M9 16h3\"/><path d=\"m13.5 17 1.5 1.5 3-3\"/>", "Imprezy i zgromadzenia": "<path d=\"M4 21v-8M4 13l6-9 2 3 4-3v9l-4 3-2-3z\"/><path d=\"M15 21v-4M19 21v-6\"/>"};
 function drRender(L,CH,Q,svc,key){const q=nrm(Q.value.trim()),ch=drChip[key];
  const groups=DR.map(([g,c,l])=>[g,c,l.filter(d=>(!svc||d[1].split(' ').includes(svc))&&(!q||nrm(g+' '+d[2]+' '+d[3]).includes(q)))]).filter(x=>x[2].length);
  const cats=[...new Set(DR.filter(([g,c,l])=>l.some(d=>!svc||d[1].split(' ').includes(svc))).map(x=>x[1]))];
