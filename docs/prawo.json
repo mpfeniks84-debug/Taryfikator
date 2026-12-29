@@ -1,6 +1,6 @@
 {
  "_instrukcja": "Zmiany przepisów w zakładce Menu → Zmiany w przepisach. Edytuj na GitHubie plik dane/prawo.json – aplikacja pobiera go przy starcie, bez aktualizacji. Pola: data (RRRR-MM-DD, do sortowania), kiedy (tekst, opcjonalnie – np. 'styczeń'), tytul, tresc (linie zaczynające się od '- ' to punkty, **tekst** to pogrubienie), zrodlo (Dz.U.), link (opcjonalnie: #kk, #kw, #zn, #pkt, #sl/pol/pv/<temat> albo https://...), linkTekst. 'zapowiedzi' = zmiany, które jeszcze nie obowiązują – po dacie wejścia w życie same przechodzą do listy zmian.",
- "stan": "2026-12-26",
+ "stan": "2026-12-29",
  "zapowiedzi": [
   {
    "data": "2027-01-01",
@@ -15,6 +15,12 @@
    "tytul": "Usunięcie pojazdu z drogi i parking – maksymalne stawki na 2027 r.",
    "tresc": "Najwyższe stawki, jakie może ustalić rada powiatu (usunięcie / każda doba przechowywania):\n- rower, motorower, hulajnoga elektryczna, UTO – **184 zł / 36 zł**\n- motocykl – **358 zł / 50 zł**\n- pojazd do 3,5 t – **770 zł / 67 zł**\n- powyżej 3,5 t do 7,5 t – **962 zł / 89 zł**\n- powyżej 7,5 t do 16 t – **1357 zł / 126 zł**\n- powyżej 16 t – **1999 zł / 221 zł**\n- pojazd z materiałami niebezpiecznymi – **2431 zł / 321 zł**\nOpłaty w danym powiecie mogą być niższe.",
    "zrodlo": "M.P. 2026 poz. 727 (art. 130a ust. 6c p.r.d.) – stawki na 2027 r."
+  },
+  {
+   "data": "2027-01-07",
+   "tytul": "Usługi hotelarskie: mniej wykroczeń w Kodeksie wykroczeń",
+   "tresc": "- Uchylone zostaną pkt 2 i 3 w art. 60¹ § 4 k.w. (wykroczenia związane z usługami hotelarskimi)\n- Reszta zmian dotyczy ustawy o usługach hotelarskich; część z nich wejdzie w życie dopiero 1.01.2028",
+   "zrodlo": "Dz.U. 2026 poz. 1775 – od 7.01.2027"
   },
   {
    "data": "2027-01-18",
@@ -41,7 +47,7 @@
    "kiedy": "dnia, który nie jest jeszcze znany – PROJEKT,",
    "tytul": "PROJEKT: nowy taryfikator mandatów (jeszcze nie obowiązuje)",
    "tresc": "MSWiA pracuje nad zmianą kwot mandatów. To **projekt** – do dnia ogłoszenia w Dzienniku Ustaw obowiązują dotychczasowe stawki pokazane w aplikacji. Nowe mają wejść w życie 14 dni po ogłoszeniu; według zapowiedzi – na początku 2027 r. Najważniejsze propozycje (według doniesień prasowych, kwoty mogą się zmienić):\n- niedozwolone zatrzymanie i postój – w wielu przypadkach 300 zł zamiast 100 zł\n- przejazd kolejowy (art. 97a k.w.) – 4000 zł, w recydywie 5000 zł\n- drift i jazda na jednym kole – 1500 zł, a przy spowodowaniu zagrożenia 2500 zł\n- nadmierny hałas lub spaliny – od 200 do 1000 zł\n- dopuszczenie do jazdy osoby bez uprawnień – 1000 zł\n- dziecko bez fotelika – 300 zł za każde dziecko",
-   "zrodlo": "Projekt nr 113 w wykazie prac legislacyjnych – stan na 26.12.2026"
+   "zrodlo": "Projekt nr 113 w wykazie prac legislacyjnych – stan na 29.12.2026"
   },
   {
    "data": "2029-10-01",

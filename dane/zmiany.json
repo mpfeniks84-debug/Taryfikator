@@ -1,16 +1,25 @@
 {
- "nazwa": "1.5.8",
- "data": "2026-12-23",
+ "nazwa": "1.5.9",
+ "data": "2026-12-30",
  "wymuszona": false,
  "zmiany": [
-  "Nowość: po pierwszej instalacji wersja PRO jest za darmo przez 3 dni – na ekranie głównym widać, ile zostało do końca okresu próbnego",
-  "Nowość: abonament roczny PRO za 49,99 zł (2 miesiące gratis w porównaniu z miesięcznym za 4,99 zł)",
-  "Okres próbny jest przypisany do telefonu, więc ponowna instalacja go nie odnawia (aplikacja wysyła tylko zaszyfrowany skrót identyfikatora urządzenia – szczegóły w polityce prywatności)",
-  "Za darmo, bez wersji PRO: umowa kupna-sprzedaży pojazdu i oświadczenie sprawcy kolizji",
-  "Działy PRO (Służby, Pomoce, Znaki, Jazda za granicą, Druki i inne) można przejrzeć bez PRO – widać, co w nich jest, a otwarcie treści wymaga wersji PRO",
-  "Nowy wygląd podpowiedzi i filtrów – z ikonami, większe i wygodniejsze do kliknięcia"
+  "Za darmo: wszystkie znaki drogowe, druki i wzory, zmiany w przepisach oraz „Sprawdź online”. Nadal bez opłat są też mandaty, punkty karne, pierwsza pomoc, umowa kupna-sprzedaży i oświadczenie sprawcy kolizji",
+  "Nowe druki w sprawach o wykroczenia: protokół przesłuchania, przyjęcie zawiadomienia i załącznik adresowy (wzory z 16.12.2026)",
+  "Sprawdzone wszystkie kwoty mandatów i punkty karne (stan na 29.12.2026), poprawione kwoty m.in. za psa bez smyczy, ogień w lesie i nieodśnieżony chodnik",
+  "Aplikacja zużywa mniej internetu i działa także wtedy, gdy serwer z aktualizacjami jest niedostępny"
  ],
  "historia": [
+  {
+   "nazwa": "1.5.8",
+   "zmiany": [
+    "Nowość: po pierwszej instalacji wersja PRO jest za darmo przez 3 dni – na ekranie głównym widać, ile zostało do końca okresu próbnego",
+    "Nowość: abonament roczny PRO za 49,99 zł (2 miesiące gratis w porównaniu z miesięcznym za 4,99 zł)",
+    "Okres próbny jest przypisany do telefonu, więc ponowna instalacja go nie odnawia (aplikacja wysyła tylko zaszyfrowany skrót identyfikatora urządzenia – szczegóły w polityce prywatności)",
+    "Za darmo, bez wersji PRO: umowa kupna-sprzedaży pojazdu i oświadczenie sprawcy kolizji",
+    "Działy PRO (Służby, Pomoce, Znaki, Jazda za granicą, Druki i inne) można przejrzeć bez PRO – widać, co w nich jest, a otwarcie treści wymaga wersji PRO",
+    "Nowy wygląd podpowiedzi i filtrów – z ikonami, większe i wygodniejsze do kliknięcia"
+   ]
+  },
   {
    "nazwa": "1.5.7",
    "zmiany": [
