@@ -763,12 +763,12 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
   <div id="slLock" class="pw">
    <span class="badge">WERSJA PRO</span>
    <h3 id="lkTitle">Odblokuj wersję PRO</h3>
-   <p style="margin:0;color:var(--mut)">Mandaty, punkty karne, znaki drogowe, druki, pierwsza pomoc, umowa kupna-sprzedaży, oświadczenie sprawcy kolizji i zmiany w przepisach są za darmo. W wersji PRO masz całą resztę.</p>
+   <p style="margin:0;color:var(--mut)">Mandaty, punkty karne, znaki drogowe, druki, wzory dokumentów, pierwsza pomoc, umowa kupna-sprzedaży, oświadczenie sprawcy kolizji i zmiany w przepisach są za darmo. W wersji PRO masz całą resztę.</p>
    <ul>
     <li><b>Służby</b> – Policja, Straż Graniczna, PSP: ustawy w PDF, poradniki krok po kroku, użycie ŚPB, Dzielnicowy i Niebieska Karta</li>
     <li><b>Wyszukiwarki</b> – Kodeks wykroczeń, k.k. i k.p.k., kreator kwalifikacji, kody wykroczeń, jednostki Policji</li>
     <li><b>Pomoce</b> – kalkulatory (prędkość, alkohol), prawo jazdy, zatrzymanie dokumentów, liczniki czasu</li>
-    <li><b>Kierowcy</b> – jazda za granicą, znaki w krajach UE, czas pracy kierowców, zabezpieczenia dokumentów</li>
+    <li><b>Kierowcy</b> – jazda za granicą, znaki w krajach UE, czas pracy kierowców</li>
    </ul>
    <div class="plans" id="slPlans" role="radiogroup" aria-label="Wybierz abonament">
     <button type="button" class="plan" data-plan="roczny" role="radio" aria-checked="true"><i class="ptag">2 miesiące gratis</i><b>Roczny</b><span class="pp" id="slPriceY">49,99 zł</span><small>za rok · wychodzi ok. 4,17 zł/mies.</small></button>
@@ -2321,10 +2321,10 @@ const SUB_ID=IOS?'pl.taryfikator.mandaty.pro.miesieczny':'pro_abonament',PLAN_ID
 /* plany: Android – jeden abonament z dwoma planami podstawowymi; iPhone – dwa produkty w jednej grupie */
 const PLANS={miesieczny:{ios:'pl.taryfikator.mandaty.pro.miesieczny',nazwa:'miesięczny'},roczny:{ios:'pl.taryfikator.mandaty.pro.roczny',nazwa:'roczny'}};
 const SUB_IDS=IOS?Object.values(PLANS).map(x=>x.ios):[SUB_ID];let planSel='roczny'; // abonament miesięczny; pro_sluzby = dawny zakup jednorazowy (nadal honorowany)
-// podział ustalony przez autora 29.12.2026. Za darmo: Mandaty, Punkty, Znaki, Druki, Komunikaty, Zmiany w przepisach, Licznik, Pierwsza pomoc, Umowa, Oświadczenie, Ustawienia, O aplikacji
+// podział ustalony przez autora 29.12.2026. Za darmo: Mandaty, Punkty, Znaki, Druki, Wzory dokumentów, Komunikaty, Zmiany w przepisach, Licznik, Pierwsza pomoc, Umowa, Oświadczenie, Ustawienia, O aplikacji
 /* działy, do których można wejść za darmo, ale treść jest PRO (wyjątki: Druki w Służbach, „Sprawdź online” w Pomocach) */
 const PREV_V=window.PREV_V=['sl','pom','jed'];
-const PRO_V=window.PRO_V=['ocz','kre','czas','eur','kw','kk','wd','zue','pom','sl','cp','jed'];
+const PRO_V=window.PRO_V=['ocz','kre','czas','eur','kw','kk','zue','pom','sl','cp','jed'];
 const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(p,m,o)=>CAP.nativePromise(p,m,o||{});
 const PREVIEW=!NATIVE&&!/github\.io$/i.test(location.hostname);
