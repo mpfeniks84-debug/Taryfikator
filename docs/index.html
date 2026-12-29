@@ -2365,7 +2365,7 @@ async function trialStart(){if(!NATIVE||IOS||!/^https:/.test(TRIAL_API))return;
  }catch(e){}finally{if(was!==trialOk())render();else trialBar()}}
 function trialBar(){const b=document.getElementById('trialBar');if(!b)return;const on=trialOk()&&!pro&&!rev&&!tstOk()&&!TEST_OPEN;b.hidden=!on;if(!on)return;
  const ms=Date.parse(trial.end)-Date.now(),h=Math.ceil(ms/36e5),d=Math.ceil(ms/864e5);
- b.querySelector('b').textContent=h<=24?('zostało '+h+' '+(h===1?'godzina':(h%10>=2&&h%10<=4&&(h%100<10||h%100>=20)?'godziny':'godzin'))):('zostały '+d+' dni');}
+ b.querySelector('b').textContent=h<=24?((h===1?'została ':(h%10>=2&&h%10<=4&&(h%100<10||h%100>=20))?'zostały ':'zostało ')+h+' '+(h===1?'godzina':(h%10>=2&&h%10<=4&&(h%100<10||h%100>=20)?'godziny':'godzin'))):('zostały '+d+' dni');}
 window.trialBar=trialBar;
 function trialEndNote(open){if(open||!NATIVE||IOS||!trial||!trial.end||trial.loc)return;if(Date.now()<Date.parse(trial.end))return;
  const t=document.getElementById('lkTitle');if(t)t.textContent='Okres próbny się skończył';
