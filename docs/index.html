@@ -2335,7 +2335,7 @@ window.OCZ_ON=false;
 let pro=false;try{pro=localStorage.getItem('tf-pro')==='1'}catch(e){}
 let rev=false;try{rev=localStorage.getItem('tf-rev')==='1'}catch(e){}
 /* kody testerów: rok PRO od wpisania; w aplikacji tylko skróty kodów */
-const TST_H=[7336937187527876, 2037192061635588, 8674911388313847, 54826812398623, 8405325510501866, 2778729082246070, 8441278036940655, 7182008768989620, 2437100411905354, 5355648024480637, 1525362207256345, 6085486458499367, 2603803635492664, 4121750960612332, 1854858137521556, 5356257984354207],TST_DO='2027-03-31';
+const TST_H=[7336937187527876, 2037192061635588, 8674911388313847, 54826812398623, 8405325510501866, 2778729082246070, 8441278036940655, 7182008768989620, 2437100411905354, 5355648024480637, 1525362207256345, 6085486458499367, 2603803635492664, 4121750960612332, 1854858137521556, 5356257984354207],TST_DO='2027-12-31',TST_MAX='2028-03-31'; // wpisanie do 31.12.2027 (także ponownie, np. na nowym telefonie); PRO najdłużej do 31.03.2028
 let tst=null;try{tst=JSON.parse(localStorage.getItem('tf-tst')||'null')}catch(e){}
 let tstBlk=[];try{tstBlk=JSON.parse(localStorage.getItem('tf-tst-blk')||'[]')}catch(e){}
 const tstOk=()=>!!(tst&&TST_H.includes(tst.h)&&Date.now()<Date.parse(tst.do+'T23:59:59')&&!tstBlk.includes(tst.h));
@@ -2419,7 +2419,7 @@ render();
   if(TST_H.includes(th)){if(tstBlk.includes(th)){RM('Ten kod został zablokowany.');return}
    if(tst&&tst.h===th){tstMsg();$('revQ').value='';return}
    if(Date.now()>Date.parse(TST_DO+'T23:59:59')){RM('Termin aktywacji kodów testerów minął.');return}
-   const d=new Date();const e=new Date(d.getTime()+365*864e5);tst={h:th,od:iso(d),do:iso(e)};try{localStorage.setItem('tf-tst',JSON.stringify(tst))}catch(_){}
+   const d=new Date();const e=new Date(Math.min(d.getTime()+365*864e5,Date.parse(TST_MAX+'T12:00:00')));tst={h:th,od:iso(d),do:iso(e)};try{localStorage.setItem('tf-tst',JSON.stringify(tst))}catch(_){}
    render();$('revQ').value='';RM(`Kod przyjęty – wersja PRO za darmo do ${pd(tst.do)} r. Dziękujemy za testy!`);blk(true);return}
   RM('Nieprawidłowy kod.')};
  /* blokowanie kodów bez aktualizacji: dane/kody-zablokowane.json na GitHubie */
