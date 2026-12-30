@@ -13,7 +13,7 @@ const ACTS = {
   prd: { base: '1997/602',  fallback: '2024/1251', name: 'Prawo o ruchu drogowym', unit: 'art' },
   kk:  { base: '1997/553',  fallback: '2026/1342', name: 'Kodeks karny', unit: 'art' },
   rzs: { base: '2002/1393', fallback: '2019/2310', name: 'Rozporządzenie w sprawie znaków i sygnałów drogowych', unit: 'par' },
-  pol: { base: '1990/179',  fallback: '2025/636',  name: 'Ustawa o Policji', unit: 'art', match: /o Policji/i },
+  pol: { base: '1990/179',  fallback: '2026/1781',  name: 'Ustawa o Policji', unit: 'art', match: /o Policji/i },
   spb: { base: '2013/628',  fallback: '2026/244',  name: 'Ustawa o środkach przymusu bezpośredniego i broni palnej', unit: 'art' },
   sg:  { base: '1990/462',  fallback: '2026/367',  name: 'Ustawa o Straży Granicznej', unit: 'art', match: /Straży Granicznej/i },
   psp: { base: '1991/400',  fallback: '2026/1473', name: 'Ustawa o Państwowej Straży Pożarnej', unit: 'art', match: /Państwowej Straży Pożarnej/i },
@@ -126,7 +126,7 @@ console.log(`PRZEPISY: pobrano ${ok} z ${all} jednostek.`);
 
 // ===== Dokumenty PDF dla zakładki „Służby” =====
 const DOCS = [
-  { id: 'policja', base: '1990/179', tj: true, fallback: '2025/636', match: /o Policji/i },
+  { id: 'policja', base: '1990/179', tj: true, fallback: '2026/1781', match: /o Policji/i },
   { id: 'spb', base: '2013/628', tj: true, fallback: '2026/244' },
   { id: 'uprawnienia', base: '2023/2535' },
   { id: 'pouczenie', base: '2015/835' },
