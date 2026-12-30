@@ -44,6 +44,9 @@ async function latestTJ(base, fallback, match) {
         if (m && (!best || +m[1] > best[0] || (+m[1] === best[0] && +m[2] > best[1]))) best = [+m[1], +m[2]];
       }
     }
+    // świeżo ogłoszony tekst jednolity bywa w liście API dopiero po kilku dniach – wygrywa nowszy
+    const fb = fallback.split('/').map(Number);
+    if (best && (fb[0] > best[0] || (fb[0] === best[0] && fb[1] > best[1]))) best = fb;
     if (best) return best.join('/');
   } catch (e) { console.log('  (lista tekstów jednolitych niedostępna: ' + e.message + ')'); }
   return fallback;
@@ -65,6 +68,12 @@ function parse(lines, unit) {
   let start = 0;
   const zi = lines.findIndex(l => /^Załącznik do obwieszczenia/i.test(l));
   if (zi >= 0) start = zi;
+  // tekst jednolity z Dz.U.: przed ustawą stoi obwieszczenie z cytowanymi przepisami przejściowymi – pomiń je
+  else if (lines.slice(0, 60).some(l => /O\s*B\s*W\s*I\s*E\s*S\s*Z\s*C\s*Z\s*E\s*N\s*I\s*E/.test(l))) {
+    const a1 = lines.map((l, i) => /^(Art\.|§)\s*1\.\s/.test(l) && !/^[„"]/.test(l) ? i : -1).filter(i => i >= 0);
+    const u = lines.findIndex((l, i) => i > 20 && /^(U\s*S\s*T\s*A\s*W\s*A|R\s*O\s*Z\s*P\s*O\s*R\s*Z\s*Ą\s*D\s*Z\s*E\s*N\s*I\s*E)$/.test(l));
+    start = u >= 0 ? u : (a1.length ? a1[0] : 0);
+  }
   const head = unit === 'par' ? /^§\s*(\d+[a-z]*)\.\s*(.*)$/ : /^Art\.\s*(\d+[a-z]*)\.\s*(.*)$/;
   const stop = /^(CZĘŚĆ|Część|DZIAŁ|Dział|Rozdział|ROZDZIAŁ|Oddział|TYTUŁ|Tytuł)(?=\s|$)/;
   const noise = /^(\d+\)\s*(Zmiany|Niniejsz|Ustawa niniejsza|Przepisy niniejszej|Minister|Rozporządzenie niniejsze)|©Kancelaria|Dziennik Ustaw\s*–)/;
