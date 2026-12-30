@@ -845,6 +845,8 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
      <div class="pvhero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10v3M12 16v3"/></svg><div><b>Poradnik drogówki</b><span>Kontrola ruchu drogowego, zatrzymywanie dokumentów, zdarzenia drogowe i oględziny – krok po kroku, z aktualnymi przepisami w pełnym brzmieniu.</span></div></div>
      <div class="search" style="margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="dgQ" type="search" placeholder="Szukaj: prawo jazdy, kolizja, OC, tachograf…" aria-label="Szukaj w poradniku drogówki" autocomplete="off"></div>
      <div class="tiles pvtiles" id="dgL"></div>
+     <h3 class="drg">Karta zdarzenia drogowego – nowy wzór od 1.01.2027</h3>
+     <div class="dlq" data-dr="kgp-karta-zdarzenia-drogowego kgp-zarzadzenie-51"></div>
      <p class="note">Stan prawny: 20 grudnia 2026 r. Poradnik streszcza przepisy powszechnie obowiązujące (ustawy i rozporządzenia z Dziennika Ustaw, zarządzenie nr 30 KGP z Dziennika Urzędowego KGP). Przepisy Prawa o ruchu drogowym zmienione po ostatnim tekście jednolitym (Dz.U. 2024 poz. 1251) podajemy w brzmieniu ujednoliconym ze zmianami z lat 2025–2026. Ma charakter pomocniczy – wiążące są przepisy w wersji urzędowej i wewnętrzne regulacje Policji. Aplikacja nie jest aplikacją Policji.</p>
     </div>
     <div id="dgT" hidden>
@@ -2648,6 +2650,7 @@ const DOCS=[
  ['krd','pol sg','Rozp. ws. kontroli ruchu drogowego','Rozporządzenie MSWiA w sprawie kontroli ruchu drogowego','stop',[['krd','Tekst podstawowy (Dz.U. 2019 poz. 2141) + zmiany: Dz.U. 2021 poz. 86, 2022 poz. 163 i 1778, 2026 poz. 247 – w jednym pliku']],E('2019/2141')],
  ['uprawnienia','pol','Rozp. ws. wyk. niektórych uprawnień','Rozporządzenie RM w sprawie postępowania przy wykonywaniu niektórych uprawnień policjantów – wzór protokołu zatrzymania osoby, pouczenia, protokoły pobrania wymazu','book',[['uprawnienia','Dz.U. 2023 poz. 2535']],E('2023/2535')],
  ['zkgp30','pol','Zarządzenie nr 30 KGP','Zarządzenie nr 30 Komendanta Głównego Policji z 22 września 2017 r. w sprawie pełnienia służby na drogach – tekst podstawowy i zmiany (brak tekstu jednolitego)','road',[['zkgp30','Tekst podstawowy – Dz. Urz. KGP 2017 poz. 64'],['zkgp30a','Zmiana – zarządzenie nr 59 KGP, Dz. Urz. KGP 2019 poz. 95'],['zkgp30b','Zmiana – zarządzenie nr 18 KGP z 10.06.2026, Dz. Urz. KGP 2026 poz. 67']],KGP('2017/64')],
+ ['zkgp51','pol','Zarządzenie nr 51 KGP','Zarządzenie nr 51 Komendanta Głównego Policji z 25 listopada 2026 r. zmieniające zarządzenie w sprawie metod i form prowadzenia przez Policję statystyki zdarzeń drogowych – z nową kartą zdarzenia drogowego (od 1.01.2027)','road',[['zkgp51','Dz. Urz. KGP 2026 poz. 126']],KGP('2026/126')],
  ['spb','pol sg','Ustawa o ŚPB','Ustawa o środkach przymusu bezpośredniego i broni palnej','target',[['spb','Tekst jednolity z późniejszymi zmianami']],E('2026/244')],
  ['policja','pol','Ustawa o Policji','Ustawa o Policji','shield',[['policja','Tekst jednolity']],E('2026/1781')],
  ['ppd','pol','Przeciwdziałanie przemocy domowej','Ustawa o przeciwdziałaniu przemocy domowej','scales',[['ppd','Tekst jednolity z późniejszymi zmianami']],E('2024/1673')],
@@ -3212,6 +3215,9 @@ const DR=[
   ['kgp-protokol-badania-wydech','pol','Protokół badania stanu trzeźwości analizatorem wydechu','zał. 5 · Dz. Urz. KGP 2019 poz. 95, zał. 2','',1],
   ['kgp-protokol-badania-sliny','pol','Protokół badania śliny (środek działający podobnie do alkoholu)','zał. 6 · Dz. Urz. KGP 2017 poz. 64','',1],
   ['kgp-pomiar-predkosci','pol','Notatka urzędowa z pomiaru prędkości ręcznym miernikiem','zał. 7 · Dz. Urz. KGP 2019 poz. 95, zał. 3','',1]]],
+ ['Drogówka – statystyka zdarzeń drogowych (zarządzenie nr 51 KGP)','Drogówka',[
+  ['kgp-karta-zdarzenia-drogowego','pol','Karta zdarzenia drogowego (załącznik do zarządzenia nr 51 KGP)','nowy wzór obowiązuje od 1.01.2027 · 2 strony A4, sam druk bez nagłówków dziennika · Dz. Urz. KGP 2026 poz. 126','',1],
+  ['kgp-zarzadzenie-51','pol','Zarządzenie nr 51 KGP z 25.11.2026 – pełny tekst z załącznikiem','zmienia zarządzenie nr 31 KGP z 2015 r. w sprawie metod i form prowadzenia przez Policję statystyki zdarzeń drogowych · Dz. Urz. KGP 2026 poz. 126','',1]]],
  ['Imprezy masowe i zgromadzenia – ustawy (tekst jednolity)','Imprezy i zgromadzenia',[
   ['ustawa-imprezy-masowe','pol','Ustawa o bezpieczeństwie imprez masowych','tekst jednolity · Dz.U. 2023 poz. 616 · zmiana od 1.01.2027 – Dz.U. 2026 poz. 875 (zezwolenia na imprezy artystyczno-rozrywkowe)','2023/616',1],
   ['ustawa-prawo-o-zgromadzeniach','pol','Prawo o zgromadzeniach','tekst jednolity · Dz.U. 2022 poz. 1389 · bez późniejszych zmian','2022/1389',1]]],

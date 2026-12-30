@@ -157,6 +157,7 @@ const DOCS = [
   { id: 'zkgp30', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2017/64/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2017 poz. 64' },
   { id: 'zkgp30a', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2019/95/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2019 poz. 95' },
   { id: 'zkgp30b', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2026/67/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2026 poz. 67' },
+  { id: 'zkgp51', urls: ['https://edziennik.policja.gov.pl/eli/DU_KGP/2026/126/ogl/pol/pdf'], zrodlo: 'Dz. Urz. KGP 2026 poz. 126' },
 ];
 mkdirSync('www/pdf', { recursive: true });
 const dok = { pobrano: result.pobrano, pliki: {} };
