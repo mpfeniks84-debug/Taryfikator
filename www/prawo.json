@@ -1,6 +1,6 @@
 {
  "_instrukcja": "Zmiany przepisów w zakładce Menu → Zmiany w przepisach. Edytuj na GitHubie plik dane/prawo.json – aplikacja pobiera go przy starcie, bez aktualizacji. Pola: data (RRRR-MM-DD, do sortowania), kiedy (tekst, opcjonalnie – np. 'styczeń'), tytul, tresc (linie zaczynające się od '- ' to punkty, **tekst** to pogrubienie), zrodlo (Dz.U.), link (opcjonalnie: #kk, #kw, #zn, #pkt, #sl/pol/pv/<temat> albo https://...), linkTekst. 'zapowiedzi' = zmiany, które jeszcze nie obowiązują – po dacie wejścia w życie same przechodzą do listy zmian.",
- "stan": "2026-12-29",
+ "stan": "2026-12-30",
  "zapowiedzi": [
   {
    "data": "2027-01-01",
@@ -59,6 +59,12 @@
   }
  ],
  "zmiany": [
+  {
+   "data": "2026-12-29",
+   "tytul": "Ustawa o Policji – nowy tekst jednolity",
+   "tresc": "- Ogłoszono nowy tekst jednolity ustawy o Policji (stan prawny na 29.11.2026)\n- Zebrano w nim zmiany z lat 2025–2026, nowych obowiązków ani uprawnień nie dodaje",
+   "zrodlo": "Dz.U. 2026 poz. 1781"
+  },
   {
    "data": "2026-12-23",
    "tytul": "Pojazdy Agencji Frontex – uprzywilejowane i rejestrowane jak pojazdy służb",
