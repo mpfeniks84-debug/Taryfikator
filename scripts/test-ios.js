@@ -13,7 +13,7 @@ zn:async()=>go('zn'),
 dr:async()=>{go('dr');await w(500);wp('input[placeholder*="protokół"]','przesłuchania')},
 kre:async()=>{go('kre');await w(500);bt(/^\W*Kierujący/)},
 pol:async()=>{go('sl');await w(500);bt(/^\W*Policja/)},
-eur:async()=>go('eur'),lock:async()=>{location.hash='lock'},blok:async()=>go('kre'),info:async()=>{go('info');await w(600);document.getElementById('prTrial').scrollIntoView({block:'center'})},set:async()=>go('set'),
+eur:async()=>go('eur'),lock:async()=>{location.hash='lock'},plany:async()=>{location.hash='lock';await w(600);document.getElementById('slPlans').scrollIntoView({block:'center'})},blok:async()=>go('kre'),info:async()=>{go('info');await w(600);document.getElementById('prTrial').scrollIntoView({block:'center'})},set:async()=>go('set'),
 pokaz:()=>druk(/^Pokaż/),drukuj:()=>druk(/^Drukuj/),pobierz:()=>druk(/^(Pobierz|PDF)/)};
 addEventListener('load',async()=>{
  const R={krok:window.TFT};const nat=(p,m,o)=>Promise.race([Capacitor.nativePromise(p,m,o||{}),w(8000).then(()=>{throw new Error('timeout')})]);
@@ -25,6 +25,7 @@ addEventListener('load',async()=>{
  R.widok=v&&v.id;R.pro=window.proOpen&&proOpen();R.ios=window.TF_IOS;
  R.sklep=([...document.querySelectorAll('.view,nav,#menu')].map(e=>e.textContent).join(' ').match(/.{25}(Google Play|Sklep\w* Play|Android).{25}/g)||[]);
  const c=getComputedStyle(document.documentElement);R.sat=c.getPropertyValue('--sat').slice(0,40);const d=document.createElement('div');d.style.cssText='position:fixed;height:var(--sat);width:var(--sab)';document.body.append(d);R.gora=d.offsetHeight;R.dol=d.offsetWidth;d.remove();
+ {const b=document.getElementById('iosBar');if(b){b.style.pointerEvents='auto';R.pasek=b.offsetHeight+(document.elementFromPoint(40,20)===b?' na wierzchu':' pod spodem');b.style.pointerEvents='none'}}
  R.szer=[document.documentElement.scrollWidth,innerWidth];R.canvas=[...document.querySelectorAll('canvas')].filter(vis).length;
  if(window.TFT==='lock'){R.tekst=document.getElementById('slLock').innerText.slice(0,1500);for(const[p,m,o]of[['NativePurchases','getProducts',{productIdentifiers:['pl.taryfikator.mandaty.pro.roczny','pl.taryfikator.mandaty.pro.miesieczny'],productType:'subs'}],['NativePurchases','getPurchases',{productType:'subs'}],['NativePurchases','isBillingSupported',{}],['AppUpdate','getAppUpdateInfo',{country:'pl'}]])try{R[m]=JSON.stringify(await nat(p,m,o)).slice(0,300)}catch(e){R[m]='BŁĄD '+(e.message||e)}}
  R.bledy=E;

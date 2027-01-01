@@ -35,6 +35,6 @@ PY
   done
   xcrun simctl shutdown "$U"
 }
-faza "iPhone 17 Pro Max" duzy tar:pro det:pro kalk:pro zn:pro dr:pro kre:pro pol:pro eur:pro lock:nie blok:nie info:nie set:nie pokaz:nie drukuj:nie pobierz:nie
+faza "iPhone 17 Pro Max" duzy tar:pro det:pro kalk:pro zn:pro dr:pro kre:pro pol:pro eur:pro lock:nie plany:nie blok:nie info:nie set:nie pokaz:nie drukuj:nie pobierz:nie
 faza "iPhone 17e" maly tar:nie lock:nie pokaz:nie dr:nie
 ls "$O"/*/*.json | wc -l

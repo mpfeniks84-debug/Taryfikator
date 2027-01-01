@@ -2407,6 +2407,7 @@ if(IOS){/* wersja na iPhone'a: App Store */
  const tm=$('slTerms');if(tm)tm.innerHTML='Abonament <b>Taryfikator PRO</b> – miesięczny (1 miesiąc) albo roczny (12 miesięcy), odnawia się automatycznie. Opłatę pobiera App Store z Twojego Apple ID po potwierdzeniu zakupu, a kolejną – co miesiąc albo co rok, zależnie od planu, jeśli nie anulujesz abonamentu co najmniej 24 godziny przed końcem okresu. Anulujesz go w Ustawieniach iPhone’a → Twoje imię → Subskrypcje. <br><a href="https://mpfeniks84-debug.github.io/Taryfikator/privacy.html" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Warunki korzystania (EULA)</a>';
  const sc=$('slCode');if(sc)sc.remove();const cb=$('setCodeBox');if(cb)cb.style.display='none';
  const pt=$('prTrial');if(pt)pt.textContent='Na iPhonie aplikacja nie wysyła na serwer autora żadnych danych o Tobie ani o telefonie. Zakup wersji PRO obsługuje wyłącznie Apple.';
+ {const b=document.createElement('div');b.id='iosBar';b.style.cssText='position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--red);z-index:9;pointer-events:none';document.body.append(b)}/* treść nie wchodzi pod zegar i baterię */
  const pv=$('slPrev');if(pv)pv.textContent='Podgląd – ta zakładka wymaga zakupu wersji PRO.';
  
 }
