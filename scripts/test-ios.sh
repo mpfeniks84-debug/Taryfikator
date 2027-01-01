@@ -3,7 +3,7 @@
 set -uo pipefail
 ID=pl.taryfikator.mandaty; O=$PWD/out-ios; mkdir -p "$O"
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build | tail -8
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd ARCHS=$(uname -m) CODE_SIGNING_ALLOWED=NO build | tail -8
 APP=/tmp/dd/Build/Products/Debug-iphonesimulator/App.app
 [ -d "$APP" ] || { echo "::error::Aplikacja się nie skompilowała"; exit 1; }
 xcrun simctl list devices available | head -30

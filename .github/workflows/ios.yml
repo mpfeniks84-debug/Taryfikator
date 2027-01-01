@@ -12,11 +12,16 @@ on:
       wersja:
         description: "Numer wersji (puste = z www/zmiany.json)"
         default: ""
+      komputer:
+        description: "Komputer (gdy jeden typ długo czeka w kolejce, wybierz drugi)"
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-26-intel]
 permissions:
   contents: read
 jobs:
   ios:
-    runs-on: macos-26
+    runs-on: ${{ inputs.komputer || 'macos-26-intel' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
