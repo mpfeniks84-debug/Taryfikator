@@ -775,6 +775,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
     <button type="button" class="plan" data-plan="miesieczny" role="radio" aria-checked="false"><b>Miesięczny</b><span class="pp" id="slPrice">4,99 zł</span><small>za miesiąc</small></button>
    </div>
    <div class="sub">aktualizacje przepisów w cenie · anulujesz w każdej chwili</div>
+   <div class="sub" id="slIntro" hidden></div>
    <button class="btn" id="slBuy">Wykup abonament roczny</button>
    <button class="btn ghost" id="slRestore">Przywróć zakup</button>
    <button class="btn ghost" data-goto="set" id="slCode">Mam kod dostępu (np. kod testera)</button>
@@ -1329,7 +1330,7 @@ nav button.lk{position:relative}nav button.lk::after{content:"PRO";position:abso
   </ul></div>
   <div class="box"><h3>Prywatność</h3><ul>
    <li>Aplikacja nie zbiera imienia, adresu e-mail, numeru telefonu ani lokalizacji.</li>
-   <li>Na Androidzie, żeby ustalić 3-dniowy okres próbny, wysyła na serwer autora zaszyfrowany skrót identyfikatora urządzenia, rodzaj systemu i wersję aplikacji – szczegóły w polityce prywatności.</li>
+   <li id="prTrial">Na Androidzie, żeby ustalić 3-dniowy okres próbny, wysyła na serwer autora zaszyfrowany skrót identyfikatora urządzenia, rodzaj systemu i wersję aplikacji – szczegóły w polityce prywatności.</li>
    <li>Nie ma reklam, kont użytkowników ani analityki.</li>
    <li>Licznik punktów i ustawienia zapisują się tylko w pamięci Twojego telefonu.</li>
   </ul></div>
@@ -2386,7 +2387,8 @@ window.proIsSub=()=>NATIVE&&pro;
 // po powrocie do aplikacji sprawdzamy, czy abonament jest nadal aktywny
 let lastChk=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastChk>3600e3){lastChk=Date.now();check()}});
 if(NATIVE){
- nat('NativePurchases','getProducts',{productIdentifiers:SUB_IDS,productType:'subs'}).then(r=>{const L=(r&&r.products)||[];const f=k=>L.find(x=>x.identifier===k||x.identifier===PLANS[k].ios||x.planIdentifier===k);const m=f('miesieczny'),y=f('roczny');if(m&&m.priceString)$('slPrice').textContent=m.priceString;if(y&&y.priceString)$('slPriceY').textContent=y.priceString}).catch(()=>{});
+ nat('NativePurchases','getProducts',{productIdentifiers:SUB_IDS,productType:'subs'}).then(r=>{const L=(r&&r.products)||[];const f=k=>L.find(x=>x.identifier===k||x.identifier===PLANS[k].ios||x.planIdentifier===k);const m=f('miesieczny'),y=f('roczny');if(m&&m.priceString)$('slPrice').textContent=m.priceString;if(y&&y.priceString)$('slPriceY').textContent=y.priceString;
+  if(IOS){/* oferta wprowadzająca z App Store: darmowe dni */const o=[y,m].map(x=>x&&x.introductoryPrice).find(x=>x&&Number(x.price)===0),q=o&&o.subscriptionPeriod,n=q?q.numberOfUnits*(q.unit===1?7:q.unit===0?1:0)*(o.numberOfPeriods||1):0;if(n){const e=$('slIntro');e.hidden=false;e.textContent='Nowi użytkownicy: pierwsze '+n+' dni za darmo, potem opłata według wybranego planu'}}}).catch(()=>{});
  check();
 }else{$('slBuy').textContent='Dostępne w aplikacji z Google Play';$('slBuy').disabled=true;$('slRestore').hidden=true;msg('Wersję PRO kupisz w aplikacji Taryfikator na Androida.')}
 {const tb=document.getElementById('trialBuy');if(tb)tb.addEventListener('click',()=>{location.hash='lock'})}
@@ -2404,6 +2406,8 @@ $('slRestore').addEventListener('click',async()=>{if(!NATIVE)return;msg('Sprawdz
 if(IOS){/* wersja na iPhone'a: App Store */
  const tm=$('slTerms');if(tm)tm.innerHTML='Abonament <b>Taryfikator PRO</b> – miesięczny (1 miesiąc) albo roczny (12 miesięcy), odnawia się automatycznie. Opłatę pobiera App Store z Twojego Apple ID po potwierdzeniu zakupu, a kolejną – co miesiąc albo co rok, zależnie od planu, jeśli nie anulujesz abonamentu co najmniej 24 godziny przed końcem okresu. Anulujesz go w Ustawieniach iPhone’a → Twoje imię → Subskrypcje. <br><a href="https://mpfeniks84-debug.github.io/Taryfikator/privacy.html" target="_blank" rel="noopener">Polityka prywatności</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Warunki korzystania (EULA)</a>';
  const sc=$('slCode');if(sc)sc.remove();const cb=$('setCodeBox');if(cb)cb.style.display='none';
+ const pt=$('prTrial');if(pt)pt.textContent='Na iPhonie aplikacja nie wysyła na serwer autora żadnych danych o Tobie ani o telefonie. Zakup wersji PRO obsługuje wyłącznie Apple.';
+ const pv=$('slPrev');if(pv)pv.textContent='Podgląd – ta zakładka wymaga zakupu wersji PRO.';
  
 }
 render();
@@ -2450,7 +2454,7 @@ const SR=[
  ['Środki pirotechniczne ogłuszające lub olśniewające',33,[2,3,5,6,7,10,11,14],['Granaty hukowo-błyskowe, petardy, granaty dymne – w warunkach szczególnego zagrożenia lub gdy spodziewany jest intensywny opór.']]
 ];
 const lawArt=(act,n,lab)=>{const a=LAW&&LAW.akty&&LAW.akty[act],t=a&&a.jednostki&&a.jednostki[n];
- if(!t)return`<details class="law2"><summary>${esc(lab)}</summary><div class="tx"><p>Pełna treść pojawi się w aplikacji z Google Play (pobierana z API Sejmu przy budowaniu).</p></div></details>`;
+ if(!t)return`<details class="law2"><summary>${esc(lab)}</summary><div class="tx"><p>Pełna treść pojawi się w aplikacji zainstalowanej ze sklepu (pobierana z API Sejmu przy budowaniu).</p></div></details>`;
  return`<details class="law2"><summary>${esc(lab)}</summary><div class="tx">${t.split('\n').map(l=>'<p>'+esc(l)+'</p>').join('')}</div><p class="src">Źródło: ${esc(a.zrodlo)}, pobrano ${esc(LAW.pobrano)}.</p></details>`};
 $('slA11').innerHTML=A11.map(t=>`<li>${esc(t)}</li>`).join('');
 function fillSl(){
@@ -3434,7 +3438,7 @@ async function whatsNew(){const z=await getJ('');if(!z||!z.nazwa)return;const wa
 // 2) Aktualizacja ze Sklepu Play (In-App Updates)
 async function iosCheck(){/* iPhone: porównanie z wersją w App Store i przejście do App Store */
  let AU=null;try{if(Capacitor.registerPlugin)AU=Capacitor.registerPlugin('AppUpdate')}catch(e){}
- if(!AU)return;let info;try{info=await AU.getAppUpdateInfo()}catch(e){return}
+ if(!AU)return;let info;try{info=await AU.getAppUpdateInfo({country:'pl'})}catch(e){return}
  if(!info||info.updateAvailability!==2)return;
  const code=String(info.availableVersionName||'');const sk=ST.get(skipK,'');if(sk){const [c,t]=sk.split('|');if(c===code&&Date.now()-(+t)<20*3600e3)return}
  const z=(navigator.onLine&&await getJ(GHU))||null;const id=z&&z.iosAppId;if(!id)return;
