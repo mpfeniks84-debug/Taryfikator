@@ -1,0 +1,102 @@
+name: iPhone (App Store / TestFlight)
+on:
+  push:
+    branches: [iphone]
+  workflow_dispatch:
+    inputs:
+      co:
+        description: "Co zrobić?"
+        type: choice
+        default: sprawdz
+        options: [sprawdz, wyslij-do-apple]
+      wersja:
+        description: "Numer wersji (puste = z www/zmiany.json)"
+        default: ""
+      komputer:
+        description: "Komputer (gdy jeden typ długo czeka w kolejce, wybierz drugi)"
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-26-intel]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: ${{ inputs.komputer || 'macos-26-intel' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        tryb: ${{ fromJSON(inputs.co == 'wyslij-do-apple' && '["wyslij"]' || '["symulator","kompilacja"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Najnowszy stabilny Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          echo "Używam $X"; sudo xcode-select -s "$X"; xcodebuild -version
+      - run: npm ci
+      - name: PRO tylko po zakupie
+        run: grep -q 'const TEST_OPEN=false;' www/index.html
+      - name: Przygotuj projekt iPhone
+        env:
+          APP_VERSION: "${{ inputs.wersja }}"
+          BUILD_NUMBER: "${{ github.run_number }}"
+          APPLE_TEAM_ID: "${{ secrets.APPLE_TEAM_ID }}"
+        run: node scripts/prepare-ios.mjs
+      - name: Kompilacja i test w symulatorze iPhone'a
+        if: matrix.tryb == 'symulator'
+        run: bash scripts/test-ios.sh
+      - name: Kompilacja wersji na prawdziwy iPhone (bez podpisu)
+        if: matrix.tryb == 'kompilacja'
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO archive | tail -15
+          A="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          ls "$A"; plutil -p "$A/Info.plist"; test -f "$A/PrivacyInfo.xcprivacy"; du -sh "$A"
+      - name: Zbuduj i wyślij do App Store Connect
+        if: matrix.tryb == 'wyslij'
+        shell: bash
+        env:
+          APPLE_TEAM_ID: "${{ secrets.APPLE_TEAM_ID }}"
+          ASC_KEY_ID: "${{ secrets.ASC_KEY_ID }}"
+          ASC_ISSUER_ID: "${{ secrets.ASC_ISSUER_ID }}"
+          ASC_KEY_P8_BASE64: "${{ secrets.ASC_KEY_P8_BASE64 }}"
+        run: |
+          set -o pipefail
+          for v in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64; do
+            if [ -z "${!v}" ]; then echo "::error::Brak sekretu $v – zobacz INSTRUKCJA-iPhone.md"; exit 1; fi
+          done
+          KEY="$RUNNER_TEMP/AuthKey.p8"; echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic "${AUTH[@]}" archive | tail -30
+          cat > "$RUNNER_TEMP/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -30
+          rm -f "$KEY"
+          echo "Wysłano do App Store Connect – po ok. 10–30 min kompilacja pojawi się w TestFlight."
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.tryb == 'symulator'
+        with: { name: iPhone-test, path: out-ios/, retention-days: 30 }
+      - name: Gotowy projekt do Xcode
+        if: matrix.tryb == 'kompilacja'
+        run: |
+          mkdir -p out && zip -qry out/Taryfikator-iPhone-projekt.zip ios capacitor.config.json package.json package-lock.json node_modules/@capacitor node_modules/@capawesome node_modules/@capgo www native/ios scripts
+      - uses: actions/upload-artifact@v4
+        if: matrix.tryb == 'kompilacja'
+        with: { name: Taryfikator-iPhone-projekt, path: out/, retention-days: 90 }
