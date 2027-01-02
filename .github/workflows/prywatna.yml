@@ -8,7 +8,7 @@ jobs:
   sprawdz:
     strategy:
       fail-fast: false
-      matrix: { komputer: [macos-26-intel, macos-26] }
+      matrix: { komputer: [xcode-27] }
     runs-on: ${{ matrix.komputer }}
     timeout-minutes: 30
     steps:
@@ -18,7 +18,7 @@ jobs:
       - shell: bash
         run: |
           set -o pipefail
-          ls -d /Applications/Xcode*.app; X=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1); sudo xcode-select -s "$X"
+          ls -d /Applications/Xcode*.app; 
           mkdir /tmp/p && (cd /tmp/p && unzip -qo /tmp/art/*.zip)
           D="$HOME/Downloads/Taryfikator-na-iPhone"; bash scripts/wersja-prywatna.sh /tmp/p "$D"; rm -rf /tmp/p
           cd "$D/ios/App"; xcodebuild -version; sw_vers
