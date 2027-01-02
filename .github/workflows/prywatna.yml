@@ -1,0 +1,25 @@
+# Sprawdza, że paczka na własny iPhone kompiluje się po rozpakowaniu w innym folderze, w Xcode 26 i 27
+name: iPhone - wersja prywatna (sprawdzenie)
+on:
+  push:
+    branches: [iphone-prywatna]
+permissions: { contents: read, actions: read }
+jobs:
+  sprawdz:
+    strategy:
+      fail-fast: false
+      matrix: { komputer: [xcode-27, macos-26-intel] }
+    runs-on: ${{ matrix.komputer }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Taryfikator-iPhone-projekt, path: /tmp/art, run-id: 53208320983, github-token: "${{ github.token }}" }
+      - shell: bash
+        run: |
+          set -o pipefail
+          mkdir /tmp/p && (cd /tmp/p && unzip -qo /tmp/art/*.zip)
+          D="$HOME/Downloads/Taryfikator-na-iPhone"; bash scripts/wersja-prywatna.sh /tmp/p "$D"; rm -rf /tmp/p
+          cd "$D/ios/App"; xcodebuild -version; sw_vers
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build | tail -25
+          A=/tmp/dd/Build/Products/Debug-iphoneos/App.app; plutil -extract CFBundleIdentifier raw "$A/Info.plist"; plutil -extract CFBundleDisplayName raw "$A/Info.plist"; grep -c 'const TEST_OPEN=true;' "$A/public/index.html"
